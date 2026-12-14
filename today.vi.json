@@ -1,340 +1,351 @@
 {
  "id": "briefing-2026-12-14-vi",
  "date": "2026-12-14T00:00:00.000",
- "headline": "Kubernetes Agents, Kotlin ADKs, GPT-6.3 Astra, và AI Security",
+ "headline": "AX Agent Declarative, Kotlin ADK 2.0, Shot-Scraper Video & Edge AI",
  "audioUri": "today.vi.mp3",
- "durationMs": 131930,
+ "durationMs": 180480,
  "keyTakeaways": [
-  "Khai báo và chạy các coding agent mượt mà từ máy cá nhân lên Kubernetes cluster sử dụng AX manifests.",
-  "Điều phối các JVM agent workflow ổn định, sẵn sàng cho production với graph-based DSLs và native streaming.",
-  "Tận dụng persistent mode và chi phí task rẻ hơn trong GPT-6.3 Astra cho các pipeline video và 3D phức tạp."
+  "Chạy các agent sandbox đồng nhất ở local và trên Kubernetes bằng AX manifest mới từ Google.",
+  "Điều phối agent workflow trên JVM với độ tin cậy cao nhờ graph DSL và human checkpoint trong Kotlin ADK 2.0.",
+  "Trang bị tính năng quay video cho headless browser agent qua shot-scraper để debug trực quan các phiên chạy tự động."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Mở đầu",
-   "text": "Chào mừng trở lại với NiHi A.I., bản tin hàng ngày dành cho các senior software engineer đang xây dựng ứng dụng với Claude Code, Cursor, và các multi-agent workflow. Hôm nay chúng ta sẽ cùng phân tích bốn điểm nhấn kỹ thuật quan trọng: chạy agent trên Kubernetes với AX, điều phối agent dựa trên đồ thị bằng Kotlin, sự xuất hiện của GPT-6.3 Astra, và các chiến dịch AI security đáng chú ý. Hãy bắt đầu ngay thôi."
+   "text": "Chào mừng quay trở lại với NiHi A.I., bản tin kỹ thuật hàng ngày dành cho các kỹ sư xây dựng autonomous workflow với Claude Code và modern agent stack. Hôm nay, Google chuẩn hóa việc deploy agent từ laptop lên Kubernetes, Kotlin ra mắt graph-based agent framework, Simon Willison mang đến đôi mắt quay video cho web agent, và Google AI Edge đem lại khả năng ra quyết định có cấu trúc dưới 1 mili-giây hoàn toàn offline. Hãy cùng đi vào chi tiết."
   },
   {
-   "startMs": 22680,
-   "title": "Chạy AI Agent trên Kubernetes với AX",
-   "text": "Chủ đề đầu tiên giải quyết bài toán muôn thuở về sự khác biệt giữa môi trường local và cluster khi thực thi agent. Khi bạn xây dựng coding agent trên laptop, các sandbox environment, quy định mạng, và storage binding hiếm khi đồng bộ với production orchestrator. Framework AX mới giải quyết vấn đề này bằng cách cho phép bạn khai báo agent workload dưới dạng ba manifest gọn gàng: Workspace, Gateway, và Task. Bạn có thể test local trên cluster của mình, sau đó đẩy chính xác cấu hình đó thẳng lên Google Kubernetes Engine mà không cần viết lại toolset."
+   "startMs": 23480,
+   "title": "AX Agent Manifest",
+   "text": "Đầu tiên, Google Developer Blog vừa giới thiệu AX, một open specification giúp khai báo agent workload xuyên suốt từ local dev đến production Kubernetes. Hiện nay, việc chạy một sandbox agent ở local thường lệch rất nhiều so với production cluster do network policy, biến môi trường và cơ chế mount sandbox. AX giải quyết bài toán này bằng cách chuẩn hóa setup của agent thành ba primitive: Workspace, Gateway và Task. Giờ đây kỹ sư chỉ cần định nghĩa ranh giới môi trường một lần, khởi chạy trên Kind hoặc Minikube ở local, kiểm tra process visibility, rồi commit chính các manifest đó lên production GKE cluster."
   },
   {
-   "startMs": 51950,
-   "title": "Công bố ADK cho Kotlin 2.0",
-   "text": "Tiếp theo, các JVM engineer nhận được một bản nâng cấp lớn với Agent Development Kit cho Kotlin phiên bản hai chấm không. Bản phát hành này mang graph-based workflow orchestration trực tiếp vào backend stack của bạn với một Kotlin DSL rất tự nhiên. Bạn sẽ có sẵn các typed function node, classifier-based routing, declarative retry, và human-in-the-loop checkpoint ngay từ hộp. Kết hợp với các runner hỗ trợ bidirectional live streaming và adapter chính chủ cho Claude lẫn OpenAI, đây sẽ là nền tảng vững chắc cho các Java team ở cấp độ doanh nghiệp để chạy production agent."
+   "startMs": 56430,
+   "title": "ADK for Kotlin 2.0",
+   "text": "Thứ hai, Google đã công bố Agent Development Kit cho Kotlin phiên bản 2.0. Bản cập nhật này mang khả năng điều phối workflow dựa trên graph lên JVM một cách native. Thay vì dựa vào các vòng lặp state tùy tiện, Kotlin ADK 2.0 giới thiệu một DSL có định kiểu chặt chẽ với ClassifierNode routing, khai báo exponential retry và các checkpoint human-in-the-loop tường minh. Framework hỗ trợ bi-directional streaming, OpenTelemetry tracing và các adapter cắm rút linh hoạt cho Claude, OpenAI và Spring AI. Với các team enterprise backend có yêu cầu khắt khe về type safety, giải pháp này giúp loại bỏ hoàn toàn việc phải duy trì các Python agent runtime song song."
   },
   {
-   "startMs": 83860,
-   "title": "GPT-6.3 Astra và các chiến dịch Security",
-   "text": "Về các bản phát hành model, OpenAI đã tung ra GPT-6.3 Astra, nổi bật với sự giảm mạnh về chi phí cho mỗi task, khả năng xử lý native multimodal, và persistent mode mới cực mạnh trong các tác vụ coding kéo dài và render 3D. Tuy nhiên, các engineering team phải luôn cảnh giác. Một chiến dịch mã độc mới mang tên AI Hulud đang nhắm mục tiêu vào các AI agent pipeline, khiến việc thiết lập ranh giới phân quyền nghiêm ngặt và token scoping trở nên cấp thiết hơn bao giờ hết."
+   "startMs": 94420,
+   "title": "Shot-Scraper Video cho Agent",
+   "text": "Thứ ba, Simon Willison đã demo shot-scraper video, một tiện ích mở rộng cho CLI tool của anh nhằm giúp các automated web agent quay lại video phiên duyệt web. Debug browser-use agent qua raw DOM log hoặc ảnh chụp màn hình tĩnh rải rác thường bó tay khi gặp CSS animation nhất thời hay race condition tinh vi gây lỗi navigation. Bằng cách cung cấp cho agent một lệnh CLI đơn giản để ghi lại viewport chỉ định trong quá trình chạy task, developer và các công cụ monitoring sẽ có được bằng chứng video nhẹ, chính xác theo từng frame về lỗi xảy ra trong CI và production."
   },
   {
-   "startMs": 110590,
+   "startMs": 126170,
+   "title": "Edge Structured Decision trên thiết bị",
+   "text": "Cuối cùng, Google AI Edge Gallery vừa giới thiệu single-pass structured decision chạy local trên Android, iOS và desktop web. Nhờ deploy các task MediaPipe và ML Kit đã được tối ưu, developer có thể xử lý các đánh giá dạng boolean, multi-class choice và scalar score với latency chỉ vài mili-giây hoàn toàn on-device. Điều này giúp loại bỏ chi phí token, cắt giảm round-trip network latency và đảm bảo logic routing cốt lõi vẫn hoạt động ngon lành khi mất mạng hoặc không để dữ liệu nhạy cảm của người dùng rời khỏi thiết bị."
+  },
+  {
+   "startMs": 155200,
    "title": "Tổng kết",
-   "text": "Tóm lại: hãy chuẩn hóa môi trường agent của bạn với các declarative container manifest, đánh giá các typed JVM orchestrator nếu backend của bạn dùng Kotlin, và audit lại lớp authorization của agent trước các mối đe dọa chuỗi cung ứng đang nổi lên. Cảm ơn bạn đã lắng nghe NiHi A.I., hẹn gặp lại vào ngày mai."
+   "text": "Tóm tắt các điểm đáng chú ý hôm nay: chuẩn hóa ranh giới agent runtime bằng declarative manifest như AX, áp dụng typed graph orchestrator trên JVM để đảm bảo audit trail và phê duyệt từ con người, đồng thời trang bị cho autonomous agent công cụ quay video để đơn giản hóa việc debug tự động."
   },
   {
-   "startMs": 127220,
-   "title": "Kết thúc",
-   "text": "Hôm nay đến đây là hết. Hãy giữ cho các prompt luôn sắc bén và các sandbox được cô lập."
+   "startMs": 171690,
+   "title": "Kết bài",
+   "text": "Bản tin NiHi A.I. hôm nay đến đây là hết. Hãy kiểm tra lại config dự án, test kỹ sandbox và xây dựng những workflow thật vững chắc. Hẹn gặp lại các bạn vào ngày mai."
   }
  ],
  "items": [
   {
-   "id": "run-agents-on-kubernetes-with-ax",
+   "id": "ax-agent-manifests-kubernetes",
    "tag": "agentic",
    "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "Chạy AI Agent từ Laptop lên Kubernetes với AX",
-   "tldr": "Một AI agent chạy trên laptop thường đòi hỏi cấu hình lại phức tạp để chuyển lên Kubernetes cluster. Framework AX giúp lập trình viên khai báo agent workload thành ba manifest—Workspace, Gateway, và Task—để thực thi mượt mà ở cả môi trường local lẫn cloud.",
-   "whyItMatters": "Loại bỏ độ lệch môi trường giữa quá trình debug ở local và deploy production Kubernetes cho các sandbox chạy autonomous agent.",
+   "readMinutes": 4,
+   "title": "Khai báo AI Agent Workload một lần từ Laptop lên Kubernetes với AX",
+   "tldr": "Google giới thiệu AX manifest nhằm chuẩn hóa AI agent sandbox giữa môi trường local dev và production Kubernetes cluster. Bằng cách trừu tượng hóa agent workload thành các resource Workspace, Gateway và Task, các team có thể loại bỏ hoàn toàn tình trạng lệch cấu hình (drift) giữa debug ở local và chạy trên cloud.",
+   "whyItMatters": "Ngăn chặn runtime drift nghiêm trọng và lỗi leo thang đặc quyền trong sandbox khi đưa autonomous coding agent từ máy dev local lên production cluster.",
    "whyItMattersByRole": {
-    "backend": "Chuẩn hóa quyền truy cập mạng và storage được container hóa cho các background agent job.",
-    "fullstack": "Đảm bảo việc debug multi-agent ở local khớp với các giới hạn trên production."
+    "backend": "Chuẩn hóa lifecycle của agent container, egress policy và volume mount mà không cần duy trì các script Docker orchestration tự viết.",
+    "staff": "Thiết lập một declarative specification thống nhất cho việc cô lập agent, compliance và cluster resource quota."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "config",
      "language": "yaml",
-     "fileName": "agent-task.yaml",
-     "code": "apiVersion: ax.dev/v1alpha1\nkind: Task\nmetadata:\n  name: coding-agent-runner\nspec:\n  workspaceRef: local-dev-workspace\n  gateway: secure-egress\n  sandbox:\n    image: python:3.11-slim\n    resources:\n      cpu: \"2\"\n      memory: 4Gi\n  command: [\"python\", \"-m\", \"agent.runner\"]",
-     "instructions": "Định nghĩa một declarative agent task manifest để chạy ở local và trên cluster."
+     "fileName": "agent-workspace.ax.yaml",
+     "code": "apiVersion: ax.dev/v1alpha1\nkind: Workspace\nmetadata:\n  name: coding-agent-sandbox\nspec:\n  isolation: gVisor\n  network:\n    egress:\n      - to: api.anthropic.com\n        ports: [443]\n      - to: github.com\n        ports: [443]\n  storage:\n    ephemeralBytes: 5Gi\n    mountPath: /workspace",
+     "instructions": "Định nghĩa một execution workspace được sandbox hóa cho autonomous agent bằng cú pháp AX declarative."
     },
     {
      "type": "quiz",
-     "question": "Ba loại manifest cốt lõi nào được AX sử dụng để khai báo agent workload?",
+     "question": "Vì sao AX tách cấu hình agent thành các manifest Workspace, Gateway và Task riêng biệt?",
      "options": [
-      "Workspace, Gateway, và Task",
-      "Pod, Service, và Ingress",
-      "Agent, Prompt, và Tool",
-      "Cluster, Node, và Replica"
+      "Để tách biệt agent runtime sandboxing và network policy khỏi quá trình thực thi prompt và scheduling",
+      "Để tự động biên dịch mã nguồn Python agent sang binary Rust native",
+      "Để loại bỏ yêu cầu về container runtime như containerd trên Kubernetes",
+      "Để cho phép agent tự động thay đổi quyền RBAC Kubernetes của chính nó"
      ],
      "correctIndex": 0,
-     "explanation": "AX cấu trúc các agent workload xoay quanh các manifest Workspace, Gateway, và Task để hợp nhất môi trường local và cluster."
+     "explanation": "Việc tách biệt Workspace (isolation/storage/network), Gateway (API/tool routing) và Task (execution prompt/context) đảm bảo ranh giới bảo mật có tính tất định, độc lập với quá trình thực thi task."
     }
    ],
    "share": {
-    "headline": "Hợp nhất Local và Cluster AI Agent Workload với AX",
-    "tldr": "Khai báo coding agent thành các manifest Workspace, Gateway, và Task sạch sẽ để chạy giống hệt nhau từ laptop lên GKE.",
+    "headline": "Chuẩn hóa môi trường thực thi agent với AX manifest",
+    "tldr": "AX cho phép khai báo agent sandbox một lần để dùng chung cho cả test ở máy local lẫn deploy lên production GKE.",
     "teamUses": [
-     "Chuẩn hóa việc thực thi multi-agent sandbox trên các máy của developer và staging cluster.",
-     "Áp dụng các quy tắc network egress nhất quán cho autonomous agent bằng Gateway manifest."
+     "Port thẳng các sandbox kiểm thử tự động ở local lên GKE mà không cần viết lại network rule",
+     "Áp đặt egress boundary nghiêm ngặt cho các cuộc gọi tool từ LLM ra bên ngoài"
     ],
-    "callToAction": "Bạn có muốn thử spike việc migrate agent runner của chúng ta sang AX trong sprint này không? Hãy pair nhé."
+    "callToAction": "Mình có thể spike thử một AX manifest để mirror sandbox Claude Code local lên staging cluster của team."
    },
    "diagram": {
-    "title": "AX Agent Pipeline",
-    "caption": "Từ môi trường phát triển local đến thực thi trên Kubernetes cluster",
+    "title": "AX Manifest Pipeline",
+    "caption": "Deploy declarative thống nhất xuyên suốt từ dev đến production",
     "rows": [
      [
       {
-       "label": "Workspace Manifest",
-       "sub": "Local dev context",
-       "tone": "blue"
-      },
-      {
-       "label": "Gateway Manifest",
-       "sub": "Network & keys",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "Task Manifest",
-       "sub": "Execution spec",
+       "label": "AX Manifest",
+       "sub": "Workspace & Task",
        "tone": "violet"
       }
      ],
      [
       {
-       "label": "Kubernetes Cluster",
-       "sub": "GKE / Local runtime",
+       "label": "Minikube Local",
+       "sub": "gVisor Sandbox",
+       "tone": "blue"
+      },
+      {
+       "label": "Production GKE",
+       "sub": "Policy đồng nhất",
        "tone": "emerald"
       }
      ]
     ]
    },
    "sourceUrl": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/",
-   "sourceName": "Google Developers Blog"
+   "sourceName": "developers.googleblog.com"
   },
   {
-   "id": "adk-for-kotlin-2-0",
+   "id": "kotlin-adk-2-graph-workflows",
    "tag": "agentic",
    "difficulty": "advanced",
    "readMinutes": 4,
-   "title": "ADK cho Kotlin 2.0: Graph-Based JVM Agent",
-   "tldr": "Agent Development Kit cho Kotlin 2.0 mang graph-based workflow orchestration lên JVM với một idiomatic DSL. Nó tích hợp các typed function node, classifier-based routing, declarative retry, và bidirectional live streaming.",
-   "whyItMatters": "Cung cấp cho các enterprise backend team một framework production-grade, strongly-typed để xây dựng các multi-agent workflow phức tạp.",
+   "title": "Công bố ADK for Kotlin 2.0: Graph Workflow cho JVM",
+   "tldr": "Google phát hành Agent Development Kit (ADK) for Kotlin 2.0, mang khả năng điều phối agent dạng graph lên JVM. Bản phát hành nổi bật với Kotlin DSL type-safe, dynamic ClassifierNode routing, declarative retry và các checkpoint human-in-the-loop tích hợp sẵn.",
+   "whyItMatters": "Cho phép các kiến trúc enterprise thuần JVM điều phối multi-agent workflow với type safety tại compile-time và hỗ trợ OpenTelemetry, thay vì phải chắp vá thêm các Python sidecar kém ổn định.",
    "whyItMattersByRole": {
-    "backend": "Tích hợp quản lý state và retry của agent một cách mạnh mẽ trực tiếp vào các Kotlin service."
+    "backend": "Tích hợp agentic pipeline trực tiếp vào các service Spring Boot và Ktor với cơ chế coroutine streaming native.",
+    "staff": "Cung cấp human approval gate có tính tất định và khả năng audit state có cấu trúc, đáp ứng yêu cầu enterprise compliance."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "code",
-     "language": "typescript",
-     "fileName": "WorkflowGraph.kt",
-     "code": "val agentGraph = workflowGraph {\n    node(\"analyzer\") { input: CodeInput ->\n        // Typed node execution logic\n        AnalysisResult(input.files, riskLevel = \"LOW\")\n    }\n    edge(\"analyzer\", ClassifierNode::class)\n    retryPolicy(maxAttempts = 3)\n}",
-     "instructions": "Cấu hình một typed graph workflow với Kotlin ADK DSL."
+     "language": "kotlin",
+     "fileName": "AgentWorkflow.kt",
+     "code": "val workflow = agentWorkflow(\"pr-review-pipeline\") {\n    val triage = node(\"triage\", ClassifierNode<PRContext>()) {\n        route(PRType.RISKY) to \"humanCheckpoint\"\n        route(PRType.TRIVIAL) to \"autoMergeNode\"\n    }\n    val humanReview = checkpointNode(\"humanCheckpoint\") {\n        timeout = Duration.ofHours(24)\n    }\n    triage.connect()\n}",
+     "instructions": "Xây dựng một graph workflow có human review checkpoint bằng DSL của ADK for Kotlin 2.0."
     },
     {
      "type": "quiz",
-     "question": "Tính năng nào được ADK cho Kotlin 2.0 cung cấp cho việc điều phối JVM workflow?",
+     "question": "Lợi thế kiến trúc chính của việc dùng ClassifierNode trong Kotlin ADK 2.0 so với một vòng lặp LLM không cấu trúc là gì?",
      "options": [
-      "Graph-based workflow với một typed Kotlin DSL",
-      "Tự động chuyển đổi cơ sở dữ liệu SQL thành vector store",
-      "Client-side rendering các React component trong JVM",
-      "Biên dịch trực tiếp Kotlin bytecode thành LLM weight"
+      "Đảm bảo zero memory allocation nhờ biên dịch sang WebAssembly",
+      "Cung cấp khả năng routing chuyển đổi state giữa các node có định kiểu và tất định, đi kèm cơ chế đảm bảo retry tích hợp sẵn",
+      "Loại bỏ hoàn toàn yêu cầu API key khi gọi các model Claude",
+      "Bắt buộc toàn bộ quá trình sinh token của LLM phải chạy đồng bộ hoàn toàn trên một thread duy nhất"
      ],
-     "correctIndex": 0,
-     "explanation": "ADK cho Kotlin 2.0 giới thiệu graph-based workflow orchestration với một idiomatic Kotlin DSL và các typed node."
+     "correctIndex": 1,
+     "explanation": "ClassifierNode chuẩn hóa các nhánh đánh giá có kiểu dữ liệu, ngăn chặn conversational loop bị phân kỳ mà không có audit trail hay đảm bảo về mặt state."
     }
    ],
    "share": {
-    "headline": "JVM Agent sẵn sàng cho Production với Kotlin ADK 2.0",
-    "tldr": "Xây dựng các graph workflow ổn định với typed node, declarative retry, và live streaming trên JVM.",
+    "headline": "Xây dựng graph agent native trên JVM với ADK for Kotlin 2.0",
+    "tldr": "Kotlin ADK 2.0 mang đến khả năng điều phối graph có định kiểu, human approval và OpenTelemetry cho agent trên JVM.",
     "teamUses": [
-     "Điều phối các tác vụ tạo code backend nhiều bước với strong typing.",
-     "Triển khai human-in-the-loop checkpoint bên trong các Kotlin microservice hiện tại của chúng ta."
+     "Điều phối bot review PR và database cấp enterprise trực tiếp bên trong các backend service JVM",
+     "Hiện thực hóa các trạng thái pause/resume cho human-in-the-loop một cách ổn định và native"
     ],
-    "callToAction": "Hãy review Kotlin ADK graph DSL cho dịch vụ automation backend tiếp theo của chúng ta."
+    "callToAction": "Báo mình nếu team muốn làm prototype thay thế bộ Python orchestrator bên ngoài bằng Kotlin ADK nhé."
    },
    "diagram": {
-    "title": "Kotlin ADK Flow",
-    "caption": "Thực thi typed graph trên JVM",
+    "title": "Kotlin ADK 2 Graph",
+    "caption": "Graph điều phối có định kiểu với cổng human review",
     "rows": [
      [
       {
-       "label": "Input Payload",
-       "sub": null,
+       "label": "Input Context",
+       "sub": "Typed Payload",
        "tone": "neutral"
-      },
+      }
+     ],
+     [
       {
-       "label": "Typed Function Node",
-       "sub": null,
+       "label": "ClassifierNode",
+       "sub": "Conditional Route",
        "tone": "blue"
       }
      ],
      [
       {
-       "label": "Classifier Node",
-       "sub": null,
+       "label": "Auto-Action",
+       "sub": "Fast Path",
+       "tone": "emerald"
+      },
+      {
+       "label": "Human Checkpoint",
+       "sub": "Suspend Coroutine",
        "tone": "amber"
-      },
-      {
-       "label": "Retry Policy",
-       "sub": null,
-       "tone": "violet"
-      }
-     ],
-     [
-      {
-       "label": "Checkpoint / Output",
-       "sub": null,
-       "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://developers.googleblog.com/announcing-adk-for-kotlin-2-0-graph-based-workflows-and-production-ready-agents-for-the-jvm/",
-   "sourceName": "Google Developers Blog"
+   "sourceUrl": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/",
+   "sourceName": "developers.googleblog.com"
   },
   {
-   "id": "gpt-6-3-astra-release",
-   "tag": "modelRelease",
-   "difficulty": "beginner",
-   "readMinutes": 2,
-   "title": "GPT-6.3 Astra: Persistent Mode & Khả năng 3D",
-   "tldr": "GPT-6.3 Astra của OpenAI mang đến sự cắt giảm chi phí task đáng kể bên cạnh khả năng xử lý native multimodal gồm audio, video và render 3D nâng cao. Model này cũng đi kèm persistent mode mới được thiết kế cho việc thực thi agent kéo dài.",
-   "whyItMatters": "Làm giảm đáng kể chi phí vận hành các tác vụ suy luận nhiều bước và tạo sinh multimedia phức tạp trong môi trường production.",
-   "whyItMattersByRole": {
-    "fullstack": "Tận dụng native multimodal và persistent execution để mang lại trải nghiệm client phong phú.",
-    "backend": "Tối ưu hóa chi phí token và latency cho các automation pipeline nặng."
-   },
-   "sandbox": [
-    {
-     "type": "quiz",
-     "question": "Đâu là điểm nhấn kiến trúc chính của GPT-6.3 Astra đối với các automated workflow?",
-     "options": [
-      "Persistent mode và chi phí cho mỗi task thấp hơn",
-      "Bắt buộc thực thi offline chỉ trên cloud",
-      "Chỉ hỗ trợ độc quyền các câu lệnh shell một dòng",
-      "Loại bỏ toàn bộ các tính năng multimodal"
-     ],
-     "correctIndex": 0,
-     "explanation": "GPT-6.3 Astra giới thiệu persistent mode và chi phí cho mỗi task thấp hơn đáng kể, giúp các agent workflow chạy dài hạn khả thi hơn."
-    }
-   ],
-   "share": {
-    "headline": "Tận dụng Persistent Mode của GPT-6.3 Astra",
-    "tldr": "Khám phá bài toán kinh tế task rẻ hơn và khả năng thực thi kéo dài cho các agent workflow phức tạp.",
-    "teamUses": [
-     "Test persistent mode cho các tác vụ refactor code và migration chạy dài.",
-     "Đánh giá mức tiết kiệm chi phí trên các pipeline tự động tóm tắt dữ liệu khối lượng lớn của chúng ta."
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Các tính năng của Astra",
-    "caption": "Các chiều không gian mới trong hiệu suất của model",
-    "rows": [
-     [
-      {
-       "label": "Persistent Mode",
-       "sub": null,
-       "tone": "emerald"
-      },
-      {
-       "label": "Chi phí task thấp hơn",
-       "sub": null,
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Native Multimodal",
-       "sub": null,
-       "tone": "violet"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
-   "sourceName": "Latent Space"
-  },
-  {
-   "id": "ai-hulud-malicious-campaign",
+   "id": "shot-scraper-video-agent-observability",
    "tag": "agentic",
-   "difficulty": "intermediate",
+   "difficulty": "beginner",
    "readMinutes": 3,
-   "title": "AI Hulud: Chiến dịch mã độc nhắm vào AI Agent",
-   "tldr": "Một chiến dịch mã độc mang tên AI Hulud đang tích cực nhắm vào các AI agent environment bằng cách khai thác quyền tool lỏng lẻo và ranh giới sandbox. Các security researcher kêu gọi siết chặt ngay lập tức các lớp authorization của agent.",
-   "whyItMatters": "Các agent tool bị xâm phạm có thể dẫn đến việc đánh cắp dữ liệu trái phép và thực thi lệnh tùy ý trên các hệ thống development và production.",
+   "title": "shot-scraper Video: Visual Execution Trace cho Browser Agent",
+   "tldr": "Simon Willison cập nhật shot-scraper với lệnh video chuyên dụng, cho phép ghi lại các tương tác trình duyệt tự động trực tiếp từ môi trường CLI. Giờ đây, các browser-use agent có thể capture video của các headless session để đơn giản hóa việc debug lỗi và regression test.",
+   "whyItMatters": "Cung cấp giải pháp tức thì, low-overhead để autonomous web agent lưu lại visual trace có thể kiểm chứng mỗi khi automated integration test hoặc task scraping bị fail.",
    "whyItMattersByRole": {
-    "backend": "Audit ngay lập tức quyền của MCP server nội bộ và các scope của API key.",
-    "staff": "Thiết lập các security guardrail cho toàn bộ tổ chức đối với việc sử dụng tool của autonomous agent."
+    "fullstack": "Giúp automated frontend verification agent ghi lại chính xác vị trí DOM hydration hoặc race condition của animation làm gãy tương tác test.",
+    "backend": "Thu thập visual artifact trong các lượt chạy synthetic monitoring end-to-end được trigger bởi headless backend agent."
    },
    "sandbox": [
     {
      "type": "snippet",
-     "kind": "mcpConfig",
-     "language": "json",
-     "fileName": ".mcp.json",
-     "code": "{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/safe/workspace\"],\n      \"disabled\": false,\n      \"autoApprove\": []\n    }\n  }\n}",
-     "instructions": "Hạn chế quyền tool của MCP server để ngăn chặn truy cập trái phép."
+     "kind": "cli",
+     "language": "bash",
+     "fileName": "terminal",
+     "code": "shot-scraper video https://staging.internal.app/dashboard \\\n  --duration 5000 \\\n  --output agent-run.mp4 \\\n  --viewport 1280 800 \\\n  --javascript \"document.querySelector('#submit-btn').click();\"",
+     "instructions": "Điều khiển một autonomous agent thực thi các tương tác trình duyệt và xuất ra video trace định dạng MP4."
     },
     {
      "type": "quiz",
-     "question": "Đâu là vector chính bị chiến dịch mã độc AI Hulud nhắm vào các agent?",
+     "question": "Vì sao việc quay video qua shot-scraper lại tối ưu hơn chụp màn hình tĩnh khi debug autonomous browser agent?",
      "options": [
-      "Quyền tool lỏng lẻo và quyền truy cập sandbox không bị giới hạn",
-      "Cấp phát bộ nhớ GPU không đủ",
-      "Các CSS framework lỗi thời trong ứng dụng frontend",
-      "Tốc độ tra cứu index cơ sở dữ liệu chậm"
+      "Video ghi lại được các lỗi UI mang tính thời điểm như race condition, toast tự tắt và chuyển cảnh modal động",
+      "File video tốn ít dung lượng ổ đĩa hơn đáng kể so với một file ảnh WebP đơn lẻ",
+      "Context window của LLM có thể parse raw MP4 binary stream nhanh hơn image token",
+      "Playwright và Puppeteer không thể chụp ảnh màn hình tĩnh trên các Linux server hiện đại"
      ],
      "correctIndex": 0,
-     "explanation": "Chiến dịch này nhắm vào các quyền tool và sandbox được cấu hình phạm vi quá lỏng lẻo, làm nổi bật sự cần thiết của các cấu hình MCP theo nguyên tắc least-privilege nghiêm ngặt."
+     "explanation": "Các hành vi UI thoáng qua như loading spinner, banner biến mất nhanh và CSS animation lock thường bị bỏ sót qua ảnh chụp đơn lẻ, nhưng lại rất dễ debug qua video liền mạch."
     }
    ],
    "share": {
-    "headline": "Bảo vệ Agent Workflow trước AI Hulud",
-    "tldr": "Siết chặt cấu hình MCP server và hạn chế việc auto-approval tool để ngăn chặn các lỗ hổng chuỗi cung ứng của agent.",
+    "headline": "Ghi lại trực quan session của agent với shot-scraper video",
+    "tldr": "shot-scraper video mang đến khả năng quay video các phiên chạy autonomous browser cực kỳ thân thiện với terminal.",
     "teamUses": [
-     "Audit tất cả các file .mcp.json local trên các máy workstation của team để tìm các đường dẫn filesystem quá rộng.",
-     "Vô hiệu hóa các cờ tự động phê duyệt (auto-approval) cho các hành động tool mang tính phá hoại trong phần cấu hình agent của chúng ta."
+     "Đính kèm file log video MP4 vào các bug report tự động của agent",
+     "Audit trực quan các lượt chạy web scraping và synthetic user test"
     ],
-    "callToAction": "Hãy chạy một đợt kiểm tra bảo mật trên các cấu hình MCP đang hoạt động của chúng ta vào chiều nay."
+    "callToAction": "Chúng ta có thể đưa shot-scraper video vào bộ CLI tool của agent để ghi lại failure trace end-to-end."
    },
    "diagram": {
-    "title": "Bảo mật Agent",
-    "caption": "Siết chặt ranh giới thực thi của agent",
+    "title": "Agent Visual Trace",
+    "caption": "Pipeline ghi hình tương tác headless",
     "rows": [
      [
       {
-       "label": "MCP Server",
-       "sub": "Filesystem / Shell",
-       "tone": "amber"
-      },
-      {
-       "label": "Tool Scoping",
-       "sub": "Least Privilege",
-       "tone": "emerald"
+       "label": "Agent CLI Action",
+       "sub": "shot-scraper video",
+       "tone": "violet"
       }
      ],
      [
       {
-       "label": "Sandbox Isolation",
-       "sub": "Container Boundary",
-       "tone": "violet"
+       "label": "Headless Browser",
+       "sub": "JS Execution & DOM",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "Artifact: MP4",
+       "sub": "Temporal Audit Trail",
+       "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://www.air.security/blog-posts/ai-hulud",
-   "sourceName": "Hacker News"
+   "sourceUrl": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+   "sourceName": "simonwillison.net"
+  },
+  {
+   "id": "on-device-structured-decisions-edge",
+   "tag": "perf",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Ra quyết định có cấu trúc On-Device qua Google AI Edge Gallery",
+   "tldr": "Google giới thiệu các task ra quyết định có cấu trúc single-pass chạy on-device (Boolean, Choice và Score) với latency dưới 1 mili-giây nhờ MediaPipe và ML Kit. Developer có thể phân loại local, kiểm duyệt nội dung và gatekeeping UI mà không cần roundtrip lên cloud hay tốn chi phí API token.",
+   "whyItMatters": "Cắt giảm chi phí LLM theo từng query và network latency cho các quyết định routing đơn giản, đồng thời đảm bảo uptime 100% offline và không lo rò rỉ dữ liệu riêng tư.",
+   "whyItMattersByRole": {
+    "mobile": "Thực thi validation trên UI và logic lọc sơ bộ ngay lập tức trên Android và iOS mà không cần ping đến cloud endpoint.",
+    "frontend": "Chạy decision tree đã được cân chỉnh ở client-side qua WebAssembly trong trình duyệt mà không phụ thuộc vào backend API."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "claudeMd",
+     "language": "markdown",
+     "fileName": "CLAUDE.md",
+     "code": "## On-Device vs Cloud Decision Guidelines\n- NEVER call cloud LLM APIs (Claude, OpenAI) for binary checks, basic intent classification, or scalar scoring.\n- Prefer local edge tasks (MediaPipe / ONNX / structured edge decision models) when latency must be <50ms.\n- Reserve cloud frontier models for complex multi-step reasoning, generative synthesis, and agentic tool use.",
+     "instructions": "Thêm một architecture rule để chặn việc route các bài toán phân loại boolean/choice đơn giản lên cloud LLM API."
+    },
+    {
+     "type": "quiz",
+     "question": "Trade-off kỹ thuật chính khi chuyển các quyết định đơn giản từ cloud LLM sang on-device Edge model là gì?",
+     "options": [
+      "Edge model loại bỏ chi phí cloud token và network latency nhưng đòi hỏi phải bundle binary asset ở local và bị giới hạn kích thước context",
+      "Edge model luôn đạt benchmark reasoning cao hơn các model 500 tỷ tham số trên cloud",
+      "Edge model không thể chạy bên trong các ứng dụng client trên mobile hay desktop",
+      "Edge model yêu cầu kết nối internet liên tục để xác thực giấy phép mã hóa"
+     ],
+     "correctIndex": 0,
+     "explanation": "On-device model chạy với latency cấp micro-giây, không tốn token cost và bảo mật offline, nhưng phải đánh đổi khả năng hiểu biết mở rộng và cần đóng gói model asset đi kèm app."
+    }
+   ],
+   "share": {
+    "headline": "Thay thế cloud LLM bằng edge decision dưới 1 mili-giây",
+    "tldr": "MediaPipe và Google AI Edge hỗ trợ các quyết định có cấu trúc single-pass ngay trên thiết bị mà không tốn phí API.",
+    "teamUses": [
+     "Lọc sơ bộ và kiểm duyệt user input ở local trước khi đẩy payload lên các reasoning model đắt đỏ trên cloud",
+     "Triển khai các nút bật tắt UI và validate input tức thì, hoạt động tốt cả khi offline"
+    ],
+    "callToAction": "Mình có thể audit các endpoint hiện tại để lọc ra các lệnh phân loại đơn giản có thể chuyển xuống xử lý on-device."
+   },
+   "diagram": {
+    "title": "Hybrid Decision Gate",
+    "caption": "Lọc tại Edge trước khi escalate lên cloud",
+    "rows": [
+     [
+      {
+       "label": "Client Input",
+       "sub": "Raw Request",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "Edge Decision",
+       "sub": "Cổng cấu trúc <5ms",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "Local Action",
+       "sub": "Xử lý Offline",
+       "tone": "emerald"
+      },
+      {
+       "label": "Frontier LLM",
+       "sub": "Escalate ca phức tạp",
+       "tone": "amber"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/",
+   "sourceName": "developers.googleblog.com"
   }
  ]
 }

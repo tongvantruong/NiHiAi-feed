@@ -1,340 +1,351 @@
 {
  "id": "briefing-2026-12-14",
  "date": "2026-12-14T00:00:00.000",
- "headline": "Kubernetes Agents, Kotlin ADKs, GPT-6.3 Astra, and AI Security",
+ "headline": "Declarative AX Agents, Kotlin ADK 2.0, Shot-Scraper Video & Edge AI",
  "audioUri": "today.mp3",
- "durationMs": 146600,
+ "durationMs": 209350,
  "keyTakeaways": [
-  "Declare and run coding agents seamlessly from local laptops to Kubernetes clusters using AX manifests.",
-  "Orchestrate robust, production-ready JVM agent workflows with graph-based DSLs and native streaming.",
-  "Leverage persistent mode and cheaper task costs in GPT-6.3 Astra for complex video and 3D pipelines."
+  "Run identical agent sandboxes locally and on Kubernetes using Google's new AX manifests.",
+  "Orchestrate resilient JVM agent workflows with Kotlin ADK 2.0 graph DSL and human checkpoints.",
+  "Equip headless browser agents with video recording via shot-scraper to debug autonomous runs visually."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Intro",
-   "text": "Welcome back to NiHi A.I., your daily briefing for senior software engineers building with Claude Code, Cursor, and multi-agent workflows. Today we are breaking down four essential technical developments: running agents on Kubernetes with AX, graph-based agent orchestration in Kotlin, the arrival of GPT-6.3 Astra, and critical AI security campaigns. Let us dive right in."
+   "text": "Welcome back to NiHi A.I., your daily technical briefing for engineers building autonomous workflows with Claude Code and modern agent stacks. Today, Google standardizes agent deployments from laptop to Kubernetes, Kotlin releases a graph-based agent framework, Simon Willison gives web agents eyes that record video, and Google AI Edge brings sub-millisecond structured decisions completely offline. Let us dive into the details."
   },
   {
-   "startMs": 25250,
-   "title": "Run AI Agents on Kubernetes with AX",
-   "text": "Our first story addresses the classic friction of local versus cluster agent execution. When you build coding agents on your laptop, sandbox environments, network rules, and storage bindings rarely match your production orchestrator. The new AX framework solves this by letting you declare agent workloads as three clean manifests: a Workspace, a Gateway, and a Task. You test locally on your cluster, and then push the exact same configuration straight to Google Kubernetes Engine without rewriting your toolsets."
+   "startMs": 27950,
+   "title": "AX Agent Manifests",
+   "text": "First, Google Developer Blog introduced AX, an open specification declaring agent workloads across local development and production Kubernetes. Today, running a sandbox agent locally often diverges sharply from production clusters due to networking policies, environment variables, and sandbox mounts. AX solves this by formalizing agent setups into three primitives: a Workspace, a Gateway, and a Task. Engineers can now define environment boundaries once, spin them up on local Kind or Minikube, inspect process visibility, and commit the identical manifests to production GKE clusters."
   },
   {
-   "startMs": 57950,
-   "title": "Announcing ADK for Kotlin 2.0",
-   "text": "Next up, JVM engineers get a major upgrade with the Agent Development Kit for Kotlin version two point zero. This release brings graph-based workflow orchestration right into your backend stack with an idiomatic Kotlin DSL. You get typed function nodes, classifier-based routing, declarative retries, and human-in-the-loop checkpoints out of the box. Combined with bidirectional live streaming runners and first-party adapters for Claude and OpenAI, it gives enterprise Java teams a bulletproof foundation for production agents."
+   "startMs": 67850,
+   "title": "ADK for Kotlin 2.0",
+   "text": "Second, Google announced the Agent Development Kit for Kotlin version two point zero. This brings graph-based workflow orchestration natively to the J V M. Instead of relying on ad-hoc state loops, Kotlin ADK 2.0 introduces a typed domain-specific language featuring ClassifierNode routing, declarative exponential retries, and explicit human-in-the-loop checkpoints. It features bi-directional streaming, OpenTelemetry tracing, and pluggable adapters for Claude, Open A I, and Spring A I. For enterprise backend teams with strict typing requirements, it eliminates the need to maintain parallel Python agent runtimes."
   },
   {
-   "startMs": 92500,
-   "title": "GPT-6.3 Astra and Security Campaigns",
-   "text": "In model releases, OpenAI has launched GPT-6.3 Astra, featuring a dramatic drop in cost per task, native multimodal processing, and a new persistent mode that excels at extended coding and 3D rendering tasks. However, engineering teams must remain vigilant. A new live malicious campaign dubbed AI Hulud is actively targeting AI agent pipelines, making strict permission boundaries and token scoping more critical than ever."
+   "startMs": 109350,
+   "title": "Shot-Scraper Video for Agents",
+   "text": "Third, Simon Willison demonstrated shot-scraper video, an extension to his CLI utility designed to let automated web agents record videos of their browsing sessions. Debugging browser-use agents through raw DOM logs or scattered static screenshots often fails when transient animations or subtle race conditions cause navigation failures. By handing agents a simple CLI command to record designated viewports during task execution, developers and monitoring tools receive lightweight, frame-accurate video evidence of failures in C I and production."
   },
   {
-   "startMs": 121175,
+   "startMs": 148100,
+   "title": "On-Device Edge Structured Decisions",
+   "text": "Finally, Google AI Edge Gallery highlighted single-pass structured decisions running locally across Android, iOS, and desktop web. By deploying optimized MediaPipe and ML Kit tasks, developers can resolve boolean, multi-class choice, and scalar score evaluations in single-digit milliseconds completely on-device. This removes token costs, cuts round-trip network latency, and ensures core routing logic functions without connectivity or sensitive user data leaving the local device."
+  },
+  {
+   "startMs": 179250,
    "title": "Takeaways",
-   "text": "To wrap things up: standardise your agent environments with declarative container manifests, evaluate typed JVM orchestrators if your backend is in Kotlin, and audit your agent authorization layers against emerging supply-chain threats. Thank you for listening to NiHi A.I., and we will see you tomorrow."
+   "text": "To summarize today's takeaways: standardise agent runtime boundaries using declarative manifests like AX, adopt typed graph orchestrators on the J V M to enforce audit trails and human approvals, and give autonomous agents visual recorder tools to simplify automated debugging."
   },
   {
-   "startMs": 141150,
+   "startMs": 198775,
    "title": "Outro",
-   "text": "That is all for today. Keep your prompts sharp and your sandboxes isolated."
+   "text": "That wraps up today's edition of NiHi A.I. Check your project configurations, test your sandboxes, and build resilient workflows. See you tomorrow."
   }
  ],
  "items": [
   {
-   "id": "run-agents-on-kubernetes-with-ax",
+   "id": "ax-agent-manifests-kubernetes",
    "tag": "agentic",
    "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "Run AI Agents from Laptop to Kubernetes with AX",
-   "tldr": "An AI agent running on a laptop typically requires complex reconfiguration to migrate onto a Kubernetes cluster. The AX framework lets developers declare agent workloads as three manifests—Workspace, Gateway, and Task—for seamless local and cloud execution.",
-   "whyItMatters": "Eliminates environment drift between local debugging and production Kubernetes deployments for autonomous agent sandboxes.",
+   "readMinutes": 4,
+   "title": "Declare AI Agent Workloads Once from Laptop to Kubernetes with AX",
+   "tldr": "Google introduced AX manifests to standardize AI agent sandboxes across local developer environments and production Kubernetes clusters. By abstracting agent workloads into Workspace, Gateway, and Task resources, teams eliminate drift between local debugging and cloud execution.",
+   "whyItMatters": "Prevents catastrophic runtime drift and sandbox privilege escapes when migrating autonomous coding agents from local dev machines to production clusters.",
    "whyItMattersByRole": {
-    "backend": "Standardizes containerized network and storage access for background agent jobs.",
-    "fullstack": "Ensures local multi-agent debugging matches production constraints."
+    "backend": "Standardizes agent container lifecycle, egress policies, and volume mounts without maintaining custom Docker orchestration scripts.",
+    "staff": "Establishes a unified declarative specification for agent isolation, compliance, and cluster resource quotas."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "config",
      "language": "yaml",
-     "fileName": "agent-task.yaml",
-     "code": "apiVersion: ax.dev/v1alpha1\nkind: Task\nmetadata:\n  name: coding-agent-runner\nspec:\n  workspaceRef: local-dev-workspace\n  gateway: secure-egress\n  sandbox:\n    image: python:3.11-slim\n    resources:\n      cpu: \"2\"\n      memory: 4Gi\n  command: [\"python\", \"-m\", \"agent.runner\"]",
-     "instructions": "Define a declarative agent task manifest for local and cluster execution."
+     "fileName": "agent-workspace.ax.yaml",
+     "code": "apiVersion: ax.dev/v1alpha1\nkind: Workspace\nmetadata:\n  name: coding-agent-sandbox\nspec:\n  isolation: gVisor\n  network:\n    egress:\n      - to: api.anthropic.com\n        ports: [443]\n      - to: github.com\n        ports: [443]\n  storage:\n    ephemeralBytes: 5Gi\n    mountPath: /workspace",
+     "instructions": "Define a sandboxed execution workspace for an autonomous agent using declarative AX syntax."
     },
     {
      "type": "quiz",
-     "question": "What are the three core manifest types used by AX to declare agent workloads?",
+     "question": "Why does AX separate agent configuration into Workspace, Gateway, and Task manifests?",
      "options": [
-      "Workspace, Gateway, and Task",
-      "Pod, Service, and Ingress",
-      "Agent, Prompt, and Tool",
-      "Cluster, Node, and Replica"
+      "To decouple agent runtime sandboxing and network policy from prompt execution and scheduling",
+      "To compile Python agent code into native Rust binaries automatically",
+      "To eliminate the requirement for container runtimes like containerd on Kubernetes",
+      "To allow agents to directly alter their own Kubernetes RBAC permissions"
      ],
      "correctIndex": 0,
-     "explanation": "AX structures agent workloads around Workspace, Gateway, and Task manifests to unify local and cluster environments."
+     "explanation": "Separating Workspace (isolation/storage/network), Gateway (API/tool routing), and Task (execution prompt/context) ensures deterministic security boundaries independent of task execution."
     }
    ],
    "share": {
-    "headline": "Unify Local and Cluster AI Agent Workloads with AX",
-    "tldr": "Declare coding agents as clean Workspace, Gateway, and Task manifests to run identically from laptops to GKE.",
+    "headline": "Standardize agent execution environments with AX manifests",
+    "tldr": "AX enables declaring agent sandboxes once for local machine testing and production GKE deployment.",
     "teamUses": [
-     "Standardize our multi-agent sandbox execution across developer machines and staging clusters.",
-     "Enforce consistent network egress rules for autonomous agents using Gateway manifests."
+     "Port local autonomous testing sandboxes directly to GKE without rewriting networking rules",
+     "Enforce strict egress boundaries for external LLM tool calls"
     ],
-    "callToAction": "Want to spike on migrating our agent runner to AX this sprint? Let's pair."
+    "callToAction": "I can spike an AX manifest to mirror our local Claude Code sandbox in our staging cluster."
    },
    "diagram": {
-    "title": "AX Agent Pipeline",
-    "caption": "From local development to Kubernetes cluster execution",
+    "title": "AX Manifest Pipeline",
+    "caption": "Unified declarative deployment across dev and production",
     "rows": [
      [
       {
-       "label": "Workspace Manifest",
-       "sub": "Local dev context",
-       "tone": "blue"
-      },
-      {
-       "label": "Gateway Manifest",
-       "sub": "Network & keys",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "Task Manifest",
-       "sub": "Execution spec",
+       "label": "AX Manifests",
+       "sub": "Workspace & Task",
        "tone": "violet"
       }
      ],
      [
       {
-       "label": "Kubernetes Cluster",
-       "sub": "GKE / Local runtime",
+       "label": "Local Minikube",
+       "sub": "gVisor Sandbox",
+       "tone": "blue"
+      },
+      {
+       "label": "Production GKE",
+       "sub": "Identical Policies",
        "tone": "emerald"
       }
      ]
     ]
    },
    "sourceUrl": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/",
-   "sourceName": "Google Developers Blog"
+   "sourceName": "developers.googleblog.com"
   },
   {
-   "id": "adk-for-kotlin-2-0",
+   "id": "kotlin-adk-2-graph-workflows",
    "tag": "agentic",
    "difficulty": "advanced",
    "readMinutes": 4,
-   "title": "ADK for Kotlin 2.0: Graph-Based JVM Agents",
-   "tldr": "Agent Development Kit for Kotlin 2.0 brings graph-based workflow orchestration to the JVM with an idiomatic DSL. It features typed function nodes, classifier-based routing, declarative retries, and bidirectional live streaming.",
-   "whyItMatters": "Provides enterprise backend teams with a production-grade, strongly-typed framework for building complex multi-agent workflows.",
+   "title": "Announcing ADK for Kotlin 2.0: Graph Workflows for the JVM",
+   "tldr": "Google released Agent Development Kit (ADK) for Kotlin 2.0, introducing graph-based agent orchestration to the JVM. The release features a type-safe Kotlin DSL, dynamic ClassifierNode routing, declarative retries, and built-in human-in-the-loop checkpoints.",
+   "whyItMatters": "Allows JVM-heavy enterprise architectures to orchestrate multi-agent workflows with compile-time type safety and OpenTelemetry support instead of bolting on fragile Python sidecars.",
    "whyItMattersByRole": {
-    "backend": "Integrates robust agent state management and retries directly into Kotlin services."
+    "backend": "Integrates agentic pipelines directly into Spring Boot and Ktor services with native coroutine streaming.",
+    "staff": "Provides deterministic human approval gates and structured state auditing needed for enterprise compliance."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "code",
-     "language": "typescript",
-     "fileName": "WorkflowGraph.kt",
-     "code": "val agentGraph = workflowGraph {\n    node(\"analyzer\") { input: CodeInput ->\n        // Typed node execution logic\n        AnalysisResult(input.files, riskLevel = \"LOW\")\n    }\n    edge(\"analyzer\", ClassifierNode::class)\n    retryPolicy(maxAttempts = 3)\n}",
-     "instructions": "Configure a typed graph workflow with the Kotlin ADK DSL."
+     "language": "kotlin",
+     "fileName": "AgentWorkflow.kt",
+     "code": "val workflow = agentWorkflow(\"pr-review-pipeline\") {\n    val triage = node(\"triage\", ClassifierNode<PRContext>()) {\n        route(PRType.RISKY) to \"humanCheckpoint\"\n        route(PRType.TRIVIAL) to \"autoMergeNode\"\n    }\n    val humanReview = checkpointNode(\"humanCheckpoint\") {\n        timeout = Duration.ofHours(24)\n    }\n    triage.connect()\n}",
+     "instructions": "Construct a graph-based workflow with human review checkpoints using ADK for Kotlin 2.0 DSL."
     },
     {
      "type": "quiz",
-     "question": "Which feature does ADK for Kotlin 2.0 provide for JVM workflow orchestration?",
+     "question": "What is the primary architectural advantage of using Kotlin ADK 2.0's ClassifierNode over an unstructured LLM loop?",
      "options": [
-      "Graph-based workflows with a typed Kotlin DSL",
-      "Automatic conversion of SQL databases into vector stores",
-      "Client-side rendering of React components in the JVM",
-      "Direct compilation of Kotlin bytecode to LLM weights"
+      "It guarantees zero memory allocation by compiling to WebAssembly",
+      "It provides deterministic, typed routing of state transitions across nodes with built-in retry guarantees",
+      "It removes the requirement for API keys when calling Claude models",
+      "It forces all LLM token generation to execute entirely synchronous on a single thread"
      ],
-     "correctIndex": 0,
-     "explanation": "ADK for Kotlin 2.0 introduces graph-based workflow orchestration with an idiomatic Kotlin DSL and typed nodes."
+     "correctIndex": 1,
+     "explanation": "ClassifierNode formalizes typed evaluation branches, preventing conversational loops from diverging without audit trails or state guarantees."
     }
    ],
    "share": {
-    "headline": "Production-Ready JVM Agents with Kotlin ADK 2.0",
-    "tldr": "Build robust graph workflows with typed nodes, declarative retries, and live streaming on the JVM.",
+    "headline": "JVM-native graph agents with ADK for Kotlin 2.0",
+    "tldr": "Kotlin ADK 2.0 brings typed graph orchestration, human approvals, and OpenTelemetry to JVM agents.",
     "teamUses": [
-     "Orchestrate multi-step backend code generation tasks with strong typing.",
-     "Implement human-in-the-loop checkpoints inside our existing Kotlin microservices."
+     "Orchestrate enterprise PR and database review bots directly inside backend JVM services",
+     "Implement resilient human-in-the-loop pause and resume states natively"
     ],
-    "callToAction": "Let's review the Kotlin ADK graph DSL for our next backend automation service."
+    "callToAction": "Let me know if you want to prototype replacing our external Python agent orchestrator with Kotlin ADK."
    },
    "diagram": {
-    "title": "Kotlin ADK Flow",
-    "caption": "Typed graph execution on the JVM",
+    "title": "Kotlin ADK 2 Graph",
+    "caption": "Typed orchestration graph with human review gates",
     "rows": [
      [
       {
-       "label": "Input Payload",
-       "sub": null,
+       "label": "Input Context",
+       "sub": "Typed Payload",
        "tone": "neutral"
-      },
+      }
+     ],
+     [
       {
-       "label": "Typed Function Node",
-       "sub": null,
+       "label": "ClassifierNode",
+       "sub": "Conditional Route",
        "tone": "blue"
       }
      ],
      [
       {
-       "label": "Classifier Node",
-       "sub": null,
+       "label": "Auto-Action",
+       "sub": "Fast Path",
+       "tone": "emerald"
+      },
+      {
+       "label": "Human Checkpoint",
+       "sub": "Suspend Coroutine",
        "tone": "amber"
-      },
-      {
-       "label": "Retry Policy",
-       "sub": null,
-       "tone": "violet"
-      }
-     ],
-     [
-      {
-       "label": "Checkpoint / Output",
-       "sub": null,
-       "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://developers.googleblog.com/announcing-adk-for-kotlin-2-0-graph-based-workflows-and-production-ready-agents-for-the-jvm/",
-   "sourceName": "Google Developers Blog"
+   "sourceUrl": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/",
+   "sourceName": "developers.googleblog.com"
   },
   {
-   "id": "gpt-6-3-astra-release",
-   "tag": "modelRelease",
-   "difficulty": "beginner",
-   "readMinutes": 2,
-   "title": "GPT-6.3 Astra: Persistent Mode & 3D Capabilities",
-   "tldr": "OpenAI's GPT-6.3 Astra introduces a dramatic reduction in task costs alongside native multimodal audio, video, and advanced 3D rendering. It also features a new persistent mode designed for extended agent execution.",
-   "whyItMatters": "Significantly lowers the economics of running complex multi-step reasoning and multimedia generation tasks in production.",
-   "whyItMattersByRole": {
-    "fullstack": "Leverage native multimodal and persistent execution for rich client experiences.",
-    "backend": "Optimize token spend and latency for heavy automated pipelines."
-   },
-   "sandbox": [
-    {
-     "type": "quiz",
-     "question": "What is a primary architectural highlight of GPT-6.3 Astra for automated workflows?",
-     "options": [
-      "Persistent mode and lower cost per task",
-      "Mandatory cloud-only offline execution",
-      "Exclusive support for single-line shell commands",
-      "Removal of all multimodal capabilities"
-     ],
-     "correctIndex": 0,
-     "explanation": "GPT-6.3 Astra introduces persistent mode and significantly lower cost per task, making long-running agent workflows more viable."
-    }
-   ],
-   "share": {
-    "headline": "Leveraging GPT-6.3 Astra's Persistent Mode",
-    "tldr": "Explore cheaper task economics and extended execution capabilities for complex agent workflows.",
-    "teamUses": [
-     "Test persistent mode for long-running code refactoring and migration tasks.",
-     "Evaluate cost savings on our high-volume automated summarization pipelines."
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Astra Capabilities",
-    "caption": "New dimensions in model performance",
-    "rows": [
-     [
-      {
-       "label": "Persistent Mode",
-       "sub": null,
-       "tone": "emerald"
-      },
-      {
-       "label": "Lower Task Cost",
-       "sub": null,
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Native Multimodal",
-       "sub": null,
-       "tone": "violet"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
-   "sourceName": "Latent Space"
-  },
-  {
-   "id": "ai-hulud-malicious-campaign",
+   "id": "shot-scraper-video-agent-observability",
    "tag": "agentic",
-   "difficulty": "intermediate",
+   "difficulty": "beginner",
    "readMinutes": 3,
-   "title": "AI Hulud: Malicious Campaign Targeting AI Agents",
-   "tldr": "A live malicious campaign named AI Hulud is actively targeting AI agent environments by exploiting loose tool permissions and sandbox boundaries. Security researchers urge immediate hardening of agent authorization layers.",
-   "whyItMatters": "Compromised agent tools can lead to unauthorized data exfiltration and arbitrary command execution across development and production systems.",
+   "title": "shot-scraper Video: Visual Execution Traces for Browser Agents",
+   "tldr": "Simon Willison updated shot-scraper with a dedicated video command that records automated browser interactions directly from CLI environments. Browser-use agents can now capture video recordings of headless sessions to simplify failure debugging and regression testing.",
+   "whyItMatters": "Provides an immediate, low-overhead way for autonomous web agents to leave verifiable visual traces when automated integration tests or scraping tasks break.",
    "whyItMattersByRole": {
-    "backend": "Audit internal MCP server permissions and API key scopes immediately.",
-    "staff": "Establish organization-wide security guardrails for autonomous agent tool use."
+    "fullstack": "Allows automated frontend verification agents to record exactly where DOM hydration or animation race conditions broke interaction tests.",
+    "backend": "Captures visual artifacts during end-to-end synthetic monitoring runs triggered by headless backend agents."
    },
    "sandbox": [
     {
      "type": "snippet",
-     "kind": "mcpConfig",
-     "language": "json",
-     "fileName": ".mcp.json",
-     "code": "{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/safe/workspace\"],\n      \"disabled\": false,\n      \"autoApprove\": []\n    }\n  }\n}",
-     "instructions": "Restrict MCP server tool permissions to prevent unauthorized access."
+     "kind": "cli",
+     "language": "bash",
+     "fileName": "terminal",
+     "code": "shot-scraper video https://staging.internal.app/dashboard \\\n  --duration 5000 \\\n  --output agent-run.mp4 \\\n  --viewport 1280 800 \\\n  --javascript \"document.querySelector('#submit-btn').click();\"",
+     "instructions": "Instruct an autonomous agent to execute browser interactions and capture an MP4 video trace."
     },
     {
      "type": "quiz",
-     "question": "What is the primary vector targeted by the AI Hulud malicious campaign against agents?",
+     "question": "Why is video capture via shot-scraper preferred over static screenshot capture for debugging autonomous browser agents?",
      "options": [
-      "Loose tool permissions and unconstrained sandbox access",
-      "Insufficient GPU memory allocation",
-      "Outdated CSS frameworks in frontend apps",
-      "Slow database index lookup times"
+      "Video captures temporal UI failures like race conditions, toast dismissals, and dynamic modal transitions",
+      "Video files require significantly less disk storage than single WebP screenshots",
+      "LLM context windows can parse raw MP4 binary streams faster than image tokens",
+      "Playwright and Puppeteer cannot take static screenshots on modern Linux servers"
      ],
      "correctIndex": 0,
-     "explanation": "The campaign targets poorly scoped tool permissions and sandboxes, highlighting the need for strict least-privilege MCP configurations."
+     "explanation": "Ephemeral UI behaviors like loading spinners, transient banners, and CSS animation locks are missed by discrete screenshots but easily debugged via continuous video."
     }
    ],
    "share": {
-    "headline": "Defending Agent Workflows Against AI Hulud",
-    "tldr": "Harden MCP server configurations and restrict tool auto-approvals to prevent agent supply-chain exploits.",
+    "headline": "Capture visual agent sessions with shot-scraper video",
+    "tldr": "shot-scraper video provides terminal-friendly video recordings of autonomous browser runs.",
     "teamUses": [
-     "Audit all local .mcp.json files across team workstations for overly broad filesystem paths.",
-     "Disable auto-approval flags for destructive tool actions in our agent setup."
+     "Attach MP4 run logs to automated agent bug reports",
+     "Visually audit web scraping and synthetic user test runs"
     ],
-    "callToAction": "Let's run a security check on our active MCP configurations this afternoon."
+    "callToAction": "We can add shot-scraper video to our agent CLI toolbelt to record end-to-end failure traces."
    },
    "diagram": {
-    "title": "Agent Security",
-    "caption": "Hardening the agent execution boundary",
+    "title": "Agent Visual Trace",
+    "caption": "Headless interaction recording pipeline",
     "rows": [
      [
       {
-       "label": "MCP Server",
-       "sub": "Filesystem / Shell",
-       "tone": "amber"
-      },
-      {
-       "label": "Tool Scoping",
-       "sub": "Least Privilege",
-       "tone": "emerald"
+       "label": "Agent CLI Action",
+       "sub": "shot-scraper video",
+       "tone": "violet"
       }
      ],
      [
       {
-       "label": "Sandbox Isolation",
-       "sub": "Container Boundary",
-       "tone": "violet"
+       "label": "Headless Browser",
+       "sub": "JS Execution & DOM",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "Artifact: MP4",
+       "sub": "Temporal Audit Trail",
+       "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://www.air.security/blog-posts/ai-hulud",
-   "sourceName": "Hacker News"
+   "sourceUrl": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+   "sourceName": "simonwillison.net"
+  },
+  {
+   "id": "on-device-structured-decisions-edge",
+   "tag": "perf",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "On-Device Structured Decisions via Google AI Edge Gallery",
+   "tldr": "Google unveiled single-pass on-device structured decision tasks (Boolean, Choice, and Score) running in sub-millisecond latencies using MediaPipe and ML Kit. Developers can perform local classification, content moderation, and UI gatekeeping without cloud roundtrips or API token costs.",
+   "whyItMatters": "Removes per-query LLM costs and network latencies for simple routing decisions while providing 100% offline uptime and zero privacy leakage.",
+   "whyItMattersByRole": {
+    "mobile": "Executes UI validation and pre-filtering logic instantly on Android and iOS without pinging cloud endpoints.",
+    "frontend": "Runs calibrated client-side decision trees via WebAssembly in the browser without backend API dependencies."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "claudeMd",
+     "language": "markdown",
+     "fileName": "CLAUDE.md",
+     "code": "## On-Device vs Cloud Decision Guidelines\n- NEVER call cloud LLM APIs (Claude, OpenAI) for binary checks, basic intent classification, or scalar scoring.\n- Prefer local edge tasks (MediaPipe / ONNX / structured edge decision models) when latency must be <50ms.\n- Reserve cloud frontier models for complex multi-step reasoning, generative synthesis, and agentic tool use.",
+     "instructions": "Add an architecture rule to prevent routing simple boolean/choice classifications to cloud LLM APIs."
+    },
+    {
+     "type": "quiz",
+     "question": "What is the primary engineering tradeoff when shifting simple decisions from a cloud LLM to an on-device Edge model?",
+     "options": [
+      "Edge models eliminate per-token cloud costs and network latency but require local binary asset distribution and constrained context sizes",
+      "Edge models always achieve higher reasoning benchmarks than 500-billion-parameter cloud models",
+      "Edge models cannot run inside mobile or desktop client applications",
+      "Edge models require continuous internet access to validate cryptographic licenses"
+     ],
+     "correctIndex": 0,
+     "explanation": "On-device models run with microsecond latency, zero token cost, and offline privacy, but trade off open-ended knowledge and require bundling model assets."
+    }
+   ],
+   "share": {
+    "headline": "Replace cloud LLM pings with sub-millisecond edge decisions",
+    "tldr": "MediaPipe and Google AI Edge enable single-pass structured decisions on-device with zero API fees.",
+    "teamUses": [
+     "Pre-filter and moderate user input locally before passing payload to expensive cloud reasoning models",
+     "Implement instant, offline-capable UI toggles and input validations"
+    ],
+    "callToAction": "I can audit our edge endpoints to identify simple classification calls we can move on-device."
+   },
+   "diagram": {
+    "title": "Hybrid Decision Gate",
+    "caption": "Edge filtering before cloud escalation",
+    "rows": [
+     [
+      {
+       "label": "Client Input",
+       "sub": "Raw Request",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "Edge Decision",
+       "sub": "<5ms Structured Gate",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "Local Action",
+       "sub": "Handled Offline",
+       "tone": "emerald"
+      },
+      {
+       "label": "Frontier LLM",
+       "sub": "Escalate Complex",
+       "tone": "amber"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/",
+   "sourceName": "developers.googleblog.com"
   }
  ]
 }
