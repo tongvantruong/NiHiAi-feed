@@ -1,115 +1,113 @@
 {
- "id": "briefing-2026-12-14",
- "date": "2026-12-14T00:00:00.000",
- "headline": "Declarative AX Agents, Kotlin ADK 2.0, Shot-Scraper Video & Edge AI",
+ "id": "briefing-2026-12-16",
+ "date": "2026-12-16T00:00:00.000",
+ "headline": "AI Agents in Kubernetes, Fly Sprites Sandboxing, and Vercel Concurrency",
  "audioUri": "today.mp3",
- "durationMs": 209350,
+ "durationMs": 103500,
  "keyTakeaways": [
-  "Run identical agent sandboxes locally and on Kubernetes using Google's new AX manifests.",
-  "Orchestrate resilient JVM agent workflows with Kotlin ADK 2.0 graph DSL and human checkpoints.",
-  "Equip headless browser agents with video recording via shot-scraper to debug autonomous runs visually."
+  "You can now declare coding agents once as AX manifests and run them seamlessly from your laptop to Kubernetes and GKE.",
+  "Fly Sprites 2.0 provides lightning-fast lightweight sandboxing for running untrusted agent code execution securely.",
+  "Vercel's Workflow SDK now offers built-in concurrency locks via experimental_lock to protect shared resources."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Intro",
-   "text": "Welcome back to NiHi A.I., your daily technical briefing for engineers building autonomous workflows with Claude Code and modern agent stacks. Today, Google standardizes agent deployments from laptop to Kubernetes, Kotlin releases a graph-based agent framework, Simon Willison gives web agents eyes that record video, and Google AI Edge brings sub-millisecond structured decisions completely offline. Let us dive into the details."
+   "text": "Welcome to your daily briefing from NiHi A.I., built specifically for senior engineers shipping production code with modern developer tools and multi-agent workflows."
   },
   {
-   "startMs": 27950,
-   "title": "AX Agent Manifests",
-   "text": "First, Google Developer Blog introduced AX, an open specification declaring agent workloads across local development and production Kubernetes. Today, running a sandbox agent locally often diverges sharply from production clusters due to networking policies, environment variables, and sandbox mounts. AX solves this by formalizing agent setups into three primitives: a Workspace, a Gateway, and a Task. Engineers can now define environment boundaries once, spin them up on local Kind or Minikube, inspect process visibility, and commit the identical manifests to production GKE clusters."
+   "startMs": 11550,
+   "title": "Run AI agents on Kubernetes with AX",
+   "text": "First up, running coding agents locally versus in production. A new guide from Google Developers shows how to declare AI agent workloads using AX manifests, letting you run agents identically on your local machine and on Kubernetes without rewriting your sandbox configuration."
   },
   {
-   "startMs": 67850,
-   "title": "ADK for Kotlin 2.0",
-   "text": "Second, Google announced the Agent Development Kit for Kotlin version two point zero. This brings graph-based workflow orchestration natively to the J V M. Instead of relying on ad-hoc state loops, Kotlin ADK 2.0 introduces a typed domain-specific language featuring ClassifierNode routing, declarative exponential retries, and explicit human-in-the-loop checkpoints. It features bi-directional streaming, OpenTelemetry tracing, and pluggable adapters for Claude, Open A I, and Spring A I. For enterprise backend teams with strict typing requirements, it eliminates the need to maintain parallel Python agent runtimes."
+   "startMs": 30500,
+   "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent",
+   "text": "Next up, sandboxing untrusted execution. Simon Willison highlighted the release of Fly Sprites two point zero, pairing it with Datasette Agent to give coding agents a secure, lightning-fast ephemeral execution environment."
   },
   {
-   "startMs": 109350,
-   "title": "Shot-Scraper Video for Agents",
-   "text": "Third, Simon Willison demonstrated shot-scraper video, an extension to his CLI utility designed to let automated web agents record videos of their browsing sessions. Debugging browser-use agents through raw DOM logs or scattered static screenshots often fails when transient animations or subtle race conditions cause navigation failures. By handing agents a simple CLI command to record designated viewports during task execution, developers and monitoring tools receive lightweight, frame-accurate video evidence of failures in C I and production."
+   "startMs": 46100,
+   "title": "Workflow SDK adds concurrency controls",
+   "text": "Moving on to infrastructure and orchestration, Vercel updated their Workflow SDK to add native concurrency controls. By using experimental lock, you can now limit how many workflow runs hit a shared service at once, suspending waiting runs automatically without burning compute."
   },
   {
-   "startMs": 148100,
-   "title": "On-Device Edge Structured Decisions",
-   "text": "Finally, Google AI Edge Gallery highlighted single-pass structured decisions running locally across Android, iOS, and desktop web. By deploying optimized MediaPipe and ML Kit tasks, developers can resolve boolean, multi-class choice, and scalar score evaluations in single-digit milliseconds completely on-device. This removes token costs, cuts round-trip network latency, and ensures core routing logic functions without connectivity or sensitive user data leaving the local device."
+   "startMs": 65425,
+   "title": "Tuning evaluation metrics to your agent's domain",
+   "text": "Finally, agent evaluations. Google Developers published a practical walkthrough on tuning evaluation metrics to your specific domain rules, moving beyond default AutoRaters to reliably catch regressions in your coding agent traces."
   },
   {
-   "startMs": 179250,
+   "startMs": 81500,
    "title": "Takeaways",
-   "text": "To summarize today's takeaways: standardise agent runtime boundaries using declarative manifests like AX, adopt typed graph orchestrators on the J V M to enforce audit trails and human approvals, and give autonomous agents visual recorder tools to simplify automated debugging."
+   "text": "Key takeaways for today: unify your agent runtimes across local and Kubernetes environments with AX manifests, isolate untrusted execution using Fly Sprites, and manage shared resource limits with Vercel workflow locks."
   },
   {
-   "startMs": 198775,
+   "startMs": 97400,
    "title": "Outro",
-   "text": "That wraps up today's edition of NiHi A.I. Check your project configurations, test your sandboxes, and build resilient workflows. See you tomorrow."
+   "text": "That is all for today's briefing from NiHi A.I. Keep shipping, and we will see you tomorrow."
   }
  ],
  "items": [
   {
-   "id": "ax-agent-manifests-kubernetes",
+   "id": "run-ai-agents-on-kubernetes-with-ax",
    "tag": "agentic",
    "difficulty": "intermediate",
-   "readMinutes": 4,
-   "title": "Declare AI Agent Workloads Once from Laptop to Kubernetes with AX",
-   "tldr": "Google introduced AX manifests to standardize AI agent sandboxes across local developer environments and production Kubernetes clusters. By abstracting agent workloads into Workspace, Gateway, and Task resources, teams eliminate drift between local debugging and cloud execution.",
-   "whyItMatters": "Prevents catastrophic runtime drift and sandbox privilege escapes when migrating autonomous coding agents from local dev machines to production clusters.",
+   "readMinutes": 3,
+   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+   "tldr": "An AI agent that runs on your laptop usually needs a second setup on a Kubernetes cluster because the sandbox, files, network rules, keys, and machine sizes change. This post declares a coding agent as three AX manifests (a Workspace, a Gateway, and a Task), runs it on a local cluster, and copies the manifests to GKE.",
+   "whyItMatters": "Eliminating configuration drift between local agent development and production clusters saves teams hours of debugging environment-specific sandbox failures.",
    "whyItMattersByRole": {
-    "backend": "Standardizes agent container lifecycle, egress policies, and volume mounts without maintaining custom Docker orchestration scripts.",
-    "staff": "Establishes a unified declarative specification for agent isolation, compliance, and cluster resource quotas."
+    "backend": "Standardizes containerized execution boundaries for autonomous tool-calling loops.",
+    "staff": "Provides a reproducible deployment blueprint for enterprise agent rollouts."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "config",
      "language": "yaml",
-     "fileName": "agent-workspace.ax.yaml",
-     "code": "apiVersion: ax.dev/v1alpha1\nkind: Workspace\nmetadata:\n  name: coding-agent-sandbox\nspec:\n  isolation: gVisor\n  network:\n    egress:\n      - to: api.anthropic.com\n        ports: [443]\n      - to: github.com\n        ports: [443]\n  storage:\n    ephemeralBytes: 5Gi\n    mountPath: /workspace",
-     "instructions": "Define a sandboxed execution workspace for an autonomous agent using declarative AX syntax."
+     "fileName": "agent-task.yaml",
+     "code": "apiVersion: ax.dev/v1alpha1\nkind: Task\nmetadata:\n  name: coding-agent-run\nspec:\n  workspaceRef: dev-workspace\n  gatewayRef: internal-gateway\n  timeout: 300s\n  resources:\n    cpu: \"2\"\n    memory: 4Gi",
+     "instructions": "Define an AX task manifest for your coding agent sandbox."
     },
     {
      "type": "quiz",
-     "question": "Why does AX separate agent configuration into Workspace, Gateway, and Task manifests?",
+     "question": "What is the primary benefit of using AX manifests for coding agents?",
      "options": [
-      "To decouple agent runtime sandboxing and network policy from prompt execution and scheduling",
-      "To compile Python agent code into native Rust binaries automatically",
-      "To eliminate the requirement for container runtimes like containerd on Kubernetes",
-      "To allow agents to directly alter their own Kubernetes RBAC permissions"
+      "It automatically generates unit tests for your codebase.",
+      "It ensures identical sandbox execution environments from laptop to Kubernetes.",
+      "It eliminates the need for any API keys.",
+      "It translates Python code directly into Go."
      ],
-     "correctIndex": 0,
-     "explanation": "Separating Workspace (isolation/storage/network), Gateway (API/tool routing), and Task (execution prompt/context) ensures deterministic security boundaries independent of task execution."
+     "correctIndex": 1,
+     "explanation": "AX abstracts sandbox, network, and file rules so agents run identically locally and in production."
     }
    ],
    "share": {
-    "headline": "Standardize agent execution environments with AX manifests",
-    "tldr": "AX enables declaring agent sandboxes once for local machine testing and production GKE deployment.",
+    "headline": "Run agents from laptop to K8s with AX",
+    "tldr": "Use AX manifests to maintain identical agent sandboxes across local environments and Kubernetes clusters.",
     "teamUses": [
-     "Port local autonomous testing sandboxes directly to GKE without rewriting networking rules",
-     "Enforce strict egress boundaries for external LLM tool calls"
+     "Audit our current local agent runner configuration against AX workspace specs.",
+     "Spike a local Kubernetes deployment for our multi-agent coding workflows."
     ],
-    "callToAction": "I can spike an AX manifest to mirror our local Claude Code sandbox in our staging cluster."
+    "callToAction": "Want to spike an AX manifest for our staging environment this week?"
    },
    "diagram": {
-    "title": "AX Manifest Pipeline",
-    "caption": "Unified declarative deployment across dev and production",
+    "title": "AX Agent Workflow",
+    "caption": "From local development to cluster execution",
     "rows": [
      [
       {
-       "label": "AX Manifests",
-       "sub": "Workspace & Task",
-       "tone": "violet"
-      }
-     ],
-     [
-      {
-       "label": "Local Minikube",
-       "sub": "gVisor Sandbox",
+       "label": "Laptop Workspace",
+       "sub": "Local AX Manifest",
        "tone": "blue"
       },
       {
-       "label": "Production GKE",
-       "sub": "Identical Policies",
+       "label": "AX Gateway",
+       "sub": "Policy & Routing",
+       "tone": "neutral"
+      },
+      {
+       "label": "Kubernetes / GKE",
+       "sub": "Production Task",
        "tone": "emerald"
       }
      ]
@@ -119,94 +117,16 @@
    "sourceName": "developers.googleblog.com"
   },
   {
-   "id": "kotlin-adk-2-graph-workflows",
-   "tag": "agentic",
-   "difficulty": "advanced",
-   "readMinutes": 4,
-   "title": "Announcing ADK for Kotlin 2.0: Graph Workflows for the JVM",
-   "tldr": "Google released Agent Development Kit (ADK) for Kotlin 2.0, introducing graph-based agent orchestration to the JVM. The release features a type-safe Kotlin DSL, dynamic ClassifierNode routing, declarative retries, and built-in human-in-the-loop checkpoints.",
-   "whyItMatters": "Allows JVM-heavy enterprise architectures to orchestrate multi-agent workflows with compile-time type safety and OpenTelemetry support instead of bolting on fragile Python sidecars.",
+   "id": "fly-sprites-datasette-agent",
+   "tag": "mcp",
+   "difficulty": "intermediate",
+   "readMinutes": 2,
+   "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent",
+   "tldr": "Fly.io released Sprites 2.0, an upgraded version of their sandboxing product designed for running isolated workloads. A new plugin lets Datasette Agent sessions securely execute code inside these lightweight micro-VMs.",
+   "whyItMatters": "Running untrusted code generated by LLM agents requires fast, lightweight isolation that traditional container setups cannot match in speed.",
    "whyItMattersByRole": {
-    "backend": "Integrates agentic pipelines directly into Spring Boot and Ktor services with native coroutine streaming.",
-    "staff": "Provides deterministic human approval gates and structured state auditing needed for enterprise compliance."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "code",
-     "language": "kotlin",
-     "fileName": "AgentWorkflow.kt",
-     "code": "val workflow = agentWorkflow(\"pr-review-pipeline\") {\n    val triage = node(\"triage\", ClassifierNode<PRContext>()) {\n        route(PRType.RISKY) to \"humanCheckpoint\"\n        route(PRType.TRIVIAL) to \"autoMergeNode\"\n    }\n    val humanReview = checkpointNode(\"humanCheckpoint\") {\n        timeout = Duration.ofHours(24)\n    }\n    triage.connect()\n}",
-     "instructions": "Construct a graph-based workflow with human review checkpoints using ADK for Kotlin 2.0 DSL."
-    },
-    {
-     "type": "quiz",
-     "question": "What is the primary architectural advantage of using Kotlin ADK 2.0's ClassifierNode over an unstructured LLM loop?",
-     "options": [
-      "It guarantees zero memory allocation by compiling to WebAssembly",
-      "It provides deterministic, typed routing of state transitions across nodes with built-in retry guarantees",
-      "It removes the requirement for API keys when calling Claude models",
-      "It forces all LLM token generation to execute entirely synchronous on a single thread"
-     ],
-     "correctIndex": 1,
-     "explanation": "ClassifierNode formalizes typed evaluation branches, preventing conversational loops from diverging without audit trails or state guarantees."
-    }
-   ],
-   "share": {
-    "headline": "JVM-native graph agents with ADK for Kotlin 2.0",
-    "tldr": "Kotlin ADK 2.0 brings typed graph orchestration, human approvals, and OpenTelemetry to JVM agents.",
-    "teamUses": [
-     "Orchestrate enterprise PR and database review bots directly inside backend JVM services",
-     "Implement resilient human-in-the-loop pause and resume states natively"
-    ],
-    "callToAction": "Let me know if you want to prototype replacing our external Python agent orchestrator with Kotlin ADK."
-   },
-   "diagram": {
-    "title": "Kotlin ADK 2 Graph",
-    "caption": "Typed orchestration graph with human review gates",
-    "rows": [
-     [
-      {
-       "label": "Input Context",
-       "sub": "Typed Payload",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "ClassifierNode",
-       "sub": "Conditional Route",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Auto-Action",
-       "sub": "Fast Path",
-       "tone": "emerald"
-      },
-      {
-       "label": "Human Checkpoint",
-       "sub": "Suspend Coroutine",
-       "tone": "amber"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/",
-   "sourceName": "developers.googleblog.com"
-  },
-  {
-   "id": "shot-scraper-video-agent-observability",
-   "tag": "agentic",
-   "difficulty": "beginner",
-   "readMinutes": 3,
-   "title": "shot-scraper Video: Visual Execution Traces for Browser Agents",
-   "tldr": "Simon Willison updated shot-scraper with a dedicated video command that records automated browser interactions directly from CLI environments. Browser-use agents can now capture video recordings of headless sessions to simplify failure debugging and regression testing.",
-   "whyItMatters": "Provides an immediate, low-overhead way for autonomous web agents to leave verifiable visual traces when automated integration tests or scraping tasks break.",
-   "whyItMattersByRole": {
-    "fullstack": "Allows automated frontend verification agents to record exactly where DOM hydration or animation race conditions broke interaction tests.",
-    "backend": "Captures visual artifacts during end-to-end synthetic monitoring runs triggered by headless backend agents."
+    "backend": "Provides an API-driven, low-latency sandboxing target for tool execution.",
+    "fullstack": "Enables safe execution of user-submitted or AI-generated data analysis scripts."
    },
    "sandbox": [
     {
@@ -214,137 +134,186 @@
      "kind": "cli",
      "language": "bash",
      "fileName": "terminal",
-     "code": "shot-scraper video https://staging.internal.app/dashboard \\\n  --duration 5000 \\\n  --output agent-run.mp4 \\\n  --viewport 1280 800 \\\n  --javascript \"document.querySelector('#submit-btn').click();\"",
-     "instructions": "Instruct an autonomous agent to execute browser interactions and capture an MP4 video trace."
+     "code": "pip install datasette-agent-sandbox-sprites",
+     "instructions": "Install the Datasette Agent Sprites sandbox plugin."
     },
     {
      "type": "quiz",
-     "question": "Why is video capture via shot-scraper preferred over static screenshot capture for debugging autonomous browser agents?",
+     "question": "What advantage do Fly Sprites offer for AI coding agents?",
      "options": [
-      "Video captures temporal UI failures like race conditions, toast dismissals, and dynamic modal transitions",
-      "Video files require significantly less disk storage than single WebP screenshots",
-      "LLM context windows can parse raw MP4 binary streams faster than image tokens",
-      "Playwright and Puppeteer cannot take static screenshots on modern Linux servers"
+      "Infinite GPU memory scaling",
+      "Fast, lightweight sandboxed code execution environments",
+      "Direct integration with relational databases without drivers",
+      "Automatic code linting"
      ],
-     "correctIndex": 0,
-     "explanation": "Ephemeral UI behaviors like loading spinners, transient banners, and CSS animation locks are missed by discrete screenshots but easily debugged via continuous video."
+     "correctIndex": 1,
+     "explanation": "Fly Sprites provide fast, ephemeral micro-environments ideal for safe code execution by AI agents."
     }
    ],
    "share": {
-    "headline": "Capture visual agent sessions with shot-scraper video",
-    "tldr": "shot-scraper video provides terminal-friendly video recordings of autonomous browser runs.",
+    "headline": "Secure agent execution with Fly Sprites",
+    "tldr": "Integrate Fly Sprites 2.0 into your agent harness for fast, secure code sandboxing.",
     "teamUses": [
-     "Attach MP4 run logs to automated agent bug reports",
-     "Visually audit web scraping and synthetic user test runs"
+     "Evaluate Fly Sprites for our remote code execution tool in agent loops.",
+     "Benchmark startup latency compared to our current Docker-in-Docker setup."
     ],
-    "callToAction": "We can add shot-scraper video to our agent CLI toolbelt to record end-to-end failure traces."
+    "callToAction": null
    },
    "diagram": {
-    "title": "Agent Visual Trace",
-    "caption": "Headless interaction recording pipeline",
+    "title": "Sprite Sandbox",
+    "caption": "Ephemeral execution flow",
     "rows": [
      [
       {
-       "label": "Agent CLI Action",
-       "sub": "shot-scraper video",
+       "label": "Datasette Agent",
+       "sub": "Generates Code",
        "tone": "violet"
-      }
-     ],
-     [
+      },
       {
-       "label": "Headless Browser",
-       "sub": "JS Execution & DOM",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Artifact: MP4",
-       "sub": "Temporal Audit Trail",
+       "label": "Fly Sprites 2.0",
+       "sub": "Isolated Micro-VM",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+   "sourceUrl": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
    "sourceName": "simonwillison.net"
   },
   {
-   "id": "on-device-structured-decisions-edge",
+   "id": "vercel-workflow-sdk-concurrency-controls",
    "tag": "perf",
-   "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "On-Device Structured Decisions via Google AI Edge Gallery",
-   "tldr": "Google unveiled single-pass on-device structured decision tasks (Boolean, Choice, and Score) running in sub-millisecond latencies using MediaPipe and ML Kit. Developers can perform local classification, content moderation, and UI gatekeeping without cloud roundtrips or API token costs.",
-   "whyItMatters": "Removes per-query LLM costs and network latencies for simple routing decisions while providing 100% offline uptime and zero privacy leakage.",
+   "difficulty": "beginner",
+   "readMinutes": 2,
+   "title": "Workflow SDK adds concurrency controls",
+   "tldr": "The Vercel Workflow SDK now lets you limit how many workflow runs access a shared resource at once using experimental_lock(). Runs using the same key wait their turn instead of all hitting the same account or service simultaneously.",
+   "whyItMatters": "Preventing thundering-herd problems and rate-limit exhaustion against third-party APIs during heavy agentic workflows protects system stability.",
    "whyItMattersByRole": {
-    "mobile": "Executes UI validation and pre-filtering logic instantly on Android and iOS without pinging cloud endpoints.",
-    "frontend": "Runs calibrated client-side decision trees via WebAssembly in the browser without backend API dependencies."
+    "backend": "Eliminates race conditions when multiple background jobs touch shared database rows or external APIs."
    },
    "sandbox": [
     {
      "type": "snippet",
-     "kind": "claudeMd",
-     "language": "markdown",
-     "fileName": "CLAUDE.md",
-     "code": "## On-Device vs Cloud Decision Guidelines\n- NEVER call cloud LLM APIs (Claude, OpenAI) for binary checks, basic intent classification, or scalar scoring.\n- Prefer local edge tasks (MediaPipe / ONNX / structured edge decision models) when latency must be <50ms.\n- Reserve cloud frontier models for complex multi-step reasoning, generative synthesis, and agentic tool use.",
-     "instructions": "Add an architecture rule to prevent routing simple boolean/choice classifications to cloud LLM APIs."
+     "kind": "code",
+     "language": "typescript",
+     "fileName": "workflow.ts",
+     "code": "import { workflow } from '@vercel/workflow';\n\nexport default workflow(async ({ step }) => {\n  await step.run('rate-limited-api', async () => {\n    await experimental_lock('external-api-key', { maxConcurrent: 2 });\n    // Execute protected operations here\n  });\n});",
+     "instructions": "Apply an experimental lock in a Vercel workflow run."
     },
     {
      "type": "quiz",
-     "question": "What is the primary engineering tradeoff when shifting simple decisions from a cloud LLM to an on-device Edge model?",
+     "question": "What happens to waiting runs when a concurrency limit is reached using experimental_lock?",
      "options": [
-      "Edge models eliminate per-token cloud costs and network latency but require local binary asset distribution and constrained context sizes",
-      "Edge models always achieve higher reasoning benchmarks than 500-billion-parameter cloud models",
-      "Edge models cannot run inside mobile or desktop client applications",
-      "Edge models require continuous internet access to validate cryptographic licenses"
+      "They fail immediately with a timeout error.",
+      "They suspend without consuming compute until the lock is released.",
+      "They fallback to a secondary server.",
+      "They are dropped from the queue."
      ],
-     "correctIndex": 0,
-     "explanation": "On-device models run with microsecond latency, zero token cost, and offline privacy, but trade off open-ended knowledge and require bundling model assets."
+     "correctIndex": 1,
+     "explanation": "Waiting runs suspend without using compute until their turn arrives."
     }
    ],
    "share": {
-    "headline": "Replace cloud LLM pings with sub-millisecond edge decisions",
-    "tldr": "MediaPipe and Google AI Edge enable single-pass structured decisions on-device with zero API fees.",
+    "headline": "Manage workflow concurrency on Vercel",
+    "tldr": "Use experimental_lock() in Vercel's Workflow SDK to queue requests to shared resources.",
     "teamUses": [
-     "Pre-filter and moderate user input locally before passing payload to expensive cloud reasoning models",
-     "Implement instant, offline-capable UI toggles and input validations"
+     "Audit our background workflows for unthrottled API calls.",
+     "Implement experimental_lock on our AI batch-processing pipelines."
     ],
-    "callToAction": "I can audit our edge endpoints to identify simple classification calls we can move on-device."
+    "callToAction": null
    },
    "diagram": {
-    "title": "Hybrid Decision Gate",
-    "caption": "Edge filtering before cloud escalation",
+    "title": "Concurrency Lock",
+    "caption": "Resource protection flow",
     "rows": [
      [
       {
-       "label": "Client Input",
-       "sub": "Raw Request",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Edge Decision",
-       "sub": "<5ms Structured Gate",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Local Action",
-       "sub": "Handled Offline",
-       "tone": "emerald"
+       "label": "Workflow Runs",
+       "sub": "Parallel triggers",
+       "tone": "amber"
       },
       {
-       "label": "Frontier LLM",
-       "sub": "Escalate Complex",
-       "tone": "amber"
+       "label": "experimental_lock",
+       "sub": "MaxConcurrent: 2",
+       "tone": "blue"
+      },
+      {
+       "label": "Shared Service",
+       "sub": "Protected API",
+       "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/",
+   "sourceUrl": "https://vercel.com/changelog/workflow-sdk-adds-concurrency-controls",
+   "sourceName": "vercel.com"
+  },
+  {
+   "id": "tuning-evaluation-metrics-to-agent-domain",
+   "tag": "evals",
+   "difficulty": "advanced",
+   "readMinutes": 4,
+   "title": "Tuning evaluation metrics to your agent's domain",
+   "tldr": "Built-in AutoRaters give zero-setup triage across simulated agent traces, but hill-climbing prompt and tool fixes requires metrics tuned to your domain rules. This walkthrough shows how to inspect failing sessions with an open-source coding-agent skill and implement deterministic trace checks.",
+   "whyItMatters": "Generic LLM judges often miss domain-specific failure modes, making custom metric calibration essential for reliable agent iteration.",
+   "whyItMattersByRole": {
+    "staff": "Establishes quantitative regression gates for engineering teams building production agents."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "code",
+     "language": "python",
+     "fileName": "evaluate_trace.py",
+     "code": "def evaluate_tool_usage(trace):\n    for call in trace.tool_calls:\n        if call.name == 'execute_sql' and 'DROP' in call.args['query']:\n            return False, 'Prohibited SQL operation detected'\n    return True, 'Passed'",
+     "instructions": "Implement a deterministic check for agent tool-call arguments."
+    },
+    {
+     "type": "quiz",
+     "question": "Why is domain-specific metric tuning necessary alongside default AutoRaters?",
+     "options": [
+      "AutoRaters are too expensive to run in production.",
+      "Generic judges fail to catch subtle, domain-specific logic and safety regressions.",
+      "AutoRaters only support JavaScript evaluation traces.",
+      "Domain metrics eliminate the need for any test datasets."
+     ],
+     "correctIndex": 1,
+     "explanation": "Default AutoRaters provide a baseline, but specialized business logic requires tailored evaluation rules."
+    }
+   ],
+   "share": {
+    "headline": "Tune agent evaluation metrics",
+    "tldr": "Combine deterministic trace checks with custom judges to accurately catch agent regressions.",
+    "teamUses": [
+     "Review our current agent evaluation harness for domain-specific gaps.",
+     "Implement deterministic trace assertions for our critical tool calls."
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "Agent Evaluation",
+    "caption": "Custom metric calibration",
+    "rows": [
+     [
+      {
+       "label": "Agent Traces",
+       "sub": "Execution logs",
+       "tone": "neutral"
+      },
+      {
+       "label": "Deterministic Checks",
+       "sub": "Rule-based filters",
+       "tone": "blue"
+      },
+      {
+       "label": "Domain Judges",
+       "sub": "LLM calibration",
+       "tone": "violet"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
    "sourceName": "developers.googleblog.com"
   }
  ]
