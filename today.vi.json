@@ -1,132 +1,63 @@
 {
- "id": "briefing-2026-12-16-vi",
- "date": "2026-12-16T00:00:00.000",
- "headline": "AI Agent trên Kubernetes, Sandboxing với Fly Sprites, và Concurrency trong Vercel",
+ "id": "briefing-2026-12-17-vi",
+ "date": "2026-12-17T00:00:00.000",
+ "headline": "Harbor Agent Evals, Java ADK 2.0 Graphs và Tokenizers 1.0",
  "audioUri": "today.vi.mp3",
- "durationMs": 86250,
+ "durationMs": 175930,
  "keyTakeaways": [
-  "Giờ đây bạn có thể khai báo coding agent một lần dưới dạng AX manifest và chạy liền mạch từ laptop cá nhân lên Kubernetes và GKE.",
-  "Fly Sprites 2.0 mang đến giải pháp sandboxing siêu nhẹ và cực nhanh để thực thi an toàn code không đáng tin cậy từ agent.",
-  "Workflow SDK của Vercel hiện đã hỗ trợ concurrency lock tích hợp sẵn qua experimental_lock để bảo vệ tài nguyên dùng chung."
+  "Verify autonomous coding agent dựa trên state mutation có tính deterministic của container thay vì dựa vào trajectory output mong manh của LLM.",
+  "Áp dụng các workflow engine dạng graph với trạng thái pause hỗ trợ human-in-the-loop để giữ cho pipeline multi-agent trên production luôn ổn định và dự đoán được.",
+  "Nâng cấp pipeline đếm token local lên Tokenizers 1.0 để loại bỏ hiện tượng drift sliding window giữa các nền tảng."
  ],
  "transcript": [
   {
    "startMs": 0,
-   "title": "Mở đầu",
-   "text": "Chào mừng bạn đến với bản tin tổng hợp hàng ngày từ NiHi A.I., dành riêng cho các senior engineer đang ship production code với các dev tool hiện đại và workflow multi-agent."
+   "title": "Giới thiệu",
+   "text": "Chào mừng đến với NiHi A.I., bản tin kỹ thuật hàng ngày dành cho các senior engineer đang thiết kế agentic system, developer tooling và workflow mô hình ngôn ngữ hiện đại. Hôm nay, chúng ta sẽ phân tích lý do tại sao eval theo trajectory thất bại với coding agent, cách graph workflow đang được đưa vào runtime JVM enterprise, bản phát hành của tokenizers 1.0, và việc tự động hóa tạo exploit weird machine. Hãy cùng bắt đầu."
   },
   {
-   "startMs": 9430,
-   "title": "Chạy AI agent trên Kubernetes với AX",
-   "text": "Đầu tiên là câu chuyện chạy coding agent ở local so với production. Hướng dẫn mới từ Google Developers chỉ ra cách khai báo workload của AI agent bằng AX manifest, giúp bạn chạy agent đồng nhất trên máy local và Kubernetes mà không cần viết lại cấu hình sandbox."
+   "startMs": 23670,
+   "title": "Đánh giá Sandbox Agent với Harbor",
+   "text": "Đánh giá autonomous agent bằng cách parse reasoning trung gian trong chat hoặc diff sinh ra về bản chất rất dễ gãy. Google đã ra mắt Harbor sandbox evaluation dạng managed dưới dạng public preview trên nền tảng Gemini. Harbor chạy các action của agent bên trong gVisor sandbox thuộc boundary Google Cloud của bạn. Thay vì chấm điểm các bước trung gian, nó thực thi các assertion script mang tính deterministic đối với trạng thái hệ điều hành và database cuối cùng. Đối với các engineer đang ship coding agent bằng Claude Code hoặc Cursor, điều này củng cố một nguyên tắc cốt lõi: hãy test trạng thái hệ thống cuối cùng, đừng test trajectory."
   },
   {
-   "startMs": 24620,
-   "title": "Dùng Fly Sprites làm môi trường sandbox thực thi code cho Datasette Agent",
-   "text": "Tiếp theo là sandboxing cho việc thực thi code không đáng tin cậy. Simon Willison nhấn mạnh bản phát hành Fly Sprites 2.0 khi kết hợp với Datasette Agent, mang lại cho coding agent một môi trường thực thi tạm thời (ephemeral) cực nhanh và an toàn."
+   "startMs": 56860,
+   "title": "Graph Workflow trong ADK for Java 2.0",
+   "text": "Google cũng đã phát hành Agent Development Kit for Java 2.0, mang cơ chế typed graph orchestration đến với backend stack enterprise. Được xây dựng với domain-specific language (DSL) dạng fluent, nó giới thiệu classifier routing node, declarative retry, và hỗ trợ native việc pause và resume cho human-in-the-loop. Nó kết nối hai chiều với Spring Boot và Spring AI. Nếu team của bạn đã ngán ngẩm cảnh các loop agent Python không ràng buộc fail trong im lặng, mô hình graph topology mang tính deterministic sẽ cung cấp tính type-safety và khả năng replay cần thiết cho các service production."
   },
   {
-   "startMs": 38050,
-   "title": "Workflow SDK bổ sung cơ chế kiểm soát concurrency",
-   "text": "Chuyển sang mảng hạ tầng và orchestration, Vercel vừa cập nhật Workflow SDK với tính năng kiểm soát concurrency nguyên bản. Bằng cách dùng experimental lock, bạn có thể giới hạn số lượng workflow run truy cập đồng thời vào một service dùng chung, tự động tạm dừng các run đang chờ mà không tốn compute."
+   "startMs": 89570,
+   "title": "Hugging Face Tokenizers 1.0.0",
+   "text": "Hugging Face đã tag tokenizers 1.0.0, giúp ổn định thư viện Rust phổ biến đang cung cấp khả năng quản lý context window cho toàn ngành. Cột mốc này đảm bảo tính parity tuyệt đối giữa các language binding, tối ưu hóa mức sử dụng memory cross-platform, và giải quyết triệt để các edge case tinh vi trong việc tách byte pair encoding. Nếu bạn đang chạy chunking phía client hoặc ước tính chi phí trong editor tool, việc bump dependency này sẽ đảm bảo offset đồng nhất mà không bị drift context window."
   },
   {
-   "startMs": 54040,
-   "title": "Tinh chỉnh metric evaluation theo domain của agent",
-   "text": "Cuối cùng là evaluation cho agent. Google Developers vừa xuất bản bài hướng dẫn thực tế về cách tinh chỉnh metric evaluation theo domain rule cụ thể, vượt ra ngoài các AutoRaters mặc định để bắt chính xác các lỗi regression trong trace của coding agent."
+   "startMs": 115480,
+   "title": "Dynamic Weird Machine Programming",
+   "text": "Về mảng bảo mật, OpenAI đã công bố nghiên cứu về dynamic weird machine programming để audit một lỗ hổng HTTP/2 trên NGINX. Bằng cách kết hợp các frontier reasoning model với môi trường thực thi, hệ thống tự động hóa việc khám phá state machine và tạo ra các exploit primitive đáng tin cậy thông qua các hành vi weird machine phát sinh. Đối với các defensive engineering team, điều này chứng minh rằng fuzzer agent tự động có thể tìm ra các lỗ hổng logic và memory tầng sâu từ rất lâu trước khi các đợt penetration test thủ công phát hiện ra."
   },
   {
-   "startMs": 68190,
-   "title": "Điểm nhấn chính",
-   "text": "Điểm nhấn chính hôm nay: đồng nhất runtime của agent giữa local và Kubernetes bằng AX manifest, cô lập việc thực thi code không tin cậy bằng Fly Sprites, và quản lý giới hạn tài nguyên dùng chung bằng lock trong Vercel workflow."
+   "startMs": 144830,
+   "title": "Bài học rút ra",
+   "text": "Điểm lại các bài học kiến trúc cốt lõi hôm nay: Thứ nhất, eval các lượt chạy của agent bằng gVisor hoặc Docker sandbox để inspect state mutation cuối cùng thay vì dựa vào transcript của model. Thứ hai, cấu trúc các agent chain phức tạp thành typed directed graph với các checkpoint resume. Thứ ba, audit các network ingress point trước các fuzzer agent tự động trước khi kẻ tấn công triển khai chúng."
   },
   {
-   "startMs": 80660,
+   "startMs": 165460,
    "title": "Kết bài",
-   "text": "Đó là toàn bộ bản tin hôm nay từ NiHi A.I. Chúc anh em ship code mượt mà, hẹn gặp lại vào ngày mai."
+   "text": "Bản tin NiHi A.I. hôm nay đến đây là kết thúc. Hãy xem show notes để lấy cấu hình sandbox có thể chạy được và các sơ đồ kiến trúc. Hãy build hệ thống thật tin cậy, và hẹn gặp lại các bạn vào ngày mai."
   }
  ],
  "items": [
   {
-   "id": "run-ai-agents-on-kubernetes-with-ax",
-   "tag": "agentic",
+   "id": "harbor-agent-evals",
+   "tag": "evals",
    "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "Khai báo workload của AI agent một lần và chạy từ laptop lên Kubernetes với AX",
-   "tldr": "Một AI agent chạy trên laptop thường cần setup lại lần hai trên Kubernetes cluster do sandbox, file, network rule, key và cấu hình máy thay đổi. Bài viết này khai báo một coding agent bằng ba AX manifest (một Workspace, một Gateway và một Task), chạy trên local cluster, rồi sao chép manifest lên GKE.",
-   "whyItMatters": "Việc loại bỏ configuration drift giữa môi trường dev agent ở local và production cluster giúp team tiết kiệm hàng giờ debug các lỗi sandbox đặc thù theo môi trường.",
+   "readMinutes": 4,
+   "title": "State-Based Agent Eval: Harbor đưa gVisor Sandbox lên Gemini",
+   "tldr": "Google đã ra mắt managed Harbor evaluation để test agent bên trong gVisor sandbox an toàn trên Google Cloud. Thay vì chấm điểm trajectory reasoning, Harbor thực thi test suite mang tính deterministic trực tiếp trên các mutation của môi trường.",
+   "whyItMatters": "Validate output của agent thông qua conversation transcript dễ sinh ra false positive; CI chuẩn chỉnh đòi hỏi phải verify trực tiếp diff của file, container và database.",
    "whyItMattersByRole": {
-    "backend": "Chuẩn hóa ranh giới thực thi bằng container cho các vòng lặp tool-calling tự động.",
-    "staff": "Cung cấp blueprint triển khai có thể tái lập (reproducible) cho việc rollout agent quy mô enterprise."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "config",
-     "language": "yaml",
-     "fileName": "agent-task.yaml",
-     "code": "apiVersion: ax.dev/v1alpha1\nkind: Task\nmetadata:\n  name: coding-agent-run\nspec:\n  workspaceRef: dev-workspace\n  gatewayRef: internal-gateway\n  timeout: 300s\n  resources:\n    cpu: \"2\"\n    memory: 4Gi",
-     "instructions": "Định nghĩa một AX task manifest cho sandbox của coding agent."
-    },
-    {
-     "type": "quiz",
-     "question": "Lợi ích chính của việc dùng AX manifest cho coding agent là gì?",
-     "options": [
-      "Tự động tạo unit test cho codebase của bạn.",
-      "Đảm bảo môi trường thực thi sandbox đồng nhất từ laptop lên Kubernetes.",
-      "Loại bỏ hoàn toàn nhu cầu sử dụng API key.",
-      "Dịch trực tiếp mã nguồn Python sang Go."
-     ],
-     "correctIndex": 1,
-     "explanation": "AX trừu tượng hóa các quy tắc sandbox, network và file để agent chạy đồng nhất ở cả local lẫn production."
-    }
-   ],
-   "share": {
-    "headline": "Chạy agent từ laptop lên K8s với AX",
-    "tldr": "Sử dụng AX manifest để duy trì sandbox của agent đồng nhất giữa môi trường local và Kubernetes cluster.",
-    "teamUses": [
-     "Rà soát cấu hình runner của agent ở local hiện tại so với đặc tả AX workspace.",
-     "Spike thử triển khai Kubernetes ở local cho các coding workflow multi-agent."
-    ],
-    "callToAction": "Có muốn spike thử một AX manifest cho môi trường staging tuần này không?"
-   },
-   "diagram": {
-    "title": "AX Agent Workflow",
-    "caption": "Từ phát triển ở local đến thực thi trên cluster",
-    "rows": [
-     [
-      {
-       "label": "Laptop Workspace",
-       "sub": "Local AX Manifest",
-       "tone": "blue"
-      },
-      {
-       "label": "AX Gateway",
-       "sub": "Policy & Routing",
-       "tone": "neutral"
-      },
-      {
-       "label": "Kubernetes / GKE",
-       "sub": "Production Task",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/",
-   "sourceName": "developers.googleblog.com"
-  },
-  {
-   "id": "fly-sprites-datasette-agent",
-   "tag": "mcp",
-   "difficulty": "intermediate",
-   "readMinutes": 2,
-   "title": "Sử dụng Fly Sprites làm môi trường sandbox thực thi code cho Datasette Agent",
-   "tldr": "Fly.io đã ra mắt Sprites 2.0, phiên bản nâng cấp của sản phẩm sandboxing chuyên dụng để chạy các workload cô lập. Plugin mới cho phép các session Datasette Agent thực thi code an toàn bên trong các micro-VM siêu nhẹ này.",
-   "whyItMatters": "Việc chạy code không đáng tin cậy do LLM agent sinh ra đòi hỏi khả năng cô lập nhanh và nhẹ mà các mô hình container truyền thống không thể bắt kịp về tốc độ.",
-   "whyItMattersByRole": {
-    "backend": "Cung cấp môi trường sandbox điều khiển qua API với low-latency để thực thi tool.",
-    "fullstack": "Cho phép thực thi an toàn các script phân tích dữ liệu do user gửi lên hoặc AI sinh ra."
+    "backend": "Cung cấp blueprint có thể tái lập để spin-up và teardown các test database tạm thời (ephemeral) trong các lượt chạy benchmark agent.",
+    "staff": "Chuyển dịch quality gate của team từ việc dùng judge ngữ nghĩa mập mờ sang state assertion có tính deterministic và có thể tái lập."
    },
    "sandbox": [
     {
@@ -134,187 +65,284 @@
      "kind": "cli",
      "language": "bash",
      "fileName": "terminal",
-     "code": "pip install datasette-agent-sandbox-sprites",
-     "instructions": "Cài đặt plugin sandbox Sprites cho Datasette Agent."
+     "code": "docker run --rm -v $(pwd):/workspace -w /workspace alpine:latest sh -c '\n  git status --porcelain | grep -q \"^?? src/generated/\" && \\\n  ./gradlew test --quiet && echo \"EVAL_PASSED\"\n'",
+     "instructions": "Chạy kiểm tra xác minh agent trong container ở local, assert trạng thái git tree sau task."
     },
     {
      "type": "quiz",
-     "question": "Fly Sprites mang lại lợi thế gì cho các AI coding agent?",
+     "question": "Tại sao state-based evaluation lại vượt trội hơn trajectory-based evaluation đối với coding agent?",
      "options": [
-      "Mở rộng bộ nhớ GPU vô hạn",
-      "Môi trường sandbox thực thi code nhanh và nhẹ",
-      "Tích hợp trực tiếp với cơ sở dữ liệu quan hệ mà không cần driver",
-      "Tự động lint code"
+      "State evaluation xác minh xem code có thực sự compile được và pass test hay không, bất kể agent dùng tool path nào.",
+      "Trajectory evaluation tiêu tốn nhiều memory hơn đáng kể so với môi trường sandbox container.",
+      "State evaluation loại bỏ nhu cầu chạy automated test suite trên pull request của agent.",
+      "Trajectory evaluation không thể bắt được các argument của tool call trong JSON log hiện đại."
      ],
-     "correctIndex": 1,
-     "explanation": "Fly Sprites cung cấp các vi môi trường tạm thời (ephemeral) cực nhanh, lý tưởng để AI agent thực thi code an toàn."
+     "correctIndex": 0,
+     "explanation": "Agent có thể đạt được trạng thái hệ thống chính xác thông qua các trajectory mới lạ hoặc ngoài dự tính; việc eval dựa trên mutation môi trường và kết quả pass test sẽ tránh phạt nhầm các hướng giải quyết vấn đề hợp lệ khác."
     }
    ],
    "share": {
-    "headline": "Thực thi agent an toàn với Fly Sprites",
-    "tldr": "Tích hợp Fly Sprites 2.0 vào harness của agent để sandbox code nhanh và an toàn.",
+    "headline": "Đừng chấm điểm suy nghĩ của agent nữa; hãy chấm điểm các thay đổi trên filesystem của chúng",
+    "tldr": "Managed Harbor eval chạy các action của agent bên trong sandbox cô lập để verify các thay đổi state thực tế thay vì dựa vào transcript của LLM.",
     "teamUses": [
-     "Đánh giá Fly Sprites cho công cụ remote code execution trong các vòng lặp agent.",
-     "Benchmark startup latency so với setup Docker-in-Docker hiện tại của team."
+     "Đóng gói việc verify CI của Claude Code trong container gVisor hoặc Docker dùng một lần.",
+     "Thay thế các reviewer PR bằng LLM-as-a-judge mập mờ bằng script verify môi trường mang tính deterministic."
     ],
-    "callToAction": null
+    "callToAction": "Hãy chuẩn hóa một ephemeral sandbox test target cho các autonomous pull request agent của team mình."
    },
    "diagram": {
-    "title": "Sprite Sandbox",
-    "caption": "Luồng thực thi ephemeral",
+    "title": "Harbor Eval Loop",
+    "caption": "Agent chỉnh sửa container cô lập trong khi test harness có tính deterministic inspect trạng thái.",
     "rows": [
      [
       {
-       "label": "Datasette Agent",
-       "sub": "Sinh Code",
-       "tone": "violet"
-      },
+       "label": "Agent Action",
+       "sub": "Đã thực thi tool call",
+       "tone": "blue"
+      }
+     ],
+     [
       {
-       "label": "Fly Sprites 2.0",
-       "sub": "Micro-VM cô lập",
+       "label": "gVisor Sandbox",
+       "sub": "Cô lập FS & network",
+       "tone": "amber"
+      }
+     ],
+     [
+      {
+       "label": "State Assertion",
+       "sub": "Deterministic script",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
-   "sourceName": "simonwillison.net"
+   "sourceUrl": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/",
+   "sourceName": "developers.googleblog.com"
   },
   {
-   "id": "vercel-workflow-sdk-concurrency-controls",
-   "tag": "perf",
-   "difficulty": "beginner",
-   "readMinutes": 2,
-   "title": "Workflow SDK bổ sung cơ chế kiểm soát concurrency",
-   "tldr": "Vercel Workflow SDK hiện cho phép giới hạn số lượng workflow run truy cập vào tài nguyên dùng chung cùng lúc bằng experimental_lock(). Các run dùng chung key sẽ xếp hàng chờ đến lượt thay vì đồng loạt gửi request tới cùng một account hoặc service.",
-   "whyItMatters": "Bảo vệ độ ổn định của hệ thống bằng cách ngăn chặn sự cố thundering herd và tình trạng cạn kiệt rate limit đối với third-party API trong các agentic workflow tải nặng.",
+   "id": "adk-java-2-graph-agents",
+   "tag": "agentic",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "ADK for Java 2.0: Graph-Based Workflow và Human-in-the-Loop trên JVM",
+   "tldr": "Google công bố Agent Development Kit for Java 2.0 với fluent DSL dành cho typed workflow graph. Framework này nổi bật với ClassifierNode routing, declarative retry, và hỗ trợ native pause-and-resume để con người review.",
+   "whyItMatters": "Các enterprise dùng JVM có thể orchestrate các agent graph mang tính deterministic và fault-tolerant mà không phải phụ thuộc vào script Python thiếu type hay cơ chế state tự chế.",
    "whyItMattersByRole": {
-    "backend": "Loại bỏ race condition khi nhiều background job cùng tác động vào các database row dùng chung hoặc external API."
+    "backend": "Hỗ trợ type-safe tool binding và tích hợp Spring Boot native trên toàn bộ hệ thống microservice enterprise.",
+    "staff": "Chuẩn hóa error budget của agent và các giao thức can thiệp của con người trực tiếp trong kiến trúc JVM cốt lõi."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "code",
      "language": "typescript",
-     "fileName": "workflow.ts",
-     "code": "import { workflow } from '@vercel/workflow';\n\nexport default workflow(async ({ step }) => {\n  await step.run('rate-limited-api', async () => {\n    await experimental_lock('external-api-key', { maxConcurrent: 2 });\n    // Execute protected operations here\n  });\n});",
-     "instructions": "Áp dụng experimental lock trong một workflow run của Vercel."
+     "fileName": "agent-graph-concept.ts",
+     "code": "type NodeState = { input: string; approved?: boolean };\n\ninterface WorkflowNode {\n  execute(state: NodeState): Promise<{ nextNode: string; state: NodeState }>;\n}\n\nexport const reviewGate: WorkflowNode = {\n  async execute(state) {\n    if (!state.approved) {\n      return { nextNode: 'WAIT_FOR_HUMAN', state };\n    }\n    return { nextNode: 'DISPATCH_ACTION', state };\n  }\n};",
+     "instructions": "Review design pattern của graph state node tương ứng với workflow pause-and-resume của Java ADK 2.0."
     },
     {
      "type": "quiz",
-     "question": "Điều gì xảy ra với các run đang chờ khi chạm ngưỡng concurrency limit với experimental_lock?",
+     "question": "Lợi thế kiến trúc chính của ClassifierNode trong một graph-based agent workflow là gì?",
      "options": [
-      "Fail ngay lập tức với lỗi timeout.",
-      "Tạm dừng (suspend) mà không tiêu tốn compute cho đến khi lock được giải phóng.",
-      "Fallback sang server phụ.",
-      "Bị xóa khỏi hàng đợi."
+      "Nó route luồng thực thi của graph một cách deterministic dựa trên các typed rule hoặc phân loại của model.",
+      "Nó tự động tối ưu hóa lượng token sử dụng bằng cách nén prompt giữa các hop.",
+      "Nó ép agent phải sử dụng embedding vector local thay vì gọi API endpoint.",
+      "Nó chạy song song các bước của agent trên các JVM garbage collector phân tán."
      ],
-     "correctIndex": 1,
-     "explanation": "Các run đang chờ sẽ tạm dừng mà không tiêu tốn compute cho đến khi đến lượt."
+     "correctIndex": 0,
+     "explanation": "ClassifierNode cấu trúc việc conditional routing, điều hướng luồng thực thi xuống các nhánh đã được validate riêng biệt thay vì để agent tự do đi lạc qua các decision tree không ràng buộc."
     }
    ],
    "share": {
-    "headline": "Quản lý concurrency cho workflow trên Vercel",
-    "tldr": "Dùng experimental_lock() trong Vercel Workflow SDK để xếp hàng request tới các tài nguyên dùng chung.",
+    "headline": "Typed agent graph đã cập bến cho các production service chạy JVM cấp enterprise",
+    "tldr": "ADK for Java 2.0 mang đến graph workflow với stateful pause-resume và tích hợp sẵn Spring.",
     "teamUses": [
-     "Rà soát lại background workflow của team để tìm các lệnh gọi API chưa được throttle.",
-     "Áp dụng experimental_lock vào các pipeline batch-processing AI của team."
+     "Migrate các script agent tuần tự dễ gãy sang declarative workflow graph.",
+     "Triển khai các human-in-the-loop review node trước khi mutate dữ liệu tài chính hoặc khách hàng."
     ],
-    "callToAction": null
+    "callToAction": "Mình có thể draft một bản spike tích hợp graph routing vào backend orchestration service của team."
    },
    "diagram": {
-    "title": "Concurrency Lock",
-    "caption": "Luồng bảo vệ tài nguyên",
+    "title": "Graph Execution",
+    "caption": "Các typed node điều hướng và pause trước các thao tác mutate nhạy cảm.",
     "rows": [
      [
       {
-       "label": "Workflow Runs",
-       "sub": "Trigger song song",
+       "label": "Incoming Task",
+       "sub": "Agent ingestion",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "ClassifierNode",
+       "sub": "Typed branch routing",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "Approval Gate",
+       "sub": "Human pause/resume",
        "tone": "amber"
       },
       {
-       "label": "experimental_lock",
-       "sub": "MaxConcurrent: 2",
-       "tone": "blue"
-      },
-      {
-       "label": "Shared Service",
-       "sub": "Protected API",
+       "label": "Tool Execution",
+       "sub": "Automated node",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://vercel.com/changelog/workflow-sdk-adds-concurrency-controls",
-   "sourceName": "vercel.com"
+   "sourceUrl": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/",
+   "sourceName": "developers.googleblog.com"
   },
   {
-   "id": "tuning-evaluation-metrics-to-agent-domain",
-   "tag": "evals",
-   "difficulty": "advanced",
-   "readMinutes": 4,
-   "title": "Tinh chỉnh metric evaluation theo domain của agent",
-   "tldr": "AutoRaters tích hợp sẵn giúp phân loại sơ bộ các trace mô phỏng của agent mà không cần cấu hình, nhưng để tối ưu liên tục (hill-climbing) cho prompt và tool fix thì cần các metric bám sát domain rule. Hướng dẫn này chỉ ra cách kiểm tra các session lỗi bằng skill coding-agent mã nguồn mở và thiết lập trace check tất định (deterministic).",
-   "whyItMatters": "Các LLM judge thông thường dễ bỏ sót các trường hợp lỗi đặc thù theo domain, khiến việc cân chỉnh custom metric trở nên thiết yếu để cải tiến agent tin cậy.",
+   "id": "tokenizers-v1-stable",
+   "tag": "perf",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Hugging Face Tokenizers 1.0.0 mang lại tính Parity Cross-Platform chuẩn xác",
+   "tldr": "Hugging Face đã phát hành tokenizers phiên bản 1.0.0, giúp ổn định Rust crate cốt lõi đang vận hành các bộ công cụ language model trên toàn cầu. Bản cập nhật mang lại cải thiện hiệu năng và giải quyết các sai lệch nhỏ trong việc căn chỉnh byte-pair encoding giữa các language binding.",
+   "whyItMatters": "Loại bỏ hiện tượng token drift và tính toán sai context-window giữa pipeline tiền xử lý ở local, prompt wrapper của agent và inference API từ xa.",
    "whyItMattersByRole": {
-    "staff": "Thiết lập các regression gate định lượng cho engineering team đang phát triển agent trên production."
+    "frontend": "Ngăn chặn lỗi cắt bớt (truncation) off-by-one khi tính toán token budget còn lại trên giao diện chat trên trình duyệt.",
+    "backend": "Chuẩn hóa ranh giới chunking giữa các worker ingestion của RAG (retrieval-augmented generation)."
    },
    "sandbox": [
     {
      "type": "snippet",
-     "kind": "code",
-     "language": "python",
-     "fileName": "evaluate_trace.py",
-     "code": "def evaluate_tool_usage(trace):\n    for call in trace.tool_calls:\n        if call.name == 'execute_sql' and 'DROP' in call.args['query']:\n            return False, 'Prohibited SQL operation detected'\n    return True, 'Passed'",
-     "instructions": "Implement một kiểm tra tất định (deterministic check) cho argument của tool-call trong agent."
+     "kind": "cli",
+     "language": "bash",
+     "fileName": "terminal",
+     "code": "python3 -c '\nimport tokenizers\nprint(f\"Tokenizers Version: {tokenizers.__version__}\")\nassert int(tokenizers.__version__.split(\".\")[0]) >= 1, \"Please upgrade to >= 1.0.0\"\n'",
+     "instructions": "Kiểm tra và verify phiên bản thư viện tokenizer đã cài đặt trong môi trường local của bạn."
     },
     {
      "type": "quiz",
-     "question": "Tại sao cần tinh chỉnh metric theo domain bên cạnh các AutoRaters mặc định?",
+     "question": "Lỗi production nào thường xảy ra khi tokenizer ở local bị lệch so với tokenizer của inference engine từ xa?",
      "options": [
-      "AutoRaters quá tốn kém để chạy trên production.",
-      "Các judge chung chung không bắt được các lỗi regression tinh vi về logic và safety theo domain.",
-      "AutoRaters chỉ hỗ trợ trace evaluation bằng JavaScript.",
-      "Domain metric loại bỏ hoàn toàn nhu cầu về test dataset."
+      "Tràn context window trong im lặng khiến request inference bị từ chối hoặc text bị cắt ngắn bất ngờ.",
+      "Tự động chuyển đổi floating-point embedding thành mảng integer.",
+      "TCP connection timeout giữa client và inference gateway.",
+      "Bị treo garbage collection trong Python virtual environment."
      ],
-     "correctIndex": 1,
-     "explanation": "AutoRaters mặc định chỉ cung cấp baseline, còn business logic chuyên biệt đòi hỏi các quy tắc evaluation được may đo riêng."
+     "correctIndex": 0,
+     "explanation": "Nếu tokenizer local đếm ít token hơn tokenizer của model từ xa, các request nằm sát ngưỡng boundary sẽ vượt quá max_tokens và fail đột ngột."
     }
    ],
    "share": {
-    "headline": "Tinh chỉnh metric evaluation cho agent",
-    "tldr": "Kết hợp deterministic trace check với custom judge để bắt chính xác các regression của agent.",
+    "headline": "Tokenizers cán mốc v1.0.0 với độ chính xác cross-runtime được củng cố",
+    "tldr": "Hugging Face tokenizers 1.0.0 ổn định hóa việc đếm token và chunking viết bằng Rust trên mọi nền tảng.",
     "teamUses": [
-     "Review lại evaluation harness hiện tại của agent để phát hiện các thiếu sót theo domain.",
-     "Implement các assertion tất định trên trace cho các tool call quan trọng."
+     "Nâng cấp thư viện đếm token trên toàn bộ utility build prompt của Cursor và Claude.",
+     "Audit tokenizer dạng sliding-window trong RAG để loại bỏ artifact khi cắt ranh giới."
     ],
-    "callToAction": null
+    "callToAction": "Hãy cập nhật shared prompt utility của team lên bản release tokenizers mới trong sprint này."
    },
    "diagram": {
-    "title": "Agent Evaluation",
-    "caption": "Cân chỉnh custom metric",
+    "title": "Token Pipeline",
+    "caption": "Số lượng token nhất quán giúp ngăn chặn hiện tượng cắt xén context lúc runtime.",
     "rows": [
      [
       {
-       "label": "Agent Traces",
-       "sub": "Execution log",
+       "label": "Raw Input Text",
+       "sub": "Prompt / Document",
        "tone": "neutral"
-      },
+      }
+     ],
+     [
       {
-       "label": "Deterministic Checks",
-       "sub": "Filter dựa trên rule",
+       "label": "Tokenizers v1.0",
+       "sub": "Fast Rust Core",
        "tone": "blue"
-      },
+      }
+     ],
+     [
       {
-       "label": "Domain Judges",
-       "sub": "LLM calibration",
-       "tone": "violet"
+       "label": "Exact Window Fit",
+       "sub": "Zero context drift",
+       "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
-   "sourceName": "developers.googleblog.com"
+   "sourceUrl": "https://huggingface.co/blog/tokenizers-v1-release",
+   "sourceName": "huggingface.co"
+  },
+  {
+   "id": "dynamic-weird-machine-programming",
+   "tag": "agentic",
+   "difficulty": "advanced",
+   "readMinutes": 5,
+   "title": "Dynamic Weird Machine Programming: AI tự động hóa việc tổng hợp lỗ hổng",
+   "tldr": "OpenAI đã công bố nghiên cứu sử dụng frontier model chuyên về cyber và dynamic weird machine programming để dựng exploit nhắm vào lỗ hổng NGINX HTTP/2. Kỹ thuật này tự động hóa việc dò trạng thái nhằm chứng minh rằng các bug phức tạp có thể bị khai thác đáng tin cậy hơn nhiều so với kết quả audit tĩnh.",
+   "whyItMatters": "Security agent tự động có thể nhanh chóng tổng hợp các exploit chain, đòi hỏi engineering team phải vá các lỗi memory và protocol nhanh hơn bao giờ hết.",
+   "whyItMattersByRole": {
+    "backend": "Yêu cầu quy trình xử lý dependency zero-day quyết liệt hơn đối với các service thuộc tầng network proxy và protocol.",
+    "staff": "Bắt buộc phải áp dụng penetration test có AI hỗ trợ cùng sandbox trước khi deploy các workload parse protocol."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "claudeMd",
+     "language": "markdown",
+     "fileName": "CLAUDE.md",
+     "code": "## Security Analysis Protocol\n- When auditing networking code (HTTP/2, gRPC, WebSocket), model state transitions explicitly as state machines.\n- Flag unchecked protocol state transitions and buffer reallocation sequences that could enable unintended execution flow.",
+     "instructions": "Thêm một defensive security rule nghiêm ngặt vào file cấu hình agent workflow của bạn."
+    },
+    {
+     "type": "quiz",
+     "question": "Khái niệm 'weird machine' trong kỹ thuật hệ thống và khai thác lỗ hổng (exploit) là gì?",
+     "options": [
+      "Một execution model được hình thành từ các state transition ngoài dự tính bên trong phần mềm lỗi, cho phép thực thi phép tính ngoài ý muốn.",
+      "Một bug ảo hóa phần cứng chỉ xảy ra riêng trên các bộ vi xử lý non-x86.",
+      "Một pattern lỗi mang tính ngẫu nhiên (stochastic) sinh ra do cấu hình sai temperature trong reasoning của LLM.",
+      "Một machine learning optimizer chưa được công bố tài liệu có hiệu năng vượt trội hơn stochastic gradient descent."
+     ],
+     "correctIndex": 0,
+     "explanation": "Trong an toàn thông tin, weird machine chỉ khả năng thực thi có tính lập trình mà kẻ tấn công mở khóa được bằng cách chuỗi các side effect và state transition ngoài ý muốn trong đoạn code dính lỗ hổng."
+    }
+   ],
+   "share": {
+    "headline": "Tổng hợp weird machine bằng AI nâng cao tiêu chuẩn cho phòng thủ protocol",
+    "tldr": "OpenAI đã chứng minh khả năng tự động chain exploit trên các bug NGINX HTTP/2 bằng cách dò trạng thái động (dynamic state exploration).",
+    "teamUses": [
+     "Tích hợp automated adversarial protocol fuzzing vào regression suite bảo mật ở môi trường pre-production.",
+     "Audit cấu hình memory safety của proxy và edge gateway trước các autonomous exploit agent."
+    ],
+    "callToAction": "Hãy review lại chu kỳ patch ingress proxy của chúng ta trước sự xuất hiện của các tool tự động tạo exploit."
+   },
+   "diagram": {
+    "title": "Weird Machine",
+    "caption": "Agent xâu chuỗi các trạng thái protocol ngoài ý muốn thành năng lực tính toán.",
+    "rows": [
+     [
+      {
+       "label": "Protocol Glitch",
+       "sub": "Lỗi HTTP/2 frame",
+       "tone": "amber"
+      }
+     ],
+     [
+      {
+       "label": "AI State Search",
+       "sub": "Dynamic fuzzer agent",
+       "tone": "violet"
+      }
+     ],
+     [
+      {
+       "label": "Weird Machine",
+       "sub": "Reliable exploit path",
+       "tone": "neutral"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://openai.com/index/dynamic-weird-machine-programming",
+   "sourceName": "openai.com"
   }
  ]
 }
