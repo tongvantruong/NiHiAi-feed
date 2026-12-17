@@ -1,214 +1,250 @@
 {
- "id": "briefing-2026-12-17-vi",
- "date": "2026-12-17T00:00:00.000",
- "headline": "Harbor Agent Evals, Java ADK 2.0 Graphs và Tokenizers 1.0",
+ "id": "briefing-2026-12-18-vi",
+ "date": "2026-12-18T00:00:00.000",
+ "headline": "Workflow SDK Snapshots, Agent Plugins 1.1 và Tình trạng lãng phí crawler của Cloudflare",
  "audioUri": "today.vi.mp3",
- "durationMs": 175930,
+ "durationMs": 86340,
  "keyTakeaways": [
-  "Verify autonomous coding agent dựa trên state mutation có tính deterministic của container thay vì dựa vào trajectory output mong manh của LLM.",
-  "Áp dụng các workflow engine dạng graph với trạng thái pause hỗ trợ human-in-the-loop để giữ cho pipeline multi-agent trên production luôn ổn định và dự đoán được.",
-  "Nâng cấp pipeline đếm token local lên Tokenizers 1.0 để loại bỏ hiện tượng drift sliding window giữa các nền tảng."
+  "Vercel Workflow SDK giờ đây hỗ trợ snapshot trạng thái QuickJS, giúp vượt qua giới hạn 25.000 sự kiện khi replay.",
+  "Agent Plugins 1.1 giới thiệu các hook dạng portable để đóng gói các check, skill và cấu hình MCP trên các client.",
+  "Phân tích từ Cloudflare cho thấy cứ 3 request crawler thì có 1 request lấy nội dung không đổi, làm nổi bật sự cần thiết của việc fetching có điều kiện."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Giới thiệu",
-   "text": "Chào mừng đến với NiHi A.I., bản tin kỹ thuật hàng ngày dành cho các senior engineer đang thiết kế agentic system, developer tooling và workflow mô hình ngôn ngữ hiện đại. Hôm nay, chúng ta sẽ phân tích lý do tại sao eval theo trajectory thất bại với coding agent, cách graph workflow đang được đưa vào runtime JVM enterprise, bản phát hành của tokenizers 1.0, và việc tự động hóa tạo exploit weird machine. Hãy cùng bắt đầu."
+   "text": "Chào mừng đến với NiHi A.I., bản tin hàng ngày dành cho các kỹ sư phần mềm cao cấp làm việc với Claude Code, Cursor và các hệ thống multi-agent. Hôm nay chúng ta sẽ xem xét ba bản phát hành kỹ thuật có tác động trực tiếp đến kiến trúc của bạn."
   },
   {
-   "startMs": 23670,
-   "title": "Đánh giá Sandbox Agent với Harbor",
-   "text": "Đánh giá autonomous agent bằng cách parse reasoning trung gian trong chat hoặc diff sinh ra về bản chất rất dễ gãy. Google đã ra mắt Harbor sandbox evaluation dạng managed dưới dạng public preview trên nền tảng Gemini. Harbor chạy các action của agent bên trong gVisor sandbox thuộc boundary Google Cloud của bạn. Thay vì chấm điểm các bước trung gian, nó thực thi các assertion script mang tính deterministic đối với trạng thái hệ điều hành và database cuối cùng. Đối với các engineer đang ship coding agent bằng Claude Code hoặc Cursor, điều này củng cố một nguyên tắc cốt lõi: hãy test trạng thái hệ thống cuối cùng, đừng test trajectory."
+   "startMs": 13030,
+   "title": "Workflow SDK giờ đây hỗ trợ số lượng sự kiện không giới hạn cho mỗi run",
+   "text": "Đầu tiên, Vercel đã cập nhật Workflow SDK để hỗ trợ runtime QuickJS. Thay vì replay toàn bộ event log ở mỗi lần resume, QuickJS thực hiện snapshot và khôi phục trạng thái run trực tiếp. Điều này loại bỏ giới hạn 25.000 sự kiện cũ và giữ cho việc thực thi các step luôn nhanh chóng khi đồ thị của bạn mở rộng."
   },
   {
-   "startMs": 56860,
-   "title": "Graph Workflow trong ADK for Java 2.0",
-   "text": "Google cũng đã phát hành Agent Development Kit for Java 2.0, mang cơ chế typed graph orchestration đến với backend stack enterprise. Được xây dựng với domain-specific language (DSL) dạng fluent, nó giới thiệu classifier routing node, declarative retry, và hỗ trợ native việc pause và resume cho human-in-the-loop. Nó kết nối hai chiều với Spring Boot và Spring AI. Nếu team của bạn đã ngán ngẩm cảnh các loop agent Python không ràng buộc fail trong im lặng, mô hình graph topology mang tính deterministic sẽ cung cấp tính type-safety và khả năng replay cần thiết cho các service production."
+   "startMs": 30140,
+   "title": "Agent Plugins 1.1 mang đến các hook dạng portable cho agent",
+   "text": "Thứ hai, Agent Plugins phiên bản 1.1 đã ra mắt. Nó mang các hook dạng portable đến các hệ thống multi-agent, cho phép các tác giả đóng gói các hook cùng với các skill và cấu hình Model Context Protocol. Giờ đây, bạn có thể thực thi các check và cung cấp context một cách nhất quán trên các agentic client khác nhau."
   },
   {
-   "startMs": 89570,
-   "title": "Hugging Face Tokenizers 1.0.0",
-   "text": "Hugging Face đã tag tokenizers 1.0.0, giúp ổn định thư viện Rust phổ biến đang cung cấp khả năng quản lý context window cho toàn ngành. Cột mốc này đảm bảo tính parity tuyệt đối giữa các language binding, tối ưu hóa mức sử dụng memory cross-platform, và giải quyết triệt để các edge case tinh vi trong việc tách byte pair encoding. Nếu bạn đang chạy chunking phía client hoặc ước tính chi phí trong editor tool, việc bump dependency này sẽ đảm bảo offset đồng nhất mà không bị drift context window."
+   "startMs": 47170,
+   "title": "Quá nhiều hoạt động cào dữ liệu bị lãng phí. Chúng tôi đã xem xét cách làm cho nó thông minh hơn.",
+   "text": "Cuối cùng, Cloudflare đã công bố một phân tích về tình trạng lãng phí của crawler, tiết lộ rằng khoảng 1 trong 3 request crawler lấy về nội dung chưa thay đổi. Đối với các team xây dựng hệ thống retrieval nội bộ hoặc các scraping agent, việc triển khai các request có điều kiện phù hợp có thể cắt giảm đáng kể tài nguyên compute hạ tầng bị lãng phí."
   },
   {
-   "startMs": 115480,
-   "title": "Dynamic Weird Machine Programming",
-   "text": "Về mảng bảo mật, OpenAI đã công bố nghiên cứu về dynamic weird machine programming để audit một lỗ hổng HTTP/2 trên NGINX. Bằng cách kết hợp các frontier reasoning model với môi trường thực thi, hệ thống tự động hóa việc khám phá state machine và tạo ra các exploit primitive đáng tin cậy thông qua các hành vi weird machine phát sinh. Đối với các defensive engineering team, điều này chứng minh rằng fuzzer agent tự động có thể tìm ra các lỗ hổng logic và memory tầng sâu từ rất lâu trước khi các đợt penetration test thủ công phát hiện ra."
+   "startMs": 64200,
+   "title": "Điểm chính",
+   "text": "Tóm lại: hãy bật tính năng snapshot QuickJS nếu bạn chạm mốc giới hạn replay workflow, chuẩn hóa các guardrail cho agent bằng các hook dạng portable, và đảm bảo các agent ingestion dữ liệu nội bộ của bạn tuân thủ các header conditional caching."
   },
   {
-   "startMs": 144830,
-   "title": "Bài học rút ra",
-   "text": "Điểm lại các bài học kiến trúc cốt lõi hôm nay: Thứ nhất, eval các lượt chạy của agent bằng gVisor hoặc Docker sandbox để inspect state mutation cuối cùng thay vì dựa vào transcript của model. Thứ hai, cấu trúc các agent chain phức tạp thành typed directed graph với các checkpoint resume. Thứ ba, audit các network ingress point trước các fuzzer agent tự động trước khi kẻ tấn công triển khai chúng."
-  },
-  {
-   "startMs": 165460,
-   "title": "Kết bài",
-   "text": "Bản tin NiHi A.I. hôm nay đến đây là kết thúc. Hãy xem show notes để lấy cấu hình sandbox có thể chạy được và các sơ đồ kiến trúc. Hãy build hệ thống thật tin cậy, và hẹn gặp lại các bạn vào ngày mai."
+   "startMs": 78190,
+   "title": "Kết thúc",
+   "text": "Đó là tất cả cho hôm nay. Hãy đón xem vào ngày mai để có thêm các phân tích sâu về workflow của agent và kiến trúc production trên NiHi A.I."
   }
  ],
  "items": [
   {
-   "id": "harbor-agent-evals",
-   "tag": "evals",
-   "difficulty": "intermediate",
-   "readMinutes": 4,
-   "title": "State-Based Agent Eval: Harbor đưa gVisor Sandbox lên Gemini",
-   "tldr": "Google đã ra mắt managed Harbor evaluation để test agent bên trong gVisor sandbox an toàn trên Google Cloud. Thay vì chấm điểm trajectory reasoning, Harbor thực thi test suite mang tính deterministic trực tiếp trên các mutation của môi trường.",
-   "whyItMatters": "Validate output của agent thông qua conversation transcript dễ sinh ra false positive; CI chuẩn chỉnh đòi hỏi phải verify trực tiếp diff của file, container và database.",
-   "whyItMattersByRole": {
-    "backend": "Cung cấp blueprint có thể tái lập để spin-up và teardown các test database tạm thời (ephemeral) trong các lượt chạy benchmark agent.",
-    "staff": "Chuyển dịch quality gate của team từ việc dùng judge ngữ nghĩa mập mờ sang state assertion có tính deterministic và có thể tái lập."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "cli",
-     "language": "bash",
-     "fileName": "terminal",
-     "code": "docker run --rm -v $(pwd):/workspace -w /workspace alpine:latest sh -c '\n  git status --porcelain | grep -q \"^?? src/generated/\" && \\\n  ./gradlew test --quiet && echo \"EVAL_PASSED\"\n'",
-     "instructions": "Chạy kiểm tra xác minh agent trong container ở local, assert trạng thái git tree sau task."
-    },
-    {
-     "type": "quiz",
-     "question": "Tại sao state-based evaluation lại vượt trội hơn trajectory-based evaluation đối với coding agent?",
-     "options": [
-      "State evaluation xác minh xem code có thực sự compile được và pass test hay không, bất kể agent dùng tool path nào.",
-      "Trajectory evaluation tiêu tốn nhiều memory hơn đáng kể so với môi trường sandbox container.",
-      "State evaluation loại bỏ nhu cầu chạy automated test suite trên pull request của agent.",
-      "Trajectory evaluation không thể bắt được các argument của tool call trong JSON log hiện đại."
-     ],
-     "correctIndex": 0,
-     "explanation": "Agent có thể đạt được trạng thái hệ thống chính xác thông qua các trajectory mới lạ hoặc ngoài dự tính; việc eval dựa trên mutation môi trường và kết quả pass test sẽ tránh phạt nhầm các hướng giải quyết vấn đề hợp lệ khác."
-    }
-   ],
-   "share": {
-    "headline": "Đừng chấm điểm suy nghĩ của agent nữa; hãy chấm điểm các thay đổi trên filesystem của chúng",
-    "tldr": "Managed Harbor eval chạy các action của agent bên trong sandbox cô lập để verify các thay đổi state thực tế thay vì dựa vào transcript của LLM.",
-    "teamUses": [
-     "Đóng gói việc verify CI của Claude Code trong container gVisor hoặc Docker dùng một lần.",
-     "Thay thế các reviewer PR bằng LLM-as-a-judge mập mờ bằng script verify môi trường mang tính deterministic."
-    ],
-    "callToAction": "Hãy chuẩn hóa một ephemeral sandbox test target cho các autonomous pull request agent của team mình."
-   },
-   "diagram": {
-    "title": "Harbor Eval Loop",
-    "caption": "Agent chỉnh sửa container cô lập trong khi test harness có tính deterministic inspect trạng thái.",
-    "rows": [
-     [
-      {
-       "label": "Agent Action",
-       "sub": "Đã thực thi tool call",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "gVisor Sandbox",
-       "sub": "Cô lập FS & network",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "State Assertion",
-       "sub": "Deterministic script",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/",
-   "sourceName": "developers.googleblog.com"
-  },
-  {
-   "id": "adk-java-2-graph-agents",
-   "tag": "agentic",
+   "id": "vercel-workflow-sdk-quickjs",
+   "tag": "perf",
    "difficulty": "intermediate",
    "readMinutes": 3,
-   "title": "ADK for Java 2.0: Graph-Based Workflow và Human-in-the-Loop trên JVM",
-   "tldr": "Google công bố Agent Development Kit for Java 2.0 với fluent DSL dành cho typed workflow graph. Framework này nổi bật với ClassifierNode routing, declarative retry, và hỗ trợ native pause-and-resume để con người review.",
-   "whyItMatters": "Các enterprise dùng JVM có thể orchestrate các agent graph mang tính deterministic và fault-tolerant mà không phải phụ thuộc vào script Python thiếu type hay cơ chế state tự chế.",
+   "title": "Vercel Workflow SDK bổ sung tính năng snapshot QuickJS",
+   "tldr": "Các run của Workflow SDK giờ đây có thể chọn sử dụng runtime QuickJS để snapshot và khôi phục trạng thái run. Điều này ngăn chặn việc replay toàn bộ event log và loại bỏ giới hạn mặc định 25.000 sự kiện trên Vercel.",
+   "whyItMatters": "Các quá trình orchestrate chạy dài và vòng lặp agent trước đây thường bị nghẽn ở giới hạn replay sự kiện và suy giảm latency; tính năng snapshot cung cấp thời gian resume O(1).",
    "whyItMattersByRole": {
-    "backend": "Hỗ trợ type-safe tool binding và tích hợp Spring Boot native trên toàn bộ hệ thống microservice enterprise.",
-    "staff": "Chuẩn hóa error budget của agent và các giao thức can thiệp của con người trực tiếp trong kiến trúc JVM cốt lõi."
+    "backend": "Rất quan trọng đối với các state machine phức tạp hoặc các saga pattern nơi lịch sử step vượt quá giới hạn replay truyền thống.",
+    "fullstack": "Cho phép thực thi đáng tin cậy quá trình onboarding người dùng nhiều bước hoặc các tác vụ background bất đồng bộ mà không chạm trán giới hạn nền tảng."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "code",
      "language": "typescript",
-     "fileName": "agent-graph-concept.ts",
-     "code": "type NodeState = { input: string; approved?: boolean };\n\ninterface WorkflowNode {\n  execute(state: NodeState): Promise<{ nextNode: string; state: NodeState }>;\n}\n\nexport const reviewGate: WorkflowNode = {\n  async execute(state) {\n    if (!state.approved) {\n      return { nextNode: 'WAIT_FOR_HUMAN', state };\n    }\n    return { nextNode: 'DISPATCH_ACTION', state };\n  }\n};",
-     "instructions": "Review design pattern của graph state node tương ứng với workflow pause-and-resume của Java ADK 2.0."
+     "fileName": "workflow.ts",
+     "code": "import { workflow } from '@vercel/workflow';\n\nexport const myWorkflow = workflow({\n  name: 'long-running-agent',\n  runtime: 'quickjs',\n  handler: async (step) => {\n    // State is snapshotted rather than replayed\n    await step.run('initialize', async () => ({ status: 'ready' }));\n  },\n});",
+     "instructions": "Bật tùy chọn runtime QuickJS trong định nghĩa workflow của bạn."
     },
     {
      "type": "quiz",
-     "question": "Lợi thế kiến trúc chính của ClassifierNode trong một graph-based agent workflow là gì?",
+     "question": "Lợi ích chính của việc chọn runtime QuickJS cho các run của Workflow SDK là gì?",
      "options": [
-      "Nó route luồng thực thi của graph một cách deterministic dựa trên các typed rule hoặc phân loại của model.",
-      "Nó tự động tối ưu hóa lượng token sử dụng bằng cách nén prompt giữa các hop.",
-      "Nó ép agent phải sử dụng embedding vector local thay vì gọi API endpoint.",
-      "Nó chạy song song các bước của agent trên các JVM garbage collector phân tán."
+      "Nó biên dịch TypeScript trực tiếp thành mã máy native.",
+      "Nó thực hiện snapshot và khôi phục trạng thái run thay vì replay toàn bộ event log.",
+      "Nó cho phép các kết nối cơ sở dữ liệu vượt qua giới hạn connection pooling.",
+      "Nó tự động thử lại vô hạn các request mạng thất bại."
      ],
-     "correctIndex": 0,
-     "explanation": "ClassifierNode cấu trúc việc conditional routing, điều hướng luồng thực thi xuống các nhánh đã được validate riêng biệt thay vì để agent tự do đi lạc qua các decision tree không ràng buộc."
+     "correctIndex": 1,
+     "explanation": "Tính năng snapshot của QuickJS ghi lại chính xác trạng thái tại một thời điểm, tránh sự sụt giảm hiệu năng khi phải replay hàng nghìn sự kiện cũ lúc resume."
     }
    ],
    "share": {
-    "headline": "Typed agent graph đã cập bến cho các production service chạy JVM cấp enterprise",
-    "tldr": "ADK for Java 2.0 mang đến graph workflow với stateful pause-resume và tích hợp sẵn Spring.",
+    "headline": "Vượt qua giới hạn sự kiện Workflow với QuickJS",
+    "tldr": "Sử dụng snapshot QuickJS trong Vercel Workflow SDK để giữ cho các vòng lặp agent dài chạy nhanh và tránh giới hạn replay sự kiện.",
     "teamUses": [
-     "Migrate các script agent tuần tự dễ gãy sang declarative workflow graph.",
-     "Triển khai các human-in-the-loop review node trước khi mutate dữ liệu tài chính hoặc khách hàng."
+     "Di chuyển các vòng lặp background orchestration chạy dài của chúng ta sang runtime QuickJS.",
+     "Kiểm toán kích thước log step của workflow hiện tại để xác định các ứng viên cho việc snapshot."
     ],
-    "callToAction": "Mình có thể draft một bản spike tích hợp graph routing vào backend orchestration service của team."
+    "callToAction": "Bạn muốn kiểm tra tính năng snapshot QuickJS trên các tác vụ background của chúng ta chứ? Hãy ghép cặp cùng làm nhé."
    },
    "diagram": {
-    "title": "Graph Execution",
-    "caption": "Các typed node điều hướng và pause trước các thao tác mutate nhạy cảm.",
+    "title": "Trạng thái Runtime Workflow",
+    "caption": "So sánh giữa event replay và snapshot",
     "rows": [
      [
       {
-       "label": "Incoming Task",
-       "sub": "Agent ingestion",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "ClassifierNode",
-       "sub": "Typed branch routing",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Approval Gate",
-       "sub": "Human pause/resume",
+       "label": "Runtime tiêu chuẩn",
+       "sub": "Replay toàn bộ event log",
        "tone": "amber"
       },
       {
-       "label": "Tool Execution",
-       "sub": "Automated node",
+       "label": "Runtime QuickJS",
+       "sub": "Snapshot & khôi phục trạng thái",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/",
-   "sourceName": "developers.googleblog.com"
+   "sourceUrl": "https://vercel.com/changelog/workflow-sdk-now-supports-unlimited-events-per-run",
+   "sourceName": "vercel.com"
   },
   {
-   "id": "tokenizers-v1-stable",
-   "tag": "perf",
+   "id": "agent-plugins-portable-hooks",
+   "tag": "agentic",
    "difficulty": "intermediate",
    "readMinutes": 3,
-   "title": "Hugging Face Tokenizers 1.0.0 mang lại tính Parity Cross-Platform chuẩn xác",
-   "tldr": "Hugging Face đã phát hành tokenizers phiên bản 1.0.0, giúp ổn định Rust crate cốt lõi đang vận hành các bộ công cụ language model trên toàn cầu. Bản cập nhật mang lại cải thiện hiệu năng và giải quyết các sai lệch nhỏ trong việc căn chỉnh byte-pair encoding giữa các language binding.",
-   "whyItMatters": "Loại bỏ hiện tượng token drift và tính toán sai context-window giữa pipeline tiền xử lý ở local, prompt wrapper của agent và inference API từ xa.",
+   "title": "Agent Plugins 1.1 mang đến các hook dạng portable",
+   "tldr": "Agent Plugins 1.1 giờ đây cho phép các lập trình viên đóng gói các hook dạng portable cùng với các skill và cấu hình Model Context Protocol. Các hook này chạy các check và cung cấp context trên các agent client tương thích.",
+   "whyItMatters": "Việc chuẩn hóa các guardrail của agent và việc tiêm context trên các môi trường phát triển khác nhau giúp ngăn chặn tình trạng phân mảnh công cụ và lệch lạc bảo mật.",
    "whyItMattersByRole": {
-    "frontend": "Ngăn chặn lỗi cắt bớt (truncation) off-by-one khi tính toán token budget còn lại trên giao diện chat trên trình duyệt.",
-    "backend": "Chuẩn hóa ranh giới chunking giữa các worker ingestion của RAG (retrieval-augmented generation)."
+    "backend": "Dễ dàng đóng gói các check kiểm tra phía server trực tiếp vào các workflow của agent được phân phối cho các thành viên trong team.",
+    "staff": "Cho phép quản trị đồng nhất và thực thi chính sách trên các công cụ client đa dạng được sử dụng trong tổ chức kỹ thuật."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "mcpConfig",
+     "language": "json",
+     "fileName": ".agent-plugin.json",
+     "code": "{\n  \"name\": \"security-guardrails\",\n  \"version\": \"1.1.0\",\n  \"hooks\": {\n    \"preToolExecution\": {\n      \"command\": \"node ./scripts/validate-tool.js\"\n    }\n  },\n  \"mcpServers\": {\n    \"internal-docs\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-memory\"]\n    }\n  }\n}",
+     "instructions": "Cấu hình một plugin hook dạng portable để kiểm tra công cụ phía client."
+    },
+    {
+     "type": "quiz",
+     "question": "Tính năng mới nào được giới thiệu trong Agent Plugins 1.1?",
+     "options": [
+      "Cấp phát bộ nhớ GPU native cho các LLM chạy local.",
+      "Các hook dạng portable đóng gói các check, skill và cấu hình MCP qua các client.",
+      "Kiểm toán không lưu giữ dữ liệu tự động cho các API bên thứ ba.",
+      "Công cụ di trú cơ sở dữ liệu quan hệ tích hợp sẵn cho agent."
+     ],
+     "correctIndex": 1,
+     "explanation": "Agent Plugins 1.1 tập trung vào tính portable, cho phép các hook, skill và cấu hình MCP chạy đồng nhất trên nhiều agent client."
+    }
+   ],
+   "share": {
+    "headline": "Chuẩn hóa Guardrail của Agent với các Hook dạng Portable",
+    "tldr": "Agent Plugins 1.1 cho phép chúng ta đóng gói các validation hook với các cấu hình MCP để sử dụng client đồng nhất.",
+    "teamUses": [
+     "Đóng gói các check tuân thủ nội bộ của chúng ta vào một agent plugin được chia sẻ.",
+     "Triển khai cài đặt MCP server đồng nhất trên tất cả các môi trường Cursor và Claude Code của lập trình viên."
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "Kiến trúc Plugin",
+    "caption": "Các thành phần đóng gói trong Agent Plugins 1.1",
+    "rows": [
+     [
+      {
+       "label": "Hook dạng Portable",
+       "sub": "Chạy các check tiền kỳ (pre-flight)",
+       "tone": "blue"
+      },
+      {
+       "label": "Cấu hình MCP",
+       "sub": "Cung cấp các tool server",
+       "tone": "violet"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
+   "sourceName": "vercel.com"
+  },
+  {
+   "id": "cloudflare-crawler-waste",
+   "tag": "perf",
+   "difficulty": "beginner",
+   "readMinutes": 2,
+   "title": "Cloudflare Radar làm nổi bật tình trạng lãng phí crawler",
+   "tldr": "Nghiên cứu của Cloudflare cho thấy khoảng một trong ba request crawler tìm nạp nội dung mà crawler đó đã sở hữu sẵn. Việc tối ưu hóa logic crawler để dựa vào các request có điều kiện sẽ làm giảm bớt compute và băng thông không cần thiết.",
+   "whyItMatters": "Cào dữ liệu kém hiệu quả làm lãng phí compute của API hạ tầng phía sau, băng thông và tài nguyên của origin server, điều này gây ảnh hưởng đến chi phí và rate limit.",
+   "whyItMattersByRole": {
+    "backend": "Làm nổi bật tầm quan trọng của việc triển khai các header ETag và Last-Modified mạnh mẽ để hỗ trợ các GET request có điều kiện từ các agent.",
+    "fullstack": "Đảm bảo rằng các công cụ scraping tùy chỉnh và pipeline ingestion dữ liệu không làm quá tải các dịch vụ nội bộ một cách vô ích."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "code",
+     "language": "python",
+     "fileName": "crawler.py",
+     "code": "import requests\n\nheaders = {}\nlast_etag = 'W/\"123456789\"'\nif last_etag:\n    headers['If-None-Match'] = last_etag\n\nresponse = requests.get('https://api.example.com/data', headers=headers)\nif response.status_code == 304:\n    print('Content unchanged; using cached version.')\nelse:\n    data = response.json()",
+     "instructions": "Sử dụng các conditional header trong một script ingestion để tránh việc fetch lại dữ liệu không thay đổi."
+    },
+    {
+     "type": "quiz",
+     "question": "Mã trạng thái HTTP nào cho biết một tài nguyên chưa thay đổi, cho phép các crawler bỏ qua việc tải lại phần body?",
+     "options": [
+      "200 OK",
+      "304 Not Modified",
+      "404 Not Found",
+      "503 Service Unavailable"
+     ],
+     "correctIndex": 1,
+     "explanation": "Phản hồi 304 Not Modified báo cho client biết rằng bản representation được cache vẫn còn mới, giúp tránh việc truyền tải dữ liệu dư thừa."
+    }
+   ],
+   "share": {
+    "headline": "Ngừng lãng phí Compute vào các lần Crawl trùng lặp",
+    "tldr": "Cloudflare báo cáo 1 trong 3 request crawler lấy dữ liệu không đổi; hãy triển khai các request có điều kiện để tiết kiệm tài nguyên.",
+    "teamUses": [
+     "Xem xét lại các scraper trong RAG pipeline của chúng ta để đảm bảo chúng tôn trọng các ETag và phản hồi 304.",
+     "Thêm các header conditional caching vào các endpoint tài liệu nội bộ."
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "Hiệu suất Crawler",
+    "caption": "Luồng tối ưu hóa request",
+    "rows": [
+     [
+      {
+       "label": "If-None-Match",
+       "sub": "Gửi ETag đã được cache",
+       "tone": "neutral"
+      },
+      {
+       "label": "Phản hồi 304",
+       "sub": "Bỏ qua truyền tải body",
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://blog.cloudflare.com/crawler-waste-freshness/",
+   "sourceName": "blog.cloudflare.com"
+  },
+  {
+   "id": "vercel-flags-sdk-usage",
+   "tag": "evals",
+   "difficulty": "beginner",
+   "readMinutes": 2,
+   "title": "Vercel Flags bổ sung tính năng theo dõi mức sử dụng SDK key",
+   "tldr": "Vercel Flags giờ đây hiển thị các lượt đánh giá feature flag gần đây cho mỗi SDK key trong dashboard và CLI. Khả năng hiển thị này cho phép các kỹ sư xác minh việc sử dụng key trước khi thu hồi để ngăn ngừa sự cố runtime.",
+   "whyItMatters": "Việc loại bỏ mù quáng các SDK key của feature flag cũ thường gây ra sự gián đoạn ứng dụng bất ngờ; tính năng telemetry sử dụng cung cấp một lộ trình deprecation an toàn.",
+   "whyItMattersByRole": {
+    "backend": "Giúp các dịch vụ backend dọn dẹp an toàn các biến môi trường cũ và các token cấu hình feature flag.",
+    "fullstack": "Cho phép các lập trình viên theo dõi xem môi trường client hay server nào vẫn đang chủ động đánh giá các flag key cụ thể."
    },
    "sandbox": [
     {
@@ -216,133 +252,51 @@
      "kind": "cli",
      "language": "bash",
      "fileName": "terminal",
-     "code": "python3 -c '\nimport tokenizers\nprint(f\"Tokenizers Version: {tokenizers.__version__}\")\nassert int(tokenizers.__version__.split(\".\")[0]) >= 1, \"Please upgrade to >= 1.0.0\"\n'",
-     "instructions": "Kiểm tra và verify phiên bản thư viện tokenizer đã cài đặt trong môi trường local của bạn."
+     "code": "vercel flags keys inspect <hash-key>",
+     "instructions": "Kiểm tra lịch sử đánh giá SDK key bằng cách sử dụng Vercel CLI."
     },
     {
      "type": "quiz",
-     "question": "Lỗi production nào thường xảy ra khi tokenizer ở local bị lệch so với tokenizer của inference engine từ xa?",
+     "question": "Tại sao việc kiểm tra mức sử dụng SDK key lại quan trọng trước khi thu hồi một key?",
      "options": [
-      "Tràn context window trong im lặng khiến request inference bị từ chối hoặc text bị cắt ngắn bất ngờ.",
-      "Tự động chuyển đổi floating-point embedding thành mảng integer.",
-      "TCP connection timeout giữa client và inference gateway.",
-      "Bị treo garbage collection trong Python virtual environment."
+      "Nó tự động xoay vòng các cryptographic signing key.",
+      "Nó ngăn chặn việc làm gián đoạn các ứng dụng đang hoạt động vốn vẫn phụ thuộc vào key để thực hiện đánh giá.",
+      "Nó nâng cấp tầng caching của feature flag bên dưới.",
+      "Nó di trú các flag cũ sang runtime QuickJS."
      ],
-     "correctIndex": 0,
-     "explanation": "Nếu tokenizer local đếm ít token hơn tokenizer của model từ xa, các request nằm sát ngưỡng boundary sẽ vượt quá max_tokens và fail đột ngột."
+     "correctIndex": 1,
+     "explanation": "Việc kiểm tra mức sử dụng đảm bảo rằng không có client hoặc server nào đang hoạt động còn phụ thuộc vào SDK key, tránh các lỗi runtime bất ngờ khi thu hồi."
     }
    ],
    "share": {
-    "headline": "Tokenizers cán mốc v1.0.0 với độ chính xác cross-runtime được củng cố",
-    "tldr": "Hugging Face tokenizers 1.0.0 ổn định hóa việc đếm token và chunking viết bằng Rust trên mọi nền tảng.",
+    "headline": "Deprecate an toàn các Feature Flag SDK Key",
+    "tldr": "Sử dụng tính năng kiểm tra bằng Vercel CLI để xác minh hoạt động của SDK key trước khi dọn dẹp và ngăn chặn lỗi trên production.",
     "teamUses": [
-     "Nâng cấp thư viện đếm token trên toàn bộ utility build prompt của Cursor và Claude.",
-     "Audit tokenizer dạng sliding-window trong RAG để loại bỏ artifact khi cắt ranh giới."
+     "Kiểm toán các feature flag key cũ của chúng ta bằng Vercel CLI trước sprint dọn dẹp tiếp theo.",
+     "Thiết lập một checklist deprecation tích hợp telemetry sử dụng SDK."
     ],
-    "callToAction": "Hãy cập nhật shared prompt utility của team lên bản release tokenizers mới trong sprint này."
+    "callToAction": null
    },
    "diagram": {
-    "title": "Token Pipeline",
-    "caption": "Số lượng token nhất quán giúp ngăn chặn hiện tượng cắt xén context lúc runtime.",
+    "title": "Deprecation Flag",
+    "caption": "Workflow loại bỏ key an toàn",
     "rows": [
      [
       {
-       "label": "Raw Input Text",
-       "sub": "Prompt / Document",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Tokenizers v1.0",
-       "sub": "Fast Rust Core",
+       "label": "Kiểm tra Key",
+       "sub": "Kiểm tra telemetry trên CLI",
        "tone": "blue"
-      }
-     ],
-     [
+      },
       {
-       "label": "Exact Window Fit",
-       "sub": "Zero context drift",
+       "label": "Thu hồi",
+       "sub": "Dọn dẹp không downtime",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://huggingface.co/blog/tokenizers-v1-release",
-   "sourceName": "huggingface.co"
-  },
-  {
-   "id": "dynamic-weird-machine-programming",
-   "tag": "agentic",
-   "difficulty": "advanced",
-   "readMinutes": 5,
-   "title": "Dynamic Weird Machine Programming: AI tự động hóa việc tổng hợp lỗ hổng",
-   "tldr": "OpenAI đã công bố nghiên cứu sử dụng frontier model chuyên về cyber và dynamic weird machine programming để dựng exploit nhắm vào lỗ hổng NGINX HTTP/2. Kỹ thuật này tự động hóa việc dò trạng thái nhằm chứng minh rằng các bug phức tạp có thể bị khai thác đáng tin cậy hơn nhiều so với kết quả audit tĩnh.",
-   "whyItMatters": "Security agent tự động có thể nhanh chóng tổng hợp các exploit chain, đòi hỏi engineering team phải vá các lỗi memory và protocol nhanh hơn bao giờ hết.",
-   "whyItMattersByRole": {
-    "backend": "Yêu cầu quy trình xử lý dependency zero-day quyết liệt hơn đối với các service thuộc tầng network proxy và protocol.",
-    "staff": "Bắt buộc phải áp dụng penetration test có AI hỗ trợ cùng sandbox trước khi deploy các workload parse protocol."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "claudeMd",
-     "language": "markdown",
-     "fileName": "CLAUDE.md",
-     "code": "## Security Analysis Protocol\n- When auditing networking code (HTTP/2, gRPC, WebSocket), model state transitions explicitly as state machines.\n- Flag unchecked protocol state transitions and buffer reallocation sequences that could enable unintended execution flow.",
-     "instructions": "Thêm một defensive security rule nghiêm ngặt vào file cấu hình agent workflow của bạn."
-    },
-    {
-     "type": "quiz",
-     "question": "Khái niệm 'weird machine' trong kỹ thuật hệ thống và khai thác lỗ hổng (exploit) là gì?",
-     "options": [
-      "Một execution model được hình thành từ các state transition ngoài dự tính bên trong phần mềm lỗi, cho phép thực thi phép tính ngoài ý muốn.",
-      "Một bug ảo hóa phần cứng chỉ xảy ra riêng trên các bộ vi xử lý non-x86.",
-      "Một pattern lỗi mang tính ngẫu nhiên (stochastic) sinh ra do cấu hình sai temperature trong reasoning của LLM.",
-      "Một machine learning optimizer chưa được công bố tài liệu có hiệu năng vượt trội hơn stochastic gradient descent."
-     ],
-     "correctIndex": 0,
-     "explanation": "Trong an toàn thông tin, weird machine chỉ khả năng thực thi có tính lập trình mà kẻ tấn công mở khóa được bằng cách chuỗi các side effect và state transition ngoài ý muốn trong đoạn code dính lỗ hổng."
-    }
-   ],
-   "share": {
-    "headline": "Tổng hợp weird machine bằng AI nâng cao tiêu chuẩn cho phòng thủ protocol",
-    "tldr": "OpenAI đã chứng minh khả năng tự động chain exploit trên các bug NGINX HTTP/2 bằng cách dò trạng thái động (dynamic state exploration).",
-    "teamUses": [
-     "Tích hợp automated adversarial protocol fuzzing vào regression suite bảo mật ở môi trường pre-production.",
-     "Audit cấu hình memory safety của proxy và edge gateway trước các autonomous exploit agent."
-    ],
-    "callToAction": "Hãy review lại chu kỳ patch ingress proxy của chúng ta trước sự xuất hiện của các tool tự động tạo exploit."
-   },
-   "diagram": {
-    "title": "Weird Machine",
-    "caption": "Agent xâu chuỗi các trạng thái protocol ngoài ý muốn thành năng lực tính toán.",
-    "rows": [
-     [
-      {
-       "label": "Protocol Glitch",
-       "sub": "Lỗi HTTP/2 frame",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "AI State Search",
-       "sub": "Dynamic fuzzer agent",
-       "tone": "violet"
-      }
-     ],
-     [
-      {
-       "label": "Weird Machine",
-       "sub": "Reliable exploit path",
-       "tone": "neutral"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://openai.com/index/dynamic-weird-machine-programming",
-   "sourceName": "openai.com"
+   "sourceUrl": "https://vercel.com/changelog/vercel-flags-now-shows-sdk-key-usage",
+   "sourceName": "vercel.com"
   }
  ]
 }

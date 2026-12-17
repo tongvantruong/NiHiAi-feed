@@ -1,214 +1,250 @@
 {
- "id": "briefing-2026-12-17",
- "date": "2026-12-17T00:00:00.000",
- "headline": "Harbor Agent Evals, Java ADK 2.0 Graphs, and Tokenizers 1.0",
+ "id": "briefing-2026-12-18",
+ "date": "2026-12-18T00:00:00.000",
+ "headline": "Workflow SDK Snapshots, Agent Plugins 1.1, and Cloudflare Crawler Waste",
  "audioUri": "today.mp3",
- "durationMs": 185831,
+ "durationMs": 86448,
  "keyTakeaways": [
-  "Verify autonomous coding agents against deterministic container state mutations rather than fragile LLM output trajectories.",
-  "Adopt graph-based workflow engines with human-in-the-loop pause states to keep production multi-agent pipelines predictable.",
-  "Upgrade local token counting pipelines to Tokenizers 1.0 to eliminate cross-platform sliding window drift."
+  "Vercel Workflow SDK now supports QuickJS state snapshotting, bypassing the 25,000-event replay limit.",
+  "Agent Plugins 1.1 introduces portable hooks for packaging checks, skills, and MCP configs across clients.",
+  "Cloudflare analysis shows 1 in 3 crawler requests fetch unchanged content, highlighting the need for conditional fetching."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Intro",
-   "text": "Welcome to NiHi A.I., your daily technical brief for senior engineers architecting agentic systems, developer tooling, and modern language model workflows. Today, we break down why trajectory evals fail coding agents, how graph workflows are coming to enterprise J V M runtimes, the release of tokenizers one point zero, and automated weird machine exploit generation. Let us dive in."
+   "text": "Welcome to NiHi A.I., your daily briefing for senior software engineers working with Claude Code, Cursor, and multi-agent systems. Today we are looking at three technical releases that directly impact your architecture."
   },
   {
-   "startMs": 24024,
-   "title": "Evaluating Sandbox Agents with Harbor",
-   "text": "Evaluating autonomous agents by parsing intermediate chat reasoning or generated diffs is fundamentally brittle. Google launched managed Harbor sandbox evaluations in public preview on the Gemini platform. Harbor runs agent actions inside gVisor sandboxes within your Google Cloud boundary. Instead of scoring intermediate steps, it executes deterministic assertion scripts against the final operating system and database state. For engineers shipping coding agents with Claude Code or Cursor, this reinforces a crucial principle: test the resulting system state, not the trajectory."
+   "startMs": 12960,
+   "title": "Workflow SDK now supports unlimited events per run",
+   "text": "First up, Vercel updated their Workflow S D K to support the QuickJS runtime. Instead of replaying the full event log on every resume, QuickJS snapshots and restores run state directly. This removes the old twenty five thousand event limit and keeps step execution fast as your graphs scale."
   },
   {
-   "startMs": 59160,
-   "title": "ADK for Java 2.0 Graph Workflows",
-   "text": "Google also released Agent Development Kit for Java two point zero, bringing typed graph orchestration to enterprise backend stacks. Built with a fluent domain specific language, it introduces classifier routing nodes, declarative retries, and native support for human in the loop pauses and resumes. It bridges both directions with Spring Boot and Spring A.I. If your team is tired of unconstrained Python agent loops failing silently, deterministic graph topologies provide the type safety and replayability needed for production services."
+   "startMs": 31176,
+   "title": "Agent Plugins 1.1 brings portable hooks to agents",
+   "text": "Second, Agent Plugins version one point one is out. It brings portable hooks to multi agent systems, letting authors bundle hooks alongside skills and Model Context Protocol configurations. You can now enforce checks and supply context consistently across different agentic clients."
   },
   {
-   "startMs": 91919,
-   "title": "Hugging Face Tokenizers 1.0.0",
-   "text": "Hugging Face has tagged tokenizers one point zero point zero, stabilizing the ubiquitous Rust library that powers model context window management across the industry. This milestone locks in strict parity across language bindings, optimizes cross platform memory usage, and closes subtle edge cases in byte pair encoding splits. If you run client side chunking or cost estimation inside your editor tools, bumping your dependencies ensures consistent offsets without context window drift."
+   "startMs": 48360,
+   "title": "So much crawling goes to waste. We looked at how to make it smarter.",
+   "text": "Finally, Cloudflare published an analysis on crawler waste, revealing that about one in three crawler requests fetches content that has not changed. For teams building internal retrieval systems or scraping agents, implementing proper conditional requests can drastically cut down on wasted infrastructure compute."
   },
   {
-   "startMs": 121847,
-   "title": "Dynamic Weird Machine Programming",
-   "text": "On the security front, OpenAI published research on dynamic weird machine programming to audit an NGINX H T T P two vulnerability. By pairing frontier reasoning models with execution environments, the system automates state machine exploration and crafts reliable exploit primitives through emergent weird machine behaviors. For defensive engineering teams, this demonstrates that automated agentic fuzzers can find deep memory and logic vulnerabilities long before manual penetration tests catch them."
-  },
-  {
-   "startMs": 152183,
+   "startMs": 66288,
    "title": "Takeaways",
-   "text": "To recap today's core architectural lessons: First, evaluate agent runs using gVisor or Docker sandboxes that inspect final state mutations rather than model transcripts. Second, structure complex agent chains as typed directed graphs with resume checkpoints. Third, audit network ingress points against autonomous fuzzer agents before attackers deploy them."
+   "text": "To wrap up: enable QuickJS snapshotting if you hit workflow replay limits, standardize your agent guardrails using portable hooks, and make sure your internal data ingestion agents respect conditional caching headers."
   },
   {
-   "startMs": 175391,
+   "startMs": 79176,
    "title": "Outro",
-   "text": "That wraps up today's edition of NiHi A.I. Check the show notes for runnable sandbox configurations and architectural diagrams. Build reliably, and we will talk again tomorrow."
+   "text": "That is all for today. Tune in tomorrow for more deep dives into agent workflows and production architecture on NiHi A.I."
   }
  ],
  "items": [
   {
-   "id": "harbor-agent-evals",
-   "tag": "evals",
-   "difficulty": "intermediate",
-   "readMinutes": 4,
-   "title": "State-Based Agent Evals: Harbor Brings gVisor Sandboxes to Gemini",
-   "tldr": "Google rolled out managed Harbor evaluations to test agents within secure gVisor sandboxes on Google Cloud. Instead of grading reasoning trajectories, Harbor executes deterministic test suites directly against environment mutations.",
-   "whyItMatters": "Validating agent output through conversation transcripts yields false positives; robust continuous integration requires verifying file, container, and database diffs directly.",
-   "whyItMattersByRole": {
-    "backend": "Provides a reproducible blueprint for spin-up and teardown of ephemeral test databases during agent benchmark runs.",
-    "staff": "Shifts team quality gates away from fuzzy semantic judges toward reproducible deterministic state assertions."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "cli",
-     "language": "bash",
-     "fileName": "terminal",
-     "code": "docker run --rm -v $(pwd):/workspace -w /workspace alpine:latest sh -c '\n  git status --porcelain | grep -q \"^?? src/generated/\" && \\\n  ./gradlew test --quiet && echo \"EVAL_PASSED\"\n'",
-     "instructions": "Run a local containerized agent verification check asserting post-task git tree state."
-    },
-    {
-     "type": "quiz",
-     "question": "Why are state-based evaluations superior to trajectory-based evaluations for coding agents?",
-     "options": [
-      "State evaluations verify whether the code actually compiled and tests passed, regardless of tool path.",
-      "Trajectory evaluations consume significantly more memory than sandboxed container environments.",
-      "State evaluations remove the need to run automated test suites on agent pull requests.",
-      "Trajectory evaluations cannot capture tool call arguments in modern JSON logs."
-     ],
-     "correctIndex": 0,
-     "explanation": "Agents can reach correct system states through novel or unexpected trajectories; evaluating environment mutations and test passes avoids penalizing alternative valid problem-solving strategies."
-    }
-   ],
-   "share": {
-    "headline": "Stop grading agent thoughts; grade their filesystem changes",
-    "tldr": "Managed Harbor evals run agent actions inside isolated sandboxes to verify tangible state changes over LLM transcripts.",
-    "teamUses": [
-     "Wrap Claude Code CI verification in disposable gVisor or Docker containers.",
-     "Replace fuzzy LLM-as-a-judge PR reviewers with deterministic environment verification scripts."
-    ],
-    "callToAction": "Let's standardize an ephemeral sandbox test target for our team's autonomous pull request agents."
-   },
-   "diagram": {
-    "title": "Harbor Eval Loop",
-    "caption": "Agent modifies isolated container while deterministic harness inspects state.",
-    "rows": [
-     [
-      {
-       "label": "Agent Action",
-       "sub": "Tool call executed",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "gVisor Sandbox",
-       "sub": "FS & network isolation",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "State Assertion",
-       "sub": "Deterministic script",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/",
-   "sourceName": "developers.googleblog.com"
-  },
-  {
-   "id": "adk-java-2-graph-agents",
-   "tag": "agentic",
+   "id": "vercel-workflow-sdk-quickjs",
+   "tag": "perf",
    "difficulty": "intermediate",
    "readMinutes": 3,
-   "title": "ADK for Java 2.0: Graph-Based Workflows and Human-in-the-Loop on JVM",
-   "tldr": "Google announced Agent Development Kit for Java 2.0 with a fluent domain-specific language for typed workflow graphs. The framework features ClassifierNode routing, declarative retries, and native pause-and-resume support for human review.",
-   "whyItMatters": "Enterprise JVM shops can orchestrate deterministic, fault-tolerant agent graphs without relying on untyped Python scripts or custom state machinery.",
+   "title": "Vercel Workflow SDK adds QuickJS snapshotting",
+   "tldr": "Workflow SDK runs can now opt into the QuickJS runtime to snapshot and restore run state. This prevents full event log replays and removes the default 25,000-event limit on Vercel.",
+   "whyItMatters": "Long-running orchestrations and agent loops previously choked on event replay limits and latency degradation; snapshotting provides O(1) resume times.",
    "whyItMattersByRole": {
-    "backend": "Enables type-safe tool binding and native Spring Boot integration across enterprise microservices.",
-    "staff": "Standardizes agent error budgets and human intervention protocols directly in core JVM architectures."
+    "backend": "Crucial for complex state machines or saga patterns where step histories grow past traditional replay bounds.",
+    "fullstack": "Allows reliable execution of multi-step user onboarding or asynchronous background tasks without hitting platform limits."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "code",
      "language": "typescript",
-     "fileName": "agent-graph-concept.ts",
-     "code": "type NodeState = { input: string; approved?: boolean };\n\ninterface WorkflowNode {\n  execute(state: NodeState): Promise<{ nextNode: string; state: NodeState }>;\n}\n\nexport const reviewGate: WorkflowNode = {\n  async execute(state) {\n    if (!state.approved) {\n      return { nextNode: 'WAIT_FOR_HUMAN', state };\n    }\n    return { nextNode: 'DISPATCH_ACTION', state };\n  }\n};",
-     "instructions": "Review the graph state node design pattern matching Java ADK 2.0 pause-and-resume workflows."
+     "fileName": "workflow.ts",
+     "code": "import { workflow } from '@vercel/workflow';\n\nexport const myWorkflow = workflow({\n  name: 'long-running-agent',\n  runtime: 'quickjs',\n  handler: async (step) => {\n    // State is snapshotted rather than replayed\n    await step.run('initialize', async () => ({ status: 'ready' }));\n  },\n});",
+     "instructions": "Enable the QuickJS runtime option in your workflow definition."
     },
     {
      "type": "quiz",
-     "question": "What is the primary architectural advantage of a ClassifierNode in a graph-based agent workflow?",
+     "question": "What is the primary benefit of opting into the QuickJS runtime for Workflow SDK runs?",
      "options": [
-      "It deterministically routes graph execution based on typed rules or model classifications.",
-      "It automatically optimizes token usage by compressing prompts between hops.",
-      "It forces the agent to use local embedding vectors rather than API endpoints.",
-      "It runs agent steps concurrently across distributed JVM garbage collectors."
+      "It compiles TypeScript directly to native machine code.",
+      "It snapshots and restores run state instead of replaying the full event log.",
+      "It allows database connections to bypass connection pooling limits.",
+      "It automatically retries failed network requests infinitely."
      ],
-     "correctIndex": 0,
-     "explanation": "ClassifierNode structures conditional routing, sending execution down distinct validated branches rather than letting an agent wander through unconstrained decision trees."
+     "correctIndex": 1,
+     "explanation": "QuickJS snapshotting captures the exact state at a point in time, avoiding the performance degradation of replaying thousands of past events on resume."
     }
    ],
    "share": {
-    "headline": "Typed agent graphs arrive for production enterprise JVM services",
-    "tldr": "ADK for Java 2.0 introduces graph workflows with stateful pause-resume and Spring integration.",
+    "headline": "Bypass Workflow Event Limits with QuickJS",
+    "tldr": "Use QuickJS snapshotting in Vercel Workflow SDK to keep long agent loops fast and avoid event replay caps.",
     "teamUses": [
-     "Migrate fragile sequential agent scripts into declarative workflow graphs.",
-     "Implement human-in-the-loop review nodes before mutating financial or customer data."
+     "Migrate our long-running background orchestration loops to QuickJS runtime.",
+     "Audit current workflow step log sizes to identify candidates for snapshotting."
     ],
-    "callToAction": "I can draft a spike integrating graph routing into our backend orchestration service."
+    "callToAction": "Want to test QuickJS snapshotting on our background tasks? Let's pair up."
    },
    "diagram": {
-    "title": "Graph Execution",
-    "caption": "Typed nodes route and pause before sensitive mutations.",
+    "title": "Workflow Runtime State",
+    "caption": "Comparison of event replay vs snapshotting",
     "rows": [
      [
       {
-       "label": "Incoming Task",
-       "sub": "Agent ingestion",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "ClassifierNode",
-       "sub": "Typed branch routing",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Approval Gate",
-       "sub": "Human pause/resume",
+       "label": "Standard Runtime",
+       "sub": "Replays full event log",
        "tone": "amber"
       },
       {
-       "label": "Tool Execution",
-       "sub": "Automated node",
+       "label": "QuickJS Runtime",
+       "sub": "Snapshots & restores state",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/",
-   "sourceName": "developers.googleblog.com"
+   "sourceUrl": "https://vercel.com/changelog/workflow-sdk-now-supports-unlimited-events-per-run",
+   "sourceName": "vercel.com"
   },
   {
-   "id": "tokenizers-v1-stable",
-   "tag": "perf",
+   "id": "agent-plugins-portable-hooks",
+   "tag": "agentic",
    "difficulty": "intermediate",
    "readMinutes": 3,
-   "title": "Hugging Face Tokenizers 1.0.0 Delivers Strict Cross-Platform Parity",
-   "tldr": "Hugging Face released tokenizers version 1.0.0, stabilizing the core Rust crate powering language model tooling worldwide. The update brings performance improvements and resolves subtle byte-pair encoding alignment discrepancies across language bindings.",
-   "whyItMatters": "Eliminates token drift and context-window miscalculations between local pre-processing pipelines, agent prompt wrappers, and remote inference APIs.",
+   "title": "Agent Plugins 1.1 brings portable hooks",
+   "tldr": "Agent Plugins 1.1 now allows developers to package portable hooks alongside skills and Model Context Protocol configurations. These hooks run checks and supply context across compatible agent clients.",
+   "whyItMatters": "Standardizing agent guardrails and context injection across different developer environments prevents tool fragmentation and security drift.",
    "whyItMattersByRole": {
-    "frontend": "Prevents off-by-one truncation errors when computing remaining token budgets in browser-based chat surfaces.",
-    "backend": "Standardizes chunking boundaries across retrieval-augmented generation ingestion workers."
+    "backend": "Easier to bundle server-side validation checks directly into agent workflows distributed to team members.",
+    "staff": "Enables uniform governance and policy enforcement across diverse client tools used within the engineering org."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "mcpConfig",
+     "language": "json",
+     "fileName": ".agent-plugin.json",
+     "code": "{\n  \"name\": \"security-guardrails\",\n  \"version\": \"1.1.0\",\n  \"hooks\": {\n    \"preToolExecution\": {\n      \"command\": \"node ./scripts/validate-tool.js\"\n    }\n  },\n  \"mcpServers\": {\n    \"internal-docs\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-memory\"]\n    }\n  }\n}",
+     "instructions": "Configure a portable plugin hook for client-side tool validation."
+    },
+    {
+     "type": "quiz",
+     "question": "What new capability is introduced in Agent Plugins 1.1?",
+     "options": [
+      "Native GPU memory allocation for local LLMs.",
+      "Portable hooks that package checks, skills, and MCP configs across clients.",
+      "Automated zero-data-retention auditing for third-party APIs.",
+      "Built-in relational database migration tools for agents."
+     ],
+     "correctIndex": 1,
+     "explanation": "Agent Plugins 1.1 focuses on portability, allowing hooks, skills, and MCP configurations to run consistently across multiple agent clients."
+    }
+   ],
+   "share": {
+    "headline": "Standardize Agent Guardrails with Portable Hooks",
+    "tldr": "Agent Plugins 1.1 lets us bundle validation hooks with MCP configurations for uniform client usage.",
+    "teamUses": [
+     "Bundle our internal compliance checks into a shared agent plugin.",
+     "Deploy uniform MCP server settings across all developer Cursor and Claude Code setups."
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "Plugin Architecture",
+    "caption": "Packaging components in Agent Plugins 1.1",
+    "rows": [
+     [
+      {
+       "label": "Portable Hooks",
+       "sub": "Runs pre-flight checks",
+       "tone": "blue"
+      },
+      {
+       "label": "MCP Configs",
+       "sub": "Supplies tool servers",
+       "tone": "violet"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
+   "sourceName": "vercel.com"
+  },
+  {
+   "id": "cloudflare-crawler-waste",
+   "tag": "perf",
+   "difficulty": "beginner",
+   "readMinutes": 2,
+   "title": "Cloudflare Radar highlights crawler waste",
+   "tldr": "Cloudflare research shows that about one in three crawler requests fetches content that the crawler already possesses. Optimizing crawler logic to rely on conditional requests reduces unnecessary compute and bandwidth.",
+   "whyItMatters": "Inefficient crawling wastes downstream API compute, bandwidth, and origin server resources, which impacts cost and rate limits.",
+   "whyItMattersByRole": {
+    "backend": "Highlights the importance of implementing robust ETag and Last-Modified headers to support conditional GET requests from agents.",
+    "fullstack": "Ensures that custom scraping tools and data ingestion pipelines do not hammer internal services needlessly."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "code",
+     "language": "python",
+     "fileName": "crawler.py",
+     "code": "import requests\n\nheaders = {}\nlast_etag = 'W/\"123456789\"'\nif last_etag:\n    headers['If-None-Match'] = last_etag\n\nresponse = requests.get('https://api.example.com/data', headers=headers)\nif response.status_code == 304:\n    print('Content unchanged; using cached version.')\nelse:\n    data = response.json()",
+     "instructions": "Use conditional headers in an ingestion script to avoid fetching unchanged data."
+    },
+    {
+     "type": "quiz",
+     "question": "What HTTP status code indicates that a resource has not changed, allowing crawlers to skip re-downloading the body?",
+     "options": [
+      "200 OK",
+      "304 Not Modified",
+      "404 Not Found",
+      "503 Service Unavailable"
+     ],
+     "correctIndex": 1,
+     "explanation": "A 304 Not Modified response tells the client that the cached representation is still fresh, avoiding redundant data transfer."
+    }
+   ],
+   "share": {
+    "headline": "Stop Wasting Compute on Redundant Crawls",
+    "tldr": "Cloudflare reports 1 in 3 crawler requests fetch unchanged data; implement conditional requests to save resources.",
+    "teamUses": [
+     "Review our RAG pipeline scrapers to ensure they respect ETags and 304 responses.",
+     "Add conditional caching headers to internal document endpoints."
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "Crawler Efficiency",
+    "caption": "Request optimization flow",
+    "rows": [
+     [
+      {
+       "label": "If-None-Match",
+       "sub": "Sends cached ETag",
+       "tone": "neutral"
+      },
+      {
+       "label": "304 Response",
+       "sub": "Skips body transfer",
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://blog.cloudflare.com/crawler-waste-freshness/",
+   "sourceName": "blog.cloudflare.com"
+  },
+  {
+   "id": "vercel-flags-sdk-usage",
+   "tag": "evals",
+   "difficulty": "beginner",
+   "readMinutes": 2,
+   "title": "Vercel Flags adds SDK key usage tracking",
+   "tldr": "Vercel Flags now displays recent feature flag evaluations for each SDK key in the dashboard and CLI. This visibility lets engineers verify key usage before revocation to prevent runtime outages.",
+   "whyItMatters": "Blindly retiring old feature flag SDK keys often causes unexpected application disruptions; usage telemetry provides a safe deprecation path.",
+   "whyItMattersByRole": {
+    "backend": "Helps backend services safely clean up stale environment variables and feature flag configuration tokens.",
+    "fullstack": "Allows developers to trace which client or server environments are still actively evaluating specific flag keys."
    },
    "sandbox": [
     {
@@ -216,133 +252,51 @@
      "kind": "cli",
      "language": "bash",
      "fileName": "terminal",
-     "code": "python3 -c '\nimport tokenizers\nprint(f\"Tokenizers Version: {tokenizers.__version__}\")\nassert int(tokenizers.__version__.split(\".\")[0]) >= 1, \"Please upgrade to >= 1.0.0\"\n'",
-     "instructions": "Inspect and verify installed tokenizer library version in your local environment."
+     "code": "vercel flags keys inspect <hash-key>",
+     "instructions": "Check SDK key evaluation history using the Vercel CLI."
     },
     {
      "type": "quiz",
-     "question": "What production bug often arises when local tokenizers diverge from remote inference engine tokenizers?",
+     "question": "Why is checking SDK key usage important before revoking a key?",
      "options": [
-      "Silent context window overflows causing inference rejection or unexpected text truncation.",
-      "Automatic conversion of floating-point embeddings into integer arrays.",
-      "TCP connection timeouts between the client and inference gateway.",
-      "Garbage collection lockups in Python virtual environments."
+      "It automatically rotates the cryptographic signing keys.",
+      "It prevents disrupting active applications that still rely on the key for evaluations.",
+      "It upgrades the underlying feature flag caching layer.",
+      "It migrates legacy flags to the QuickJS runtime."
      ],
-     "correctIndex": 0,
-     "explanation": "If local tokenizers count fewer tokens than the remote model's tokenizer, requests right on the boundary will exceed max_tokens and fail abruptly."
+     "correctIndex": 1,
+     "explanation": "Checking usage ensures that no active client or server is still depending on the SDK key, avoiding unexpected runtime failures upon revocation."
     }
    ],
    "share": {
-    "headline": "Tokenizers hits v1.0.0 with hardened cross-runtime accuracy",
-    "tldr": "Hugging Face tokenizers 1.0.0 stabilizes Rust-backed token counting and chunking across all platforms.",
+    "headline": "Safely Deprecate Feature Flag SDK Keys",
+    "tldr": "Use Vercel Flags CLI inspection to verify SDK key activity before cleanup and prevent production errors.",
     "teamUses": [
-     "Upgrade token counting libraries across all Cursor and Claude prompt building utilities.",
-     "Audit RAG sliding-window tokenizers to eliminate boundary split artifacts."
+     "Audit our legacy feature flag keys using the Vercel CLI before our next cleanup sprint.",
+     "Establish a deprecation checklist incorporating SDK usage telemetry."
     ],
-    "callToAction": "Let's update our shared prompt utilities to the new tokenizers release this sprint."
+    "callToAction": null
    },
    "diagram": {
-    "title": "Token Pipeline",
-    "caption": "Consistent token counts prevent runtime context clipping.",
+    "title": "Flag Deprecation",
+    "caption": "Safe key retirement workflow",
     "rows": [
      [
       {
-       "label": "Raw Input Text",
-       "sub": "Prompt / Document",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Tokenizers v1.0",
-       "sub": "Fast Rust Core",
+       "label": "Inspect Key",
+       "sub": "Check CLI telemetry",
        "tone": "blue"
-      }
-     ],
-     [
+      },
       {
-       "label": "Exact Window Fit",
-       "sub": "Zero context drift",
+       "label": "Revoke",
+       "sub": "Zero downtime cleanup",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://huggingface.co/blog/tokenizers-v1-release",
-   "sourceName": "huggingface.co"
-  },
-  {
-   "id": "dynamic-weird-machine-programming",
-   "tag": "agentic",
-   "difficulty": "advanced",
-   "readMinutes": 5,
-   "title": "Dynamic Weird Machine Programming: AI Automates Vulnerability Synthesis",
-   "tldr": "OpenAI published research using frontier cyber models and dynamic weird machine programming to construct exploits against NGINX HTTP/2 flaws. The technique automates state exploration to demonstrate that complex bugs are more reliably exploitable than static audits suggest.",
-   "whyItMatters": "Automated security agents can rapidly synthesize exploit chains, requiring engineering teams to patch known memory and protocol bugs faster than ever.",
-   "whyItMattersByRole": {
-    "backend": "Demands aggressive zero-day dependency remediation for network proxy and protocol layer services.",
-    "staff": "Mandates adopting AI-assisted penetration testing and sandboxing before deploying protocol-parsing workloads."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "claudeMd",
-     "language": "markdown",
-     "fileName": "CLAUDE.md",
-     "code": "## Security Analysis Protocol\n- When auditing networking code (HTTP/2, gRPC, WebSocket), model state transitions explicitly as state machines.\n- Flag unchecked protocol state transitions and buffer reallocation sequences that could enable unintended execution flow.",
-     "instructions": "Add a strict defensive security rule to your agent workflow configuration file."
-    },
-    {
-     "type": "quiz",
-     "question": "What is a 'weird machine' in systems and exploit engineering?",
-     "options": [
-      "An execution model formed by unexpected state transitions inside flawed software that enables unintended computation.",
-      "A hardware virtualization bug occurring exclusively in non-x86 microprocessors.",
-      "A stochastic error pattern produced by temperature misconfigurations in LLM reasoning.",
-      "An undocumented machine learning optimizer that outperforms stochastic gradient descent."
-     ],
-     "correctIndex": 0,
-     "explanation": "In computer security, a weird machine refers to the programmatic execution capabilities an attacker unlocks by chaining unintended side effects and state transitions in vulnerable code."
-    }
-   ],
-   "share": {
-    "headline": "AI-driven weird machine synthesis raises the bar for protocol defenses",
-    "tldr": "OpenAI demonstrated automated exploit chaining on NGINX HTTP/2 bugs using dynamic state exploration.",
-    "teamUses": [
-     "Integrate automated adversarial protocol fuzzing into pre-production security regression suites.",
-     "Audit proxy and edge gateway memory safety configurations against autonomous exploit agents."
-    ],
-    "callToAction": "Let's review our ingress proxy patch cycles in light of automated exploit generation tools."
-   },
-   "diagram": {
-    "title": "Weird Machine",
-    "caption": "Agent chains unintended protocol states into computation.",
-    "rows": [
-     [
-      {
-       "label": "Protocol Glitch",
-       "sub": "HTTP/2 frame flaw",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "AI State Search",
-       "sub": "Dynamic fuzzer agent",
-       "tone": "violet"
-      }
-     ],
-     [
-      {
-       "label": "Weird Machine",
-       "sub": "Reliable exploit path",
-       "tone": "neutral"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://openai.com/index/dynamic-weird-machine-programming",
-   "sourceName": "openai.com"
+   "sourceUrl": "https://vercel.com/changelog/vercel-flags-now-shows-sdk-key-usage",
+   "sourceName": "vercel.com"
   }
  ]
 }
