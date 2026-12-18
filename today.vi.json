@@ -1,302 +1,314 @@
 {
- "id": "briefing-2026-12-18-vi",
- "date": "2026-12-18T00:00:00.000",
- "headline": "Workflow SDK Snapshots, Agent Plugins 1.1 và Tình trạng lãng phí crawler của Cloudflare",
+ "id": "briefing-2026-12-19-vi",
+ "date": "2026-12-19T00:00:00.000",
+ "headline": "Anthropic Rattle, Di chuyển sang LiteRT Mobile, Theo dõi Chi phí Agent, & Qwen4 Harness Adapters",
  "audioUri": "today.vi.mp3",
- "durationMs": 86340,
+ "durationMs": 133760,
  "keyTakeaways": [
-  "Vercel Workflow SDK giờ đây hỗ trợ snapshot trạng thái QuickJS, giúp vượt qua giới hạn 25.000 sự kiện khi replay.",
-  "Agent Plugins 1.1 giới thiệu các hook dạng portable để đóng gói các check, skill và cấu hình MCP trên các client.",
-  "Phân tích từ Cloudflare cho thấy cứ 3 request crawler thì có 1 request lấy nội dung không đổi, làm nổi bật sự cần thiết của việc fetching có điều kiện."
+  "Ngôn ngữ Rattle của Anthropic giới thiệu các mô hình mới cho việc điều phối và xác thực tool LLM bằng lập trình.",
+  "Việc di chuyển từ TensorFlow Lite sang LiteRT giúp mở khóa khả năng tăng tốc phần cứng hiện đại và cácCompiledModel API cho edge AI.",
+  "Amazon Bedrock AgentCore mang lại khả năng quy thù chi phí ở mức span giúp kỹ sư kiểm soát các vòng lặp agent động."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Giới thiệu",
-   "text": "Chào mừng đến với NiHi A.I., bản tin hàng ngày dành cho các kỹ sư phần mềm cao cấp làm việc với Claude Code, Cursor và các hệ thống multi-agent. Hôm nay chúng ta sẽ xem xét ba bản phát hành kỹ thuật có tác động trực tiếp đến kiến trúc của bạn."
+   "text": "Chào mừng đến với NiHi A.I., bản tin hàng ngày dành cho các senior software engineer đang xây dựng ứng dụng với Claude Code, Cursor và các multi-agent workflow. Hôm nay chúng ta sẽ phân tích bốn bản phát hành kỹ thuật quan trọng có tác động trực tiếp đến kiến trúc, chi phí token và agent harness của bạn."
   },
   {
-   "startMs": 13030,
-   "title": "Workflow SDK giờ đây hỗ trợ số lượng sự kiện không giới hạn cho mỗi run",
-   "text": "Đầu tiên, Vercel đã cập nhật Workflow SDK để hỗ trợ runtime QuickJS. Thay vì replay toàn bộ event log ở mỗi lần resume, QuickJS thực hiện snapshot và khôi phục trạng thái run trực tiếp. Điều này loại bỏ giới hạn 25.000 sự kiện cũ và giữ cho việc thực thi các step luôn nhanh chóng khi đồ thị của bạn mở rộng."
+   "startMs": 15510,
+   "title": "Ngôn ngữ Rattle của Anthropic",
+   "text": "Đầu tiên, Anthropic đã phát hành Rattle, một ngôn ngữ chuyên biệt được thiết kế để cấu trúc hóa các tương tác LLM và điều phối tool. Nếu các multi-agent loop của bạn đang gặp vấn đề với việc prompt engineering kém ổn định và output của tool không đồng nhất, Rattle cung cấp một cách tiếp cận theo lập trình đối với các ràng buộc và việc quản lý state. Đối với các senior engineer quản lý các agent gọi tool phức tạp, nó giúp đưa việc xác thực ra khỏi system prompt và chuyển vào các kiểm tra runtime tất định."
   },
   {
-   "startMs": 30140,
-   "title": "Agent Plugins 1.1 mang đến các hook dạng portable cho agent",
-   "text": "Thứ hai, Agent Plugins phiên bản 1.1 đã ra mắt. Nó mang các hook dạng portable đến các hệ thống multi-agent, cho phép các tác giả đóng gói các hook cùng với các skill và cấu hình Model Context Protocol. Giờ đây, bạn có thể thực thi các check và cung cấp context một cách nhất quán trên các agentic client khác nhau."
+   "startMs": 42140,
+   "title": "Nâng cấp từ TensorFlow Lite lên LiteRT để có các ứng dụng nhanh hơn, nhỏ hơn và mạnh mẽ hơn",
+   "text": "Tiếp theo, blog nhà phát triển của Google chi tiết hóa lộ trình nâng cấp từ TensorFlow Lite lên LiteRT. Đối với các kỹ sư mobile và edge, LiteRT mang lại ML Drift, khả năng tăng tốc phần cứng chuyên dụng Neural Processing Unit, và CompiledModel API. Điều này có nghĩa là bạn có thể chạy các generative model cục bộ với độ trễ thấp hơn đáng kể trong khi vẫn giữ nguyên code interpreter hiện tại của mình."
   },
   {
-   "startMs": 47170,
-   "title": "Quá nhiều hoạt động cào dữ liệu bị lãng phí. Chúng tôi đã xem xét cách làm cho nó thông minh hơn.",
-   "text": "Cuối cùng, Cloudflare đã công bố một phân tích về tình trạng lãng phí của crawler, tiết lộ rằng khoảng 1 trong 3 request crawler lấy về nội dung chưa thay đổi. Đối với các team xây dựng hệ thống retrieval nội bộ hoặc các scraping agent, việc triển khai các request có điều kiện phù hợp có thể cắt giảm đáng kể tài nguyên compute hạ tầng bị lãng phí."
+   "startMs": 64130,
+   "title": "Hiểu về chi phí AI agent: Khả năng hiển thị chi phí ở cấp độ agent với Amazon Bedrock AgentCore",
+   "text": "Sau đó, Amazon Web Services giới thiệu khả năng hiển thị chi phí ở cấp độ agent trong Bedrock AgentCore Observability. Do các autonomous agent tự động chọn đường dẫn thực thi của chúng một cách động, việc theo dõi lượng token tiêu thụ từ trước đến nay giống như một trò chơi đoán mò. AgentCore cho phép bạn quy thù ước tính chi phí trực tiếp vào các session, trace và span, giúp bạn thiết lập các cảnh báo CloudWatch và tối ưu hóa hiệu quả chi phí dựa trên các metric thành công của tác vụ."
   },
   {
-   "startMs": 64200,
-   "title": "Điểm chính",
-   "text": "Tóm lại: hãy bật tính năng snapshot QuickJS nếu bạn chạm mốc giới hạn replay workflow, chuẩn hóa các guardrail cho agent bằng các hook dạng portable, và đảm bảo các agent ingestion dữ liệu nội bộ của bạn tuân thủ các header conditional caching."
+   "startMs": 89400,
+   "title": "Các adapter Qwen4 harness tối ưu nhất: một LoRA adapter duy nhất cho việc code bằng agent hiệu quả ở mọi mức độ lý luận",
+   "text": "Cuối cùng, các adapter Qwen4 harness mới mang đến một Low Rank Adaptation adapter duy nhất giúp tối ưu hóa việc code bằng agent qua các mức độ lý luận khác nhau. Thay vì duy trì nhiều biến thể model riêng biệt cho các chỉnh sửa đơn giản và lập kế hoạch kiến trúc sâu, giờ đây bạn có thể hoán đổi các lightweight adapter một cách linh hoạt ngay bên trong local runner của mình."
   },
   {
-   "startMs": 78190,
+   "startMs": 108350,
+   "title": "Tóm tắt",
+   "text": "Tổng kết lại: hãy đánh giá Anthropic Rattle cho việc gọi tool multi-agent tất định, di chuyển các pipeline inference trên mobile sang LiteRT để tận dụng khả năng tăng tốc NPU, instrument các agent runtime bằng tính năng theo dõi chi phí theo span, và áp dụng các LoRA adapter thống nhất cho các tác vụ lập trình đa tầng."
+  },
+  {
+   "startMs": 125530,
    "title": "Kết thúc",
-   "text": "Đó là tất cả cho hôm nay. Hãy đón xem vào ngày mai để có thêm các phân tích sâu về workflow của agent và kiến trúc production trên NiHi A.I."
+   "text": "Đó là tất cả cho ngày hôm nay. Hãy giữ prompt gọn gàng, giám sát các agent harness của bạn, và hẹn gặp lại các bạn vào ngày mai trên NiHi A.I."
   }
  ],
  "items": [
   {
-   "id": "vercel-workflow-sdk-quickjs",
-   "tag": "perf",
-   "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "Vercel Workflow SDK bổ sung tính năng snapshot QuickJS",
-   "tldr": "Các run của Workflow SDK giờ đây có thể chọn sử dụng runtime QuickJS để snapshot và khôi phục trạng thái run. Điều này ngăn chặn việc replay toàn bộ event log và loại bỏ giới hạn mặc định 25.000 sự kiện trên Vercel.",
-   "whyItMatters": "Các quá trình orchestrate chạy dài và vòng lặp agent trước đây thường bị nghẽn ở giới hạn replay sự kiện và suy giảm latency; tính năng snapshot cung cấp thời gian resume O(1).",
-   "whyItMattersByRole": {
-    "backend": "Rất quan trọng đối với các state machine phức tạp hoặc các saga pattern nơi lịch sử step vượt quá giới hạn replay truyền thống.",
-    "fullstack": "Cho phép thực thi đáng tin cậy quá trình onboarding người dùng nhiều bước hoặc các tác vụ background bất đồng bộ mà không chạm trán giới hạn nền tảng."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "code",
-     "language": "typescript",
-     "fileName": "workflow.ts",
-     "code": "import { workflow } from '@vercel/workflow';\n\nexport const myWorkflow = workflow({\n  name: 'long-running-agent',\n  runtime: 'quickjs',\n  handler: async (step) => {\n    // State is snapshotted rather than replayed\n    await step.run('initialize', async () => ({ status: 'ready' }));\n  },\n});",
-     "instructions": "Bật tùy chọn runtime QuickJS trong định nghĩa workflow của bạn."
-    },
-    {
-     "type": "quiz",
-     "question": "Lợi ích chính của việc chọn runtime QuickJS cho các run của Workflow SDK là gì?",
-     "options": [
-      "Nó biên dịch TypeScript trực tiếp thành mã máy native.",
-      "Nó thực hiện snapshot và khôi phục trạng thái run thay vì replay toàn bộ event log.",
-      "Nó cho phép các kết nối cơ sở dữ liệu vượt qua giới hạn connection pooling.",
-      "Nó tự động thử lại vô hạn các request mạng thất bại."
-     ],
-     "correctIndex": 1,
-     "explanation": "Tính năng snapshot của QuickJS ghi lại chính xác trạng thái tại một thời điểm, tránh sự sụt giảm hiệu năng khi phải replay hàng nghìn sự kiện cũ lúc resume."
-    }
-   ],
-   "share": {
-    "headline": "Vượt qua giới hạn sự kiện Workflow với QuickJS",
-    "tldr": "Sử dụng snapshot QuickJS trong Vercel Workflow SDK để giữ cho các vòng lặp agent dài chạy nhanh và tránh giới hạn replay sự kiện.",
-    "teamUses": [
-     "Di chuyển các vòng lặp background orchestration chạy dài của chúng ta sang runtime QuickJS.",
-     "Kiểm toán kích thước log step của workflow hiện tại để xác định các ứng viên cho việc snapshot."
-    ],
-    "callToAction": "Bạn muốn kiểm tra tính năng snapshot QuickJS trên các tác vụ background của chúng ta chứ? Hãy ghép cặp cùng làm nhé."
-   },
-   "diagram": {
-    "title": "Trạng thái Runtime Workflow",
-    "caption": "So sánh giữa event replay và snapshot",
-    "rows": [
-     [
-      {
-       "label": "Runtime tiêu chuẩn",
-       "sub": "Replay toàn bộ event log",
-       "tone": "amber"
-      },
-      {
-       "label": "Runtime QuickJS",
-       "sub": "Snapshot & khôi phục trạng thái",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://vercel.com/changelog/workflow-sdk-now-supports-unlimited-events-per-run",
-   "sourceName": "vercel.com"
-  },
-  {
-   "id": "agent-plugins-portable-hooks",
+   "id": "anthropics-rattle",
    "tag": "agentic",
-   "difficulty": "intermediate",
+   "difficulty": "advanced",
    "readMinutes": 3,
-   "title": "Agent Plugins 1.1 mang đến các hook dạng portable",
-   "tldr": "Agent Plugins 1.1 giờ đây cho phép các lập trình viên đóng gói các hook dạng portable cùng với các skill và cấu hình Model Context Protocol. Các hook này chạy các check và cung cấp context trên các agent client tương thích.",
-   "whyItMatters": "Việc chuẩn hóa các guardrail của agent và việc tiêm context trên các môi trường phát triển khác nhau giúp ngăn chặn tình trạng phân mảnh công cụ và lệch lạc bảo mật.",
+   "title": "Ngôn ngữ Rattle của Anthropic",
+   "tldr": "Anthropic đã mã nguồn mở Rattle, một ngôn ngữ chuyên biệt để điều phối các lệnh gọi tool của LLM và thực thi các schema thực thi nghiêm ngặt. Nó thay thế các system prompt dễ vỡ bằng tính năng xác thực runtime tất định cho các vòng lặp agent phức tạp.",
+   "whyItMatters": "Loại bỏ hiện tượng ảo giác khi gọi tool và các payload JSON bị lỗi trong các multi-agent workflow bằng cách chuyển việc thực thi schema vào một runtime chuyên dụng.",
    "whyItMattersByRole": {
-    "backend": "Dễ dàng đóng gói các check kiểm tra phía server trực tiếp vào các workflow của agent được phân phối cho các thành viên trong team.",
-    "staff": "Cho phép quản trị đồng nhất và thực thi chính sách trên các công cụ client đa dạng được sử dụng trong tổ chức kỹ thuật."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "mcpConfig",
-     "language": "json",
-     "fileName": ".agent-plugin.json",
-     "code": "{\n  \"name\": \"security-guardrails\",\n  \"version\": \"1.1.0\",\n  \"hooks\": {\n    \"preToolExecution\": {\n      \"command\": \"node ./scripts/validate-tool.js\"\n    }\n  },\n  \"mcpServers\": {\n    \"internal-docs\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-memory\"]\n    }\n  }\n}",
-     "instructions": "Cấu hình một plugin hook dạng portable để kiểm tra công cụ phía client."
-    },
-    {
-     "type": "quiz",
-     "question": "Tính năng mới nào được giới thiệu trong Agent Plugins 1.1?",
-     "options": [
-      "Cấp phát bộ nhớ GPU native cho các LLM chạy local.",
-      "Các hook dạng portable đóng gói các check, skill và cấu hình MCP qua các client.",
-      "Kiểm toán không lưu giữ dữ liệu tự động cho các API bên thứ ba.",
-      "Công cụ di trú cơ sở dữ liệu quan hệ tích hợp sẵn cho agent."
-     ],
-     "correctIndex": 1,
-     "explanation": "Agent Plugins 1.1 tập trung vào tính portable, cho phép các hook, skill và cấu hình MCP chạy đồng nhất trên nhiều agent client."
-    }
-   ],
-   "share": {
-    "headline": "Chuẩn hóa Guardrail của Agent với các Hook dạng Portable",
-    "tldr": "Agent Plugins 1.1 cho phép chúng ta đóng gói các validation hook với các cấu hình MCP để sử dụng client đồng nhất.",
-    "teamUses": [
-     "Đóng gói các check tuân thủ nội bộ của chúng ta vào một agent plugin được chia sẻ.",
-     "Triển khai cài đặt MCP server đồng nhất trên tất cả các môi trường Cursor và Claude Code của lập trình viên."
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Kiến trúc Plugin",
-    "caption": "Các thành phần đóng gói trong Agent Plugins 1.1",
-    "rows": [
-     [
-      {
-       "label": "Hook dạng Portable",
-       "sub": "Chạy các check tiền kỳ (pre-flight)",
-       "tone": "blue"
-      },
-      {
-       "label": "Cấu hình MCP",
-       "sub": "Cung cấp các tool server",
-       "tone": "violet"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
-   "sourceName": "vercel.com"
-  },
-  {
-   "id": "cloudflare-crawler-waste",
-   "tag": "perf",
-   "difficulty": "beginner",
-   "readMinutes": 2,
-   "title": "Cloudflare Radar làm nổi bật tình trạng lãng phí crawler",
-   "tldr": "Nghiên cứu của Cloudflare cho thấy khoảng một trong ba request crawler tìm nạp nội dung mà crawler đó đã sở hữu sẵn. Việc tối ưu hóa logic crawler để dựa vào các request có điều kiện sẽ làm giảm bớt compute và băng thông không cần thiết.",
-   "whyItMatters": "Cào dữ liệu kém hiệu quả làm lãng phí compute của API hạ tầng phía sau, băng thông và tài nguyên của origin server, điều này gây ảnh hưởng đến chi phí và rate limit.",
-   "whyItMattersByRole": {
-    "backend": "Làm nổi bật tầm quan trọng của việc triển khai các header ETag và Last-Modified mạnh mẽ để hỗ trợ các GET request có điều kiện từ các agent.",
-    "fullstack": "Đảm bảo rằng các công cụ scraping tùy chỉnh và pipeline ingestion dữ liệu không làm quá tải các dịch vụ nội bộ một cách vô ích."
+    "backend": "Cung cấp các ranh giới tất định cho các hệ thống agent tương tác với các cơ sở dữ liệu và API nội bộ.",
+    "fullstack": "Đảm bảo rằng các payload tool do AI tạo ra tuân thủ nghiêm ngặt các hợp đồng frontend và API của bạn."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "code",
      "language": "python",
-     "fileName": "crawler.py",
-     "code": "import requests\n\nheaders = {}\nlast_etag = 'W/\"123456789\"'\nif last_etag:\n    headers['If-None-Match'] = last_etag\n\nresponse = requests.get('https://api.example.com/data', headers=headers)\nif response.status_code == 304:\n    print('Content unchanged; using cached version.')\nelse:\n    data = response.json()",
-     "instructions": "Sử dụng các conditional header trong một script ingestion để tránh việc fetch lại dữ liệu không thay đổi."
+     "fileName": "agent_policy.rattle",
+     "code": "tool DatabaseQuery {\n    input: {\n        query: string @sql_safe,\n        limit: integer @range(1, 100)\n    }\n    output: {\n        rows: list<map<string, any>>,\n        execution_time_ms: float\n    }\n}\n\nagent DataAgent {\n    allow: [DatabaseQuery]\n    max_steps: 5\n}",
+     "instructions": "Định nghĩa một ràng buộc sử dụng tool có cấu trúc bằng cú pháp Rattle."
     },
     {
      "type": "quiz",
-     "question": "Mã trạng thái HTTP nào cho biết một tài nguyên chưa thay đổi, cho phép các crawler bỏ qua việc tải lại phần body?",
+     "question": "Lợi ích kiến trúc chính của việc sử dụng Rattle thay vì các prompt chế độ JSON tiêu chuẩn là gì?",
      "options": [
-      "200 OK",
-      "304 Not Modified",
-      "404 Not Found",
-      "503 Service Unavailable"
+      "Nó loại bỏ nhu cầu về bất kỳ API key nào",
+      "Nó chuyển việc thực thi schema và xác thực sang các kiểm tra runtime tất định",
+      "Nó tự động chạy các model trên phần cứng cục bộ",
+      "Nó loại bỏ nhu cầu về context window"
      ],
      "correctIndex": 1,
-     "explanation": "Phản hồi 304 Not Modified báo cho client biết rằng bản representation được cache vẫn còn mới, giúp tránh việc truyền tải dữ liệu dư thừa."
+     "explanation": "Rattle cung cấp các ràng buộc và xác thực theo lập trình, đảm bảo các lệnh gọi tool và state tuân thủ nghiêm ngặt các định nghĩa thay vì chỉ dựa vào khả năng tuân thủ prompt của LLM."
     }
    ],
    "share": {
-    "headline": "Ngừng lãng phí Compute vào các lần Crawl trùng lặp",
-    "tldr": "Cloudflare báo cáo 1 trong 3 request crawler lấy dữ liệu không đổi; hãy triển khai các request có điều kiện để tiết kiệm tài nguyên.",
+    "headline": "Kiểm soát việc thực thi tool của multi-agent với Anthropic Rattle",
+    "tldr": "Sử dụng Rattle để thực thi các tool schema tất định và tránh các payload API bị lỗi trong các vòng lặp agent.",
     "teamUses": [
-     "Xem xét lại các scraper trong RAG pipeline của chúng ta để đảm bảo chúng tôn trọng các ETag và phản hồi 304.",
-     "Thêm các header conditional caching vào các endpoint tài liệu nội bộ."
+     "Định nghĩa việc xác thực input nghiêm ngặt cho các custom tool của Claude Code",
+     "Kiểm tra các bước thực thi của agent và giới hạn tool trong các CI pipeline"
     ],
-    "callToAction": null
+    "callToAction": "Hãy thử nghiệm nhanh một schema Rattle cho agent truy vấn cơ sở dữ liệu tiếp theo của chúng ta."
    },
    "diagram": {
-    "title": "Hiệu suất Crawler",
-    "caption": "Luồng tối ưu hóa request",
+    "title": "Pipeline Rattle",
+    "caption": "Thực thi ràng buộc tất định",
     "rows": [
      [
       {
-       "label": "If-None-Match",
-       "sub": "Gửi ETag đã được cache",
+       "label": "Ý định LLM",
+       "sub": "Sinh dữ liệu thô",
        "tone": "neutral"
       },
       {
-       "label": "Phản hồi 304",
-       "sub": "Bỏ qua truyền tải body",
+       "label": "Rattle Runtime",
+       "sub": "Xác thực schema",
+       "tone": "blue"
+      },
+      {
+       "label": "Thực thi Tool",
+       "sub": "Thực thi an toàn",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://blog.cloudflare.com/crawler-waste-freshness/",
-   "sourceName": "blog.cloudflare.com"
+   "sourceUrl": "https://github.com/anthropics/rattle",
+   "sourceName": "github.com"
   },
   {
-   "id": "vercel-flags-sdk-usage",
-   "tag": "evals",
-   "difficulty": "beginner",
-   "readMinutes": 2,
-   "title": "Vercel Flags bổ sung tính năng theo dõi mức sử dụng SDK key",
-   "tldr": "Vercel Flags giờ đây hiển thị các lượt đánh giá feature flag gần đây cho mỗi SDK key trong dashboard và CLI. Khả năng hiển thị này cho phép các kỹ sư xác minh việc sử dụng key trước khi thu hồi để ngăn ngừa sự cố runtime.",
-   "whyItMatters": "Việc loại bỏ mù quáng các SDK key của feature flag cũ thường gây ra sự gián đoạn ứng dụng bất ngờ; tính năng telemetry sử dụng cung cấp một lộ trình deprecation an toàn.",
+   "id": "litert-migration",
+   "tag": "perf",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Nâng cấp từ TensorFlow Lite lên LiteRT",
+   "tldr": "Hướng dẫn di chuyển của Google chi tiết hóa việc nâng cấp từ TensorFlow Lite lên LiteRT để tăng tốc độ inference cho AI trên mobile và edge. Nó mở khóa khả năng tăng tốc NPU chuyên dụng, xử lý ML Drift và các CompiledModel API hiện đại.",
+   "whyItMatters": "Giảm đáng kể độ trễ của model cục bộ và mức tiêu thụ điện năng trên các thiết bị mobile và edge trong khi vẫn duy trì các cấu trúc code Interpreter hiện có.",
    "whyItMattersByRole": {
-    "backend": "Giúp các dịch vụ backend dọn dẹp an toàn các biến môi trường cũ và các token cấu hình feature flag.",
-    "fullstack": "Cho phép các lập trình viên theo dõi xem môi trường client hay server nào vẫn đang chủ động đánh giá các flag key cụ thể."
+    "mobile": "Mở khóa khả năng tăng tốc NPU ở cấp độ phần cứng cho các generative model trên thiết bị mà không cần viết lại kiến trúc app cốt lõi."
    },
    "sandbox": [
     {
      "type": "snippet",
-     "kind": "cli",
-     "language": "bash",
-     "fileName": "terminal",
-     "code": "vercel flags keys inspect <hash-key>",
-     "instructions": "Kiểm tra lịch sử đánh giá SDK key bằng cách sử dụng Vercel CLI."
+     "kind": "code",
+     "language": "python",
+     "fileName": "migration_example.py",
+     "code": "import litert\n\n# Load and compile model for dedicated hardware acceleration\nmodel = litert.load_model(\"model.tflite\")\ncompiled_model = litert.CompiledModel(model, hardware=litert.Hardware.NPU)\n\n# Run high-performance inference\noutput = compiled_model.infer(input_tensor)",
+     "instructions": "Khởi tạo một LiteRT model bằng CompiledModel API hiện đại."
     },
     {
      "type": "quiz",
-     "question": "Tại sao việc kiểm tra mức sử dụng SDK key lại quan trọng trước khi thu hồi một key?",
+     "question": "LiteRT giới thiệu API hiện đại nào cho các generative AI model hiệu suất cao?",
      "options": [
-      "Nó tự động xoay vòng các cryptographic signing key.",
-      "Nó ngăn chặn việc làm gián đoạn các ứng dụng đang hoạt động vốn vẫn phụ thuộc vào key để thực hiện đánh giá.",
-      "Nó nâng cấp tầng caching của feature flag bên dưới.",
-      "Nó di trú các flag cũ sang runtime QuickJS."
+      "LegacyInterpreter",
+      "CompiledModel",
+      "StaticSession",
+      "TensorFlowRunner"
      ],
      "correctIndex": 1,
-     "explanation": "Việc kiểm tra mức sử dụng đảm bảo rằng không có client hoặc server nào đang hoạt động còn phụ thuộc vào SDK key, tránh các lỗi runtime bất ngờ khi thu hồi."
+     "explanation": "LiteRT giới thiệu CompiledModel API cùng với LiteRT-LM để tối ưu hóa các generative model cho phần cứng NPU và GPU chuyên dụng."
     }
    ],
    "share": {
-    "headline": "Deprecate an toàn các Feature Flag SDK Key",
-    "tldr": "Sử dụng tính năng kiểm tra bằng Vercel CLI để xác minh hoạt động của SDK key trước khi dọn dẹp và ngăn chặn lỗi trên production.",
+    "headline": "Tăng tốc AI trên mobile với LiteRT",
+    "tldr": "Nâng cấp từ TFLite lên LiteRT để tận dụng khả năng tăng tốc NPU và CompiledModel API.",
     "teamUses": [
-     "Kiểm toán các feature flag key cũ của chúng ta bằng Vercel CLI trước sprint dọn dẹp tiếp theo.",
-     "Thiết lập một checklist deprecation tích hợp telemetry sử dụng SDK."
+     "Benchmark các cải tiến về độ trễ khi tạo embedding trên thiết bị",
+     "Di chuyển các pipeline inference của app mobile để nhắm mục tiêu vào NPU của thiết bị"
     ],
     "callToAction": null
    },
    "diagram": {
-    "title": "Deprecation Flag",
-    "caption": "Workflow loại bỏ key an toàn",
+    "title": "Ngăn xếp LiteRT",
+    "caption": "Luồng tăng tốc phần cứng",
     "rows": [
      [
       {
-       "label": "Kiểm tra Key",
-       "sub": "Kiểm tra telemetry trên CLI",
-       "tone": "blue"
+       "label": "LiteRT API",
+       "sub": "CompiledModel",
+       "tone": "violet"
       },
       {
-       "label": "Thu hồi",
-       "sub": "Dọn dẹp không downtime",
+       "label": "Tầng phần cứng",
+       "sub": "NPU / GPU",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://vercel.com/changelog/vercel-flags-now-shows-sdk-key-usage",
-   "sourceName": "vercel.com"
+   "sourceUrl": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/",
+   "sourceName": "developers.googleblog.com"
+  },
+  {
+   "id": "bedrock-agentcore-costs",
+   "tag": "agentic",
+   "difficulty": "advanced",
+   "readMinutes": 3,
+   "title": "Hiểu về chi phí AI Agent với Bedrock AgentCore",
+   "tldr": "Amazon Bedrock AgentCore Observability giới thiệu tính năng quy thù chi phí ở cấp độ span cho các AI agent động. Nó liên kết trực tiếp các đường dẫn runtime với lượng token tiêu thụ và các cảnh báo CloudWatch.",
+   "whyItMatters": "Ngăn chặn tình trạng hóa đơn đám mây tăng vọt bất ngờ do các vòng lặp autonomous agent khám phá các đường dẫn thực thi kém hiệu quả.",
+   "whyItMattersByRole": {
+    "backend": "Tích hợp quản trị chi phí và telemetry trực tiếp vào các kiến trúc distributed tracing."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "config",
+     "language": "json",
+     "fileName": ".agentcore-config.json",
+     "code": "{\n  \"observability\": {\n    \"costAttribution\": true,\n    \"granularity\": \"span\",\n    \"alarms\": {\n      \"maxSessionCostUsd\": 0.50,\n      \"cloudWatchAction\": \"arn:aws:sns:us-east-1:123456789012:AgentBudgetAlert\"\n    }\n  }\n}",
+     "instructions": "Cấu hình tính năng theo dõi chi phí theo span và cảnh báo ngân sách trong Bedrock AgentCore."
+    },
+    {
+     "type": "quiz",
+     "question": "Tại sao chi phí AI agent thường khó dự đoán nếu thiếu các công cụ như AgentCore?",
+     "options": [
+      "Các API tính phí cố định hàng tháng bất kể mức sử dụng",
+      "Các agent tự động chọn đường dẫn thực thi và vòng lặp tool của chúng tại thời điểm runtime",
+      "Token chỉ có thể được đo lường sau khi khởi động lại server",
+      "Các model không ghi log số lượng input token"
+     ],
+     "correctIndex": 1,
+     "explanation": "Do các autonomous agent tự quyết định các bước của chúng một cách động dựa trên các output trung gian, mức tiêu thụ token của chúng thay đổi rất lớn theo từng session."
+    }
+   ],
+   "share": {
+    "headline": "Theo dõi chi phí agent với Bedrock AgentCore",
+    "tldr": "Thiết lập tính năng quy thù chi phí theo span và cảnh báo CloudWatch cho các vòng lặp multi-agent.",
+    "teamUses": [
+     "Thiết lập giới hạn ngân sách cứng cho các autonomous coding agent đang thử nghiệm",
+     "Tương quan tỷ lệ thành công của tác vụ với lượng token API tiêu thụ chính xác"
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "Agent Telemetry",
+    "caption": "Quy thù span",
+    "rows": [
+     [
+      {
+       "label": "Agent Session",
+       "sub": "Trace root",
+       "tone": "neutral"
+      },
+      {
+       "label": "Span Spends",
+       "sub": "Quy thù token",
+       "tone": "amber"
+      },
+      {
+       "label": "CloudWatch",
+       "sub": "Cảnh báo chi phí",
+       "tone": "blue"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
+   "sourceName": "aws.amazon.com"
+  },
+  {
+   "id": "qwen4-harness-adapters",
+   "tag": "modelRelease",
+   "difficulty": "intermediate",
+   "readMinutes": 2,
+   "title": "Qwen4 Harness Adapters cho Agentic Coding",
+   "tldr": "Hugging Face đã phát hành các LoRA harness adapter chuyên biệt cho các Qwen4 model, cho phép coding bằng agent hiệu quả qua nhiều tầng lý luận. Giờ đây, một base model duy nhất có thể thích ứng linh hoạt với các chỉnh sửa nhanh hoặc lập kế hoạch kiến trúc sâu.",
+   "whyItMatters": "Giảm chi phí bộ nhớ GPU bằng cách cho phép các team hoán đổi các lightweight LoRA adapter thay vì host nhiều biến thể model riêng biệt cho các tác vụ lập trình khác nhau.",
+   "whyItMattersByRole": {
+    "fullstack": "Cho phép các trợ lý IDE cục bộ mở rộng độ sâu lý luận theo yêu cầu mà không cần nâng cấp phần cứng lớn."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "code",
+     "language": "python",
+     "fileName": "load_adapter.py",
+     "code": "from transformers import AutoModelForCausalLM\nfrom peft import PeftModel\n\nbase_model = AutoModelForCausalLM.from_pretrained(\"Qwen/Qwen4-Base\")\nmodel = PeftModel.from_pretrained(base_model, \"huggingface/qwen4-coding-adapter\")\n\n# Model is now optimized for agentic coding loops",
+     "instructions": "Load một Qwen4 reasoning harness adapter bằng PEFT."
+    },
+    {
+     "type": "quiz",
+     "question": "Ưu điểm chính của việc sử dụng LoRA harness adapter cho các coding agent là gì?",
+     "options": [
+      "Chúng loại bỏ nhu cầu cấu hình tokenizer",
+      "Chúng cho phép chuyển đổi hành vi lý luận một cách hiệu quả mà không cần nhân bản toàn bộ trọng số model",
+      "Chúng tự động viết unit test bằng mọi ngôn ngữ lập trình",
+      "Chúng bỏ qua hoàn toàn giới hạn bộ nhớ GPU cục bộ"
+     ],
+     "correctIndex": 1,
+     "explanation": "LoRA adapter cho phép bạn chỉnh sửa hành vi của model cho các tác vụ cụ thể như agentic coding với chi phí bộ nhớ tối thiểu so với việc dùng toàn bộ trọng số model."
+    }
+   ],
+   "share": {
+    "headline": "Tối ưu hóa các coding agent cục bộ với các adapter Qwen4",
+    "tldr": "Hoán đổi các lightweight LoRA adapter để xử lý cả việc chỉnh sửa nhanh và lý luận sâu trong các workflow AI cục bộ.",
+    "teamUses": [
+     "Tích hợp các adapter Qwen4 vào các local runner của Cursor hoặc Claude Code",
+     "Benchmark các adapter lý luận đa tầng trên các codebase nội bộ"
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "Hoán đổi Adapter",
+    "caption": "Các mức độ lý luận động",
+    "rows": [
+     [
+      {
+       "label": "Qwen4 Base",
+       "sub": "Trọng số chia sẻ",
+       "tone": "neutral"
+      },
+      {
+       "label": "LoRA Adapter",
+       "sub": "Coding harness",
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://huggingface.co/blog/qwen4-harness-adapters",
+   "sourceName": "huggingface.co"
   }
  ]
 }
