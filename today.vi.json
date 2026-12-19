@@ -1,245 +1,258 @@
 {
- "id": "briefing-2026-12-19-vi",
- "date": "2026-12-19T00:00:00.000",
- "headline": "Anthropic Rattle, Di chuyển sang LiteRT Mobile, Theo dõi Chi phí Agent, & Qwen4 Harness Adapters",
+ "id": "briefing-2026-12-20-vi",
+ "date": "2026-12-20T00:00:00.000",
+ "headline": "Lỗ hổng trong Verified Parser, Intelligent UI và Giám sát Chi phí Agent",
  "audioUri": "today.vi.mp3",
- "durationMs": 133760,
+ "durationMs": 183230,
  "keyTakeaways": [
-  "Ngôn ngữ Rattle của Anthropic giới thiệu các mô hình mới cho việc điều phối và xác thực tool LLM bằng lập trình.",
-  "Việc di chuyển từ TensorFlow Lite sang LiteRT giúp mở khóa khả năng tăng tốc phần cứng hiện đại và cácCompiledModel API cho edge AI.",
-  "Amazon Bedrock AgentCore mang lại khả năng quy thù chi phí ở mức span giúp kỹ sư kiểm soát các vòng lặp agent động."
+  "Hãy coi các formally verified parser luôn phụ thuộc vào ranh giới hệ thống, và chủ động audit các tầng serialization chưa được verify.",
+  "Áp dụng schema component dạng declarative được compile phía server thay vì cho phép sinh code động chưa qua kiểm duyệt.",
+  "Thiết lập per-span token attribution trên các vòng lặp autonomous agent để ngăn chặn chi phí thực thi tăng phi mã."
  ],
  "transcript": [
   {
    "startMs": 0,
-   "title": "Giới thiệu",
-   "text": "Chào mừng đến với NiHi A.I., bản tin hàng ngày dành cho các senior software engineer đang xây dựng ứng dụng với Claude Code, Cursor và các multi-agent workflow. Hôm nay chúng ta sẽ phân tích bốn bản phát hành kỹ thuật quan trọng có tác động trực tiếp đến kiến trúc, chi phí token và agent harness của bạn."
+   "title": "Mở đầu",
+   "text": "Chào mừng bạn quay trở lại với NiHi A.I., bản tin kỹ thuật hàng ngày về agentic workflow, Cursor và Claude Code. Hôm nay, chúng ta sẽ mổ xẻ những bài học đắt giá từ các lỗ hổng formal verification, khám phá kiến trúc của OpenAI cho các giao diện người dùng động dạng declarative, kiểm soát chi phí agent vượt ngưỡng với khả năng quan sát per-span, và tìm hiểu các kỹ thuật reinforcement learning giúp cắt giảm sự phình to của reasoning token."
   },
   {
-   "startMs": 15510,
-   "title": "Ngôn ngữ Rattle của Anthropic",
-   "text": "Đầu tiên, Anthropic đã phát hành Rattle, một ngôn ngữ chuyên biệt được thiết kế để cấu trúc hóa các tương tác LLM và điều phối tool. Nếu các multi-agent loop của bạn đang gặp vấn đề với việc prompt engineering kém ổn định và output của tool không đồng nhất, Rattle cung cấp một cách tiếp cận theo lập trình đối với các ràng buộc và việc quản lý state. Đối với các senior engineer quản lý các agent gọi tool phức tạp, nó giúp đưa việc xác thực ra khỏi system prompt và chuyển vào các kiểm tra runtime tất định."
+   "startMs": 23690,
+   "title": "Lỗ hổng Rattle Parser của Anthropic",
+   "text": "Formal verification hứa hẹn mang lại sự đảm bảo tuyệt đối, nhưng các đặc tả (specification) thường bộc lộ thiếu sót tại ranh giới hệ thống. Một đợt audit trên verified Rattle parser của Anthropic đã phát hiện ba bug riêng biệt. Ngay cả khi thuật toán sinh abstract syntax tree đã được chứng minh toán học là chính xác, sự sai lệch giữa specification và input thực tế từ lexer vẫn có thể dẫn đến lỗi parser ngầm. Khi pipeline agent của bạn phụ thuộc vào structured grammar parsing hoặc validator output của tool, hãy test tầng deserialization chưa được verify và các edge case của tokenizer bằng adversarial property testing."
   },
   {
-   "startMs": 42140,
-   "title": "Nâng cấp từ TensorFlow Lite lên LiteRT để có các ứng dụng nhanh hơn, nhỏ hơn và mạnh mẽ hơn",
-   "text": "Tiếp theo, blog nhà phát triển của Google chi tiết hóa lộ trình nâng cấp từ TensorFlow Lite lên LiteRT. Đối với các kỹ sư mobile và edge, LiteRT mang lại ML Drift, khả năng tăng tốc phần cứng chuyên dụng Neural Processing Unit, và CompiledModel API. Điều này có nghĩa là bạn có thể chạy các generative model cục bộ với độ trễ thấp hơn đáng kể trong khi vẫn giữ nguyên code interpreter hiện tại của mình."
+   "startMs": 58560,
+   "title": "Kiến trúc Intelligent UI của OpenAI",
+   "text": "OpenAI vừa công bố design pattern đằng sau Intelligent U I trong Chat G P T. Thay vì để model tự sinh JavaScript tùy ý hay các block iframe mong manh, kiến trúc này áp đặt một response format nghiêm ngặt và đưa qua một deterministic compiler phía server. Compiler này chuyển đổi payload của model thành một abstract syntax tree đa nền tảng để runtime native của client render an toàn. Đối với các team đang xây dựng console nội bộ cho agent, đây là một blueprint rõ ràng: giữ code generation hoàn toàn ở dạng declarative để đảm bảo bảo mật và hiệu năng streaming."
   },
   {
-   "startMs": 64130,
-   "title": "Hiểu về chi phí AI agent: Khả năng hiển thị chi phí ở cấp độ agent với Amazon Bedrock AgentCore",
-   "text": "Sau đó, Amazon Web Services giới thiệu khả năng hiển thị chi phí ở cấp độ agent trong Bedrock AgentCore Observability. Do các autonomous agent tự động chọn đường dẫn thực thi của chúng một cách động, việc theo dõi lượng token tiêu thụ từ trước đến nay giống như một trò chơi đoán mò. AgentCore cho phép bạn quy thù ước tính chi phí trực tiếp vào các session, trace và span, giúp bạn thiết lập các cảnh báo CloudWatch và tối ưu hóa hiệu quả chi phí dựa trên các metric thành công của tác vụ."
+   "startMs": 89110,
+   "title": "Khả năng hiển thị chi phí của Bedrock AgentCore",
+   "text": "Autonomous agent thường điều hướng qua các branch runtime động, khiến lượng token tiêu thụ rất khó đoán. Amazon Bedrock AgentCore đã bổ sung telemetry chi tiết giúp quy chi phí inference về chính xác từng session, trace và tool span của agent. Sử dụng context propagation của OpenTelemetry, các team có thể monitor các quyết định rẽ nhánh theo thời gian thực và kích hoạt CloudWatch alarm khi agent rơi vào vòng lặp retry vô tận. Nếu bạn đang deploy multi-turn agent, hãy gắn instrumentation để theo dõi chi phí per-span nhằm ngắt kịp thời các vòng lặp thực thi bị treo trước khi ngân sách hàng tháng bị đốt sạch."
   },
   {
-   "startMs": 89400,
-   "title": "Các adapter Qwen4 harness tối ưu nhất: một LoRA adapter duy nhất cho việc code bằng agent hiệu quả ở mọi mức độ lý luận",
-   "text": "Cuối cùng, các adapter Qwen4 harness mới mang đến một Low Rank Adaptation adapter duy nhất giúp tối ưu hóa việc code bằng agent qua các mức độ lý luận khác nhau. Thay vì duy trì nhiều biến thể model riêng biệt cho các chỉnh sửa đơn giản và lập kế hoạch kiến trúc sâu, giờ đây bạn có thể hoán đổi các lightweight adapter một cách linh hoạt ngay bên trong local runner của mình."
+   "startMs": 121740,
+   "title": "RL giúp tối ưu Thinking Token",
+   "text": "Các reasoning model thường suy nghĩ quá mức cần thiết cho các lệnh gọi tool đơn giản, làm tăng latency và chi phí. Google đã trình diễn một giải pháp sử dụng Group Relative Policy Optimization, hay G R P O, để fine-tune Gemma 4 trên Cloud T P U cho tác vụ phân tích hội thoại. Bằng cách áp dụng length-aware reward penalty trong quá trình reinforcement learning, team đã giảm 44% reasoning token và giảm 26% multi-turn latency trong khi vẫn cải thiện độ chính xác thực thi. Cắt giảm reasoning dài dòng không đồng nghĩa với việc phải hy sinh năng lực của model."
   },
   {
-   "startMs": 108350,
-   "title": "Tóm tắt",
-   "text": "Tổng kết lại: hãy đánh giá Anthropic Rattle cho việc gọi tool multi-agent tất định, di chuyển các pipeline inference trên mobile sang LiteRT để tận dụng khả năng tăng tốc NPU, instrument các agent runtime bằng tính năng theo dõi chi phí theo span, và áp dụng các LoRA adapter thống nhất cho các tác vụ lập trình đa tầng."
+   "startMs": 151730,
+   "title": "Tổng kết",
+   "text": "Dưới đây là ba bài học thực tế cho sprint kỹ thuật của bạn. Thứ nhất, audit các tool call parser tại ranh giới serialization bằng property-based testing. Thứ hai, cô lập UI của generative agent đằng sau các declarative schema đã qua compile thay vì chạy script chưa kiểm duyệt phía client. Thứ ba, thiết lập budget limit rõ ràng ở cấp độ span cho các vòng lặp thực thi của agent để chặn chi phí tăng vọt trước khi lên production."
   },
   {
-   "startMs": 125530,
-   "title": "Kết thúc",
-   "text": "Đó là tất cả cho ngày hôm nay. Hãy giữ prompt gọn gàng, giám sát các agent harness của bạn, và hẹn gặp lại các bạn vào ngày mai trên NiHi A.I."
+   "startMs": 174040,
+   "title": "Kết bài",
+   "text": "Bản tin kỹ thuật hôm nay từ NiHi A.I. xin được khép lại tại đây. Chúc các bạn build được những kiến trúc bền bỉ, tối ưu tốt ngân sách inference, và hẹn gặp lại vào ngày mai."
   }
  ],
  "items": [
   {
-   "id": "anthropics-rattle",
-   "tag": "agentic",
+   "id": "anthropic-rattle-parser-bugs",
+   "tag": "evals",
    "difficulty": "advanced",
-   "readMinutes": 3,
-   "title": "Ngôn ngữ Rattle của Anthropic",
-   "tldr": "Anthropic đã mã nguồn mở Rattle, một ngôn ngữ chuyên biệt để điều phối các lệnh gọi tool của LLM và thực thi các schema thực thi nghiêm ngặt. Nó thay thế các system prompt dễ vỡ bằng tính năng xác thực runtime tất định cho các vòng lặp agent phức tạp.",
-   "whyItMatters": "Loại bỏ hiện tượng ảo giác khi gọi tool và các payload JSON bị lỗi trong các multi-agent workflow bằng cách chuyển việc thực thi schema vào một runtime chuyên dụng.",
+   "readMinutes": 4,
+   "title": "Phát hiện 3 bug sai lệch đặc tả trong Rattle Parser của Anthropic",
+   "tldr": "Phân tích bảo mật chi tiết đã phát hiện ba bug riêng biệt trong Rattle parser đã được formally verified của Anthropic. Lỗ hổng bắt nguồn từ các edge case chưa được mô hình hóa của tokenizer và giả định ranh giới chưa được verify giữa proof harness và runtime thực thi.",
+   "whyItMatters": "Formal verification chỉ đảm bảo an toàn cho các specification đã được mô hình hóa; các edge case tại ranh giới tokenizer hoặc deserializer vẫn có thể âm thầm đe dọa sự an toàn của tool call trong agent harness.",
    "whyItMattersByRole": {
-    "backend": "Cung cấp các ranh giới tất định cho các hệ thống agent tương tác với các cơ sở dữ liệu và API nội bộ.",
-    "fullstack": "Đảm bảo rằng các payload tool do AI tạo ra tuân thủ nghiêm ngặt các hợp đồng frontend và API của bạn."
+    "backend": "Khẳng định lý do tại sao grammar-constrained generation vẫn cần fuzz testing trên input không tin cậy, ngay cả khi đã được verify.",
+    "staff": "Nhấn mạnh rủi ro khi lầm tưởng rằng formal verification có thể loại bỏ hoàn toàn yêu cầu integration testing."
    },
    "sandbox": [
     {
-     "type": "snippet",
-     "kind": "code",
-     "language": "python",
-     "fileName": "agent_policy.rattle",
-     "code": "tool DatabaseQuery {\n    input: {\n        query: string @sql_safe,\n        limit: integer @range(1, 100)\n    }\n    output: {\n        rows: list<map<string, any>>,\n        execution_time_ms: float\n    }\n}\n\nagent DataAgent {\n    allow: [DatabaseQuery]\n    max_steps: 5\n}",
-     "instructions": "Định nghĩa một ràng buộc sử dụng tool có cấu trúc bằng cú pháp Rattle."
-    },
-    {
      "type": "quiz",
-     "question": "Lợi ích kiến trúc chính của việc sử dụng Rattle thay vì các prompt chế độ JSON tiêu chuẩn là gì?",
+     "question": "Tại sao một parser đã formally verified vẫn có thể sinh bug khi tích hợp vào LLM agent harness trên production?",
      "options": [
-      "Nó loại bỏ nhu cầu về bất kỳ API key nào",
-      "Nó chuyển việc thực thi schema và xác thực sang các kiểm tra runtime tất định",
-      "Nó tự động chạy các model trên phần cứng cục bộ",
-      "Nó loại bỏ nhu cầu về context window"
+      "Thuật toán formal verification chạy quá chậm và bỏ qua các nhánh edge case trong khi thực thi",
+      "Chứng minh toán học chỉ đúng với formal specification, bỏ ngỏ các ranh giới runtime và edge case tokenizer chưa được mô hình hóa",
+      "Các LLM hiện đại bỏ qua abstract syntax tree đã verified trong quá trình streaming JSON",
+      "Formal proof tự động mất hiệu lực bất cứ khi nào độ đệ quy ngữ pháp vượt quá mười cấp"
      ],
      "correctIndex": 1,
-     "explanation": "Rattle cung cấp các ràng buộc và xác thực theo lập trình, đảm bảo các lệnh gọi tool và state tuân thủ nghiêm ngặt các định nghĩa thay vì chỉ dựa vào khả năng tuân thủ prompt của LLM."
+     "explanation": "Formal verification chứng minh bằng toán học rằng code thỏa mãn một formal model cụ thể. Nếu model đó bỏ sót các edge case thực tế—chẳng hạn như cơ chế hoạt động dị biệt của tokenizer, ranh giới buffer, hoặc glue code runtime chưa được verify—bug vẫn sẽ xuất hiện trên production."
     }
    ],
    "share": {
-    "headline": "Kiểm soát việc thực thi tool của multi-agent với Anthropic Rattle",
-    "tldr": "Sử dụng Rattle để thực thi các tool schema tất định và tránh các payload API bị lỗi trong các vòng lặp agent.",
+    "headline": "Tại sao Parser đã được Verify của Anthropic vẫn dính bug",
+    "tldr": "Formal verification chỉ bao quát specification toán học; các bug tích hợp parser thực tế vẫn tồn tại ở ranh giới hệ thống.",
     "teamUses": [
-     "Định nghĩa việc xác thực input nghiêm ngặt cho các custom tool của Claude Code",
-     "Kiểm tra các bước thực thi của agent và giới hạn tool trong các CI pipeline"
+     "Bổ sung các bộ fuzz testing nhắm vào tool-call parser thay vì chỉ dựa hoàn toàn vào type safety",
+     "Review các schema structured output để tìm các token chuyển trạng thái null hoặc đệ quy chưa được mô hình hóa"
     ],
-    "callToAction": "Hãy thử nghiệm nhanh một schema Rattle cho agent truy vấn cơ sở dữ liệu tiếp theo của chúng ta."
+    "callToAction": "Team mình có muốn audit các ranh giới parse structured JSON bằng hypothesis fuzz testing không?"
    },
    "diagram": {
-    "title": "Pipeline Rattle",
-    "caption": "Thực thi ràng buộc tất định",
+    "title": "Khoảng cách Kiểm chứng Parser",
+    "caption": "Nơi lỗi runtime chọc thủng các formal safety model",
     "rows": [
      [
       {
-       "label": "Ý định LLM",
-       "sub": "Sinh dữ liệu thô",
+       "label": "LLM Token Stream",
+       "sub": "Raw byte output",
        "tone": "neutral"
-      },
+      }
+     ],
+     [
       {
-       "label": "Rattle Runtime",
-       "sub": "Xác thực schema",
-       "tone": "blue"
-      },
+       "label": "Boundary Adapter",
+       "sub": "Unverified glue logic",
+       "tone": "amber"
+      }
+     ],
+     [
       {
-       "label": "Thực thi Tool",
-       "sub": "Thực thi an toàn",
+       "label": "Verified Parser",
+       "sub": "Core đã được chứng minh chính xác",
        "tone": "emerald"
+      }
+     ],
+     [
+      {
+       "label": "Execution AST",
+       "sub": "Thoát sang trạng thái không hợp lệ",
+       "tone": "violet"
       }
      ]
     ]
    },
-   "sourceUrl": "https://github.com/anthropics/rattle",
-   "sourceName": "github.com"
+   "sourceUrl": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+   "sourceName": "modulovalue.com"
   },
   {
-   "id": "litert-migration",
-   "tag": "perf",
+   "id": "openai-intelligent-ui",
+   "tag": "agentic",
    "difficulty": "intermediate",
    "readMinutes": 3,
-   "title": "Nâng cấp từ TensorFlow Lite lên LiteRT",
-   "tldr": "Hướng dẫn di chuyển của Google chi tiết hóa việc nâng cấp từ TensorFlow Lite lên LiteRT để tăng tốc độ inference cho AI trên mobile và edge. Nó mở khóa khả năng tăng tốc NPU chuyên dụng, xử lý ML Drift và các CompiledModel API hiện đại.",
-   "whyItMatters": "Giảm đáng kể độ trễ của model cục bộ và mức tiêu thụ điện năng trên các thiết bị mobile và edge trong khi vẫn duy trì các cấu trúc code Interpreter hiện có.",
+   "title": "Bên trong Intelligent UI của OpenAI: Declarative Compiler cho Frontend của Agent",
+   "tldr": "OpenAI đã công bố kiến trúc vận hành dynamic component trong ChatGPT, kết hợp structured output từ model, compiler phía server và các renderer native phía client. Thiết kế này tách biệt logic layout dạng sinh (generative) khỏi runtime code execution, đảm bảo các interactive component dạng streaming hoạt động an toàn trên nhiều nền tảng.",
+   "whyItMatters": "Loại bỏ rủi ro bảo mật và sự thiếu ổn định khi render từ việc evaluate HTML hoặc script do agent sinh ra trong web app, nhờ áp đặt component AST kiểu strongly typed.",
    "whyItMattersByRole": {
-    "mobile": "Mở khóa khả năng tăng tốc NPU ở cấp độ phần cứng cho các generative model trên thiết bị mà không cần viết lại kiến trúc app cốt lõi."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "code",
-     "language": "python",
-     "fileName": "migration_example.py",
-     "code": "import litert\n\n# Load and compile model for dedicated hardware acceleration\nmodel = litert.load_model(\"model.tflite\")\ncompiled_model = litert.CompiledModel(model, hardware=litert.Hardware.NPU)\n\n# Run high-performance inference\noutput = compiled_model.infer(input_tensor)",
-     "instructions": "Khởi tạo một LiteRT model bằng CompiledModel API hiện đại."
-    },
-    {
-     "type": "quiz",
-     "question": "LiteRT giới thiệu API hiện đại nào cho các generative AI model hiệu suất cao?",
-     "options": [
-      "LegacyInterpreter",
-      "CompiledModel",
-      "StaticSession",
-      "TensorFlowRunner"
-     ],
-     "correctIndex": 1,
-     "explanation": "LiteRT giới thiệu CompiledModel API cùng với LiteRT-LM để tối ưu hóa các generative model cho phần cứng NPU và GPU chuyên dụng."
-    }
-   ],
-   "share": {
-    "headline": "Tăng tốc AI trên mobile với LiteRT",
-    "tldr": "Nâng cấp từ TFLite lên LiteRT để tận dụng khả năng tăng tốc NPU và CompiledModel API.",
-    "teamUses": [
-     "Benchmark các cải tiến về độ trễ khi tạo embedding trên thiết bị",
-     "Di chuyển các pipeline inference của app mobile để nhắm mục tiêu vào NPU của thiết bị"
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Ngăn xếp LiteRT",
-    "caption": "Luồng tăng tốc phần cứng",
-    "rows": [
-     [
-      {
-       "label": "LiteRT API",
-       "sub": "CompiledModel",
-       "tone": "violet"
-      },
-      {
-       "label": "Tầng phần cứng",
-       "sub": "NPU / GPU",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/",
-   "sourceName": "developers.googleblog.com"
-  },
-  {
-   "id": "bedrock-agentcore-costs",
-   "tag": "agentic",
-   "difficulty": "advanced",
-   "readMinutes": 3,
-   "title": "Hiểu về chi phí AI Agent với Bedrock AgentCore",
-   "tldr": "Amazon Bedrock AgentCore Observability giới thiệu tính năng quy thù chi phí ở cấp độ span cho các AI agent động. Nó liên kết trực tiếp các đường dẫn runtime với lượng token tiêu thụ và các cảnh báo CloudWatch.",
-   "whyItMatters": "Ngăn chặn tình trạng hóa đơn đám mây tăng vọt bất ngờ do các vòng lặp autonomous agent khám phá các đường dẫn thực thi kém hiệu quả.",
-   "whyItMattersByRole": {
-    "backend": "Tích hợp quản trị chi phí và telemetry trực tiếp vào các kiến trúc distributed tracing."
+    "frontend": "Cung cấp schema pattern rõ ràng để xây dựng các widget UI reactive, streaming từ LLM response mà không cần đến các hack cô lập bằng iframe.",
+    "fullstack": "Đơn giản hóa việc validate các artifact tương tác do model sinh ra trước khi đẩy xuống client web và mobile."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "config",
      "language": "json",
-     "fileName": ".agentcore-config.json",
-     "code": "{\n  \"observability\": {\n    \"costAttribution\": true,\n    \"granularity\": \"span\",\n    \"alarms\": {\n      \"maxSessionCostUsd\": 0.50,\n      \"cloudWatchAction\": \"arn:aws:sns:us-east-1:123456789012:AgentBudgetAlert\"\n    }\n  }\n}",
-     "instructions": "Cấu hình tính năng theo dõi chi phí theo span và cảnh báo ngân sách trong Bedrock AgentCore."
-    },
-    {
-     "type": "quiz",
-     "question": "Tại sao chi phí AI agent thường khó dự đoán nếu thiếu các công cụ như AgentCore?",
-     "options": [
-      "Các API tính phí cố định hàng tháng bất kể mức sử dụng",
-      "Các agent tự động chọn đường dẫn thực thi và vòng lặp tool của chúng tại thời điểm runtime",
-      "Token chỉ có thể được đo lường sau khi khởi động lại server",
-      "Các model không ghi log số lượng input token"
-     ],
-     "correctIndex": 1,
-     "explanation": "Do các autonomous agent tự quyết định các bước của chúng một cách động dựa trên các output trung gian, mức tiêu thụ token của chúng thay đổi rất lớn theo từng session."
+     "fileName": "ui-component-schema.json",
+     "code": "{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"title\": \"DeclarativeWidgetAST\",\n  \"type\": \"object\",\n  \"required\": [\"type\", \"version\", \"children\"],\n  \"properties\": {\n    \"type\": { \"type\": \"string\", \"enum\": [\"card\", \"table\", \"metric-grid\", \"chart\"] },\n    \"version\": { \"type\": \"string\", \"enum\": [\"1.0.0\"] },\n    \"props\": { \"type\": \"object\" },\n    \"children\": {\n      \"type\": \"array\",\n      \"items\": { \"$ref\": \"#\" }\n    }\n  }\n}",
+     "instructions": "Định nghĩa JSON Schema này trong định nghĩa agent tool của bạn để bắt buộc output component UI dạng declarative."
     }
    ],
    "share": {
-    "headline": "Theo dõi chi phí agent với Bedrock AgentCore",
-    "tldr": "Thiết lập tính năng quy thù chi phí theo span và cảnh báo CloudWatch cho các vòng lặp multi-agent.",
+    "headline": "Architectural Pattern của OpenAI cho Generative UI",
+    "tldr": "Sử dụng server compiler và AST schema mang tính deterministic thay vì để model sinh code frontend thô.",
     "teamUses": [
-     "Thiết lập giới hạn ngân sách cứng cho các autonomous coding agent đang thử nghiệm",
-     "Tương quan tỷ lệ thành công của tác vụ với lượng token API tiêu thụ chính xác"
+     "Thay thế việc sinh code block HTML thô trong chat của agent bằng declarative JSON schema đã được validate",
+     "Triển khai streaming widget renderer cho dashboard vận hành nội bộ"
     ],
-    "callToAction": null
+    "callToAction": "Tuần này team mình dựng prototype declarative renderer cho output từ tool của agent nhé?"
    },
    "diagram": {
-    "title": "Agent Telemetry",
-    "caption": "Quy thù span",
+    "title": "Pipeline Declarative UI",
+    "caption": "Luồng end-to-end từ model token đến native component",
     "rows": [
      [
       {
-       "label": "Agent Session",
-       "sub": "Trace root",
+       "label": "Model Streaming",
+       "sub": "Structured JSON delta",
        "tone": "neutral"
-      },
+      }
+     ],
+     [
       {
-       "label": "Span Spends",
-       "sub": "Quy thù token",
-       "tone": "amber"
-      },
-      {
-       "label": "CloudWatch",
-       "sub": "Cảnh báo chi phí",
+       "label": "Server Compiler",
+       "sub": "Validate component AST",
        "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "Client Runtime",
+       "sub": "Sandboxed state manager",
+       "tone": "emerald"
+      }
+     ],
+     [
+      {
+       "label": "Native Renderers",
+       "sub": "UI Web / iOS / Android",
+       "tone": "violet"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://openai.com/index/how-we-built-intelligent-ui",
+   "sourceName": "openai.com"
+  },
+  {
+   "id": "bedrock-agentcore-cost-visibility",
+   "tag": "agentic",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Quan sát Chi phí Agent Chi tiết với OpenTelemetry và Bedrock AgentCore",
+   "tldr": "Amazon Bedrock AgentCore đã bổ sung runtime telemetry giúp ánh xạ lượng token tiêu thụ trực tiếp vào từng agent span, session và quyết định rẽ nhánh. Điều này cho phép các team kỹ thuật cô lập các vòng lặp multi-agent tốn kém và thiết lập cơ chế ngắt ngân sách động trên CloudWatch.",
+   "whyItMatters": "Autonomous tool-use agent thường thực hiện retry phi tất định (non-deterministic); việc phân bổ chi tiết theo từng span cung cấp chính xác metric cần thiết để tự động kill các vòng lặp thực thi vượt tầm kiểm soát.",
+   "whyItMattersByRole": {
+    "backend": "Cho phép gắn các context attribute chuẩn của OpenTelemetry để tính chi phí trên mỗi request và mỗi tool call.",
+    "staff": "Cung cấp cho ban lãnh đạo khả năng phân bổ chi phí chi tiết theo từng workflow nghiệp vụ thay vì chỉ có hóa đơn tổng gộp thô từ LLM."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "code",
+     "language": "python",
+     "fileName": "agent_cost_span.py",
+     "code": "from opentelemetry import trace\n\ntracer = trace.get_tracer(\"agent.workflow\")\n\ndef execute_agent_step(session_id: str, step_index: int, model_id: str):\n    with tracer.start_as_current_span(\"agent.step.execution\") as span:\n        span.set_attribute(\"agent.session_id\", session_id)\n        span.set_attribute(\"agent.step_index\", step_index)\n        span.set_attribute(\"agent.model_id\", model_id)\n        # Set maximum permissible cost per step in USD\n        span.set_attribute(\"agent.budget.max_step_usd\", 0.05)\n        \n        # Tool invocation logic executes here\n        span.add_event(\"tool_dispatched\", {\"tool\": \"sql_query\"})",
+     "instructions": "Inject baggage phân bổ chi phí vào OpenTelemetry tracer span của agent trước khi khởi chạy tool call."
+    }
+   ],
+   "share": {
+    "headline": "Trace Chi phí Agent Chi tiết tới Từng Span",
+    "tldr": "Bedrock AgentCore giới thiệu khả năng quan sát chi phí ở cấp độ span nhằm ngăn chặn các vòng lặp agent non-deterministic làm cạn kiệt ngân sách.",
+    "teamUses": [
+     "Thiết lập CloudWatch circuit breaker để hủy workflow của agent nếu vượt quá $0.20 cho mỗi prompt của user",
+     "Phân bổ chi phí cloud của agent theo team và tính năng thay vì một hóa đơn LLM chung chung"
+    ],
+    "callToAction": "Hãy cùng review lại các tracing span của agent để đảm bảo chúng ta ghi nhận đủ số lượng prompt token và completion token."
+   },
+   "diagram": {
+    "title": "Span Cost Tracing",
+    "caption": "Lan truyền context qua các bước của agent và các lệnh gọi tool",
+    "rows": [
+     [
+      {
+       "label": "User Session",
+       "sub": "Root trace kèm budget",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "Agent Orchestrator",
+       "sub": "Đánh giá execution plan",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "Tool Span A",
+       "sub": "$0.012 - 420 tokens",
+       "tone": "emerald"
+      },
+      {
+       "label": "Tool Span B",
+       "sub": "$0.045 - 1.8k tokens",
+       "tone": "amber"
+      }
+     ],
+     [
+      {
+       "label": "Circuit Breaker",
+       "sub": "Dừng thực thi khi vượt ngưỡng",
+       "tone": "violet"
       }
      ]
     ]
@@ -248,67 +261,77 @@
    "sourceName": "aws.amazon.com"
   },
   {
-   "id": "qwen4-harness-adapters",
-   "tag": "modelRelease",
-   "difficulty": "intermediate",
-   "readMinutes": 2,
-   "title": "Qwen4 Harness Adapters cho Agentic Coding",
-   "tldr": "Hugging Face đã phát hành các LoRA harness adapter chuyên biệt cho các Qwen4 model, cho phép coding bằng agent hiệu quả qua nhiều tầng lý luận. Giờ đây, một base model duy nhất có thể thích ứng linh hoạt với các chỉnh sửa nhanh hoặc lập kế hoạch kiến trúc sâu.",
-   "whyItMatters": "Giảm chi phí bộ nhớ GPU bằng cách cho phép các team hoán đổi các lightweight LoRA adapter thay vì host nhiều biến thể model riêng biệt cho các tác vụ lập trình khác nhau.",
+   "id": "grpo-thinking-token-optimization",
+   "tag": "perf",
+   "difficulty": "advanced",
+   "readMinutes": 4,
+   "title": "Cắt giảm 44% Reasoning Token bằng GRPO Fine-Tuning trên TPU",
+   "tldr": "Google đã sử dụng Group Relative Policy Optimization (GRPO) để fine-tune Gemma 4 cho tác vụ phân tích cơ sở dữ liệu, đạt mức giảm 44.4% thinking token và giảm 26.4% multi-turn latency. Nghiên cứu chứng minh rằng reward function trong reinforcement learning có thể chủ động phạt các bước suy luận dư thừa trong khi vẫn duy trì độ chuẩn xác khi gọi tool.",
+   "whyItMatters": "Các chuỗi chain-of-thought dài làm tăng latency và chi phí token; reinforcement learning kèm length penalty giúp các production agent phản hồi nhanh hơn đáng kể trên các tác vụ phân tích có cấu trúc.",
    "whyItMattersByRole": {
-    "fullstack": "Cho phép các trợ lý IDE cục bộ mở rộng độ sâu lý luận theo yêu cầu mà không cần nâng cấp phần cứng lớn."
+    "backend": "Trực tiếp giảm time-to-first-token phía server và thời gian phản hồi multi-turn conversation trong các workflow xử lý nhiều dữ liệu.",
+    "fullstack": "Cải thiện trải nghiệm người dùng theo thời gian thực trong giao diện chat của agent mà không cần hạ cấp xuống các model yếu hơn."
    },
    "sandbox": [
     {
      "type": "snippet",
-     "kind": "code",
-     "language": "python",
-     "fileName": "load_adapter.py",
-     "code": "from transformers import AutoModelForCausalLM\nfrom peft import PeftModel\n\nbase_model = AutoModelForCausalLM.from_pretrained(\"Qwen/Qwen4-Base\")\nmodel = PeftModel.from_pretrained(base_model, \"huggingface/qwen4-coding-adapter\")\n\n# Model is now optimized for agentic coding loops",
-     "instructions": "Load một Qwen4 reasoning harness adapter bằng PEFT."
-    },
-    {
-     "type": "quiz",
-     "question": "Ưu điểm chính của việc sử dụng LoRA harness adapter cho các coding agent là gì?",
-     "options": [
-      "Chúng loại bỏ nhu cầu cấu hình tokenizer",
-      "Chúng cho phép chuyển đổi hành vi lý luận một cách hiệu quả mà không cần nhân bản toàn bộ trọng số model",
-      "Chúng tự động viết unit test bằng mọi ngôn ngữ lập trình",
-      "Chúng bỏ qua hoàn toàn giới hạn bộ nhớ GPU cục bộ"
-     ],
-     "correctIndex": 1,
-     "explanation": "LoRA adapter cho phép bạn chỉnh sửa hành vi của model cho các tác vụ cụ thể như agentic coding với chi phí bộ nhớ tối thiểu so với việc dùng toàn bộ trọng số model."
+     "kind": "claudeMd",
+     "language": "markdown",
+     "fileName": "CLAUDE.md",
+     "code": "## Reasoning Efficiency Constraints\n- For deterministic SQL, AST, and schema operations, keep internal thinking under 200 tokens.\n- Directly formulate the structured tool argument payload without summarizing existing table schemas.\n- Omit intermediate stream-of-consciousness narration unless an ambiguity or error recovery path is required.",
+     "instructions": "Thêm rule ràng buộc reasoning này vào `CLAUDE.md` của bạn để ngăn chặn tình trạng suy luận dài dòng không cần thiết trong các tool của agent."
     }
    ],
    "share": {
-    "headline": "Tối ưu hóa các coding agent cục bộ với các adapter Qwen4",
-    "tldr": "Hoán đổi các lightweight LoRA adapter để xử lý cả việc chỉnh sửa nhanh và lý luận sâu trong các workflow AI cục bộ.",
+    "headline": "Phạt Suy luận Dài dòng để Giảm 26% Latency",
+    "tldr": "Nghiên cứu GRPO fine-tuning của Google cho thấy model có thể được định hướng để tư duy súc tích hơn mà không làm giảm độ chính xác.",
     "teamUses": [
-     "Tích hợp các adapter Qwen4 vào các local runner của Cursor hoặc Claude Code",
-     "Benchmark các adapter lý luận đa tầng trên các codebase nội bộ"
+     "Tinh chỉnh system instruction trong prompt để phạt việc thuyết minh CoT lặp đi lặp lại trên các task sinh SQL",
+     "Benchmark cải thiện latency bằng cách giới hạn max reasoning token cho các query phân tích lặp lại"
     ],
-    "callToAction": null
+    "callToAction": "Team mình có nên làm một spike benchmark đánh giá trên các tool agent chậm nhất bằng bộ guideline reasoning súc tích không?"
    },
    "diagram": {
-    "title": "Hoán đổi Adapter",
-    "caption": "Các mức độ lý luận động",
+    "title": "Tối ưu hóa Reward bằng GRPO",
+    "caption": "Cân bằng giữa độ chính xác phân tích và hình phạt độ dài token",
     "rows": [
      [
       {
-       "label": "Qwen4 Base",
-       "sub": "Trọng số chia sẻ",
+       "label": "Policy Trajectories",
+       "sub": "Sample K reasoning path",
        "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "GRPO Scoring",
+       "sub": "Đánh giá theo nhóm tương đối",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "Length Penalty",
+       "sub": "Phạt token dài dòng",
+       "tone": "amber"
       },
       {
-       "label": "LoRA Adapter",
-       "sub": "Coding harness",
+       "label": "Task Correctness",
+       "sub": "Thưởng khi thực thi thành công",
        "tone": "emerald"
+      }
+     ],
+     [
+      {
+       "label": "Compact Policy",
+       "sub": "-44% thinking tokens",
+       "tone": "violet"
       }
      ]
     ]
    },
-   "sourceUrl": "https://huggingface.co/blog/qwen4-harness-adapters",
-   "sourceName": "huggingface.co"
+   "sourceUrl": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+   "sourceName": "developers.googleblog.com"
   }
  ]
 }
