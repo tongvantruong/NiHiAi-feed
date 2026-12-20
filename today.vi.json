@@ -1,276 +1,63 @@
 {
- "id": "briefing-2026-12-20-vi",
- "date": "2026-12-20T00:00:00.000",
- "headline": "Lỗ hổng trong Verified Parser, Intelligent UI và Giám sát Chi phí Agent",
+ "id": "briefing-2026-12-21-vi",
+ "date": "2026-12-21T00:00:00.000",
+ "headline": "AI Tự Tiến Hóa, RL Tối Ưu Thinking-Token, Di Trú LiteRT, và Muse 1.5",
  "audioUri": "today.vi.mp3",
- "durationMs": 183230,
+ "durationMs": 180880,
  "keyTakeaways": [
-  "Hãy coi các formally verified parser luôn phụ thuộc vào ranh giới hệ thống, và chủ động audit các tầng serialization chưa được verify.",
-  "Áp dụng schema component dạng declarative được compile phía server thay vì cho phép sinh code động chưa qua kiểm duyệt.",
-  "Thiết lập per-span token attribution trên các vòng lặp autonomous agent để ngăn chặn chi phí thực thi tăng phi mã."
+  "Kiến trúc agent doanh nghiệp đang chuẩn hóa theo hướng tự đánh giá khép kín (closed-loop self-evaluation) và safety harness thay vì lặp prompt thủ công.",
+  "Reinforcement learning với GRPO có thể cắt giảm hơn 40% reasoning token mà vẫn duy trì độ chính xác khi thực thi multi-turn.",
+  "Triển khai tại edge đang chuyển dịch sang LiteRT và compiled model, khai phóng khả năng inference trên NPU chuyên dụng cho các agentic workflow chạy local."
  ],
  "transcript": [
   {
    "startMs": 0,
-   "title": "Mở đầu",
-   "text": "Chào mừng bạn quay trở lại với NiHi A.I., bản tin kỹ thuật hàng ngày về agentic workflow, Cursor và Claude Code. Hôm nay, chúng ta sẽ mổ xẻ những bài học đắt giá từ các lỗ hổng formal verification, khám phá kiến trúc của OpenAI cho các giao diện người dùng động dạng declarative, kiểm soát chi phí agent vượt ngưỡng với khả năng quan sát per-span, và tìm hiểu các kỹ thuật reinforcement learning giúp cắt giảm sự phình to của reasoning token."
+   "title": "Intro",
+   "text": "Chào mừng đến với NiHi A.I., bản tin kỹ thuật hằng ngày dành cho các senior engineer phụ trách điều phối hệ thống AI hiện đại và multi-agent workflow. Hôm nay, chúng ta sẽ bóc tách các enterprise pattern của Google dành cho agent đệ quy tự tiến hóa, đào sâu vào hiệu quả suy luận thông qua reinforcement learning trên Gemma 4, phân tích bước chuyển dịch từ TensorFlow Lite sang LiteRT cho các tác vụ edge, và khám phá sự xuất hiện của Muse Glimmer 1.5 với context mở rộng cùng reasoning trace tinh gọn. Hãy cùng bắt đầu."
   },
   {
-   "startMs": 23690,
-   "title": "Lỗ hổng Rattle Parser của Anthropic",
-   "text": "Formal verification hứa hẹn mang lại sự đảm bảo tuyệt đối, nhưng các đặc tả (specification) thường bộc lộ thiếu sót tại ranh giới hệ thống. Một đợt audit trên verified Rattle parser của Anthropic đã phát hiện ba bug riêng biệt. Ngay cả khi thuật toán sinh abstract syntax tree đã được chứng minh toán học là chính xác, sự sai lệch giữa specification và input thực tế từ lexer vẫn có thể dẫn đến lỗi parser ngầm. Khi pipeline agent của bạn phụ thuộc vào structured grammar parsing hoặc validator output của tool, hãy test tầng deserialization chưa được verify và các edge case của tokenizer bằng adversarial property testing."
+   "startMs": 28460,
+   "title": "Agent Doanh Nghiệp Tự Tiến Hóa",
+   "text": "Tài liệu kiến trúc mới nhất của Google phân tích các agent đệ quy tự cải thiện thành những pattern thực tế cho doanh nghiệp. Thay vì cho phép model tùy tiện sửa code lúc runtime, các thiết lập này dùng vòng lặp harness hai agent. Một agent vận hành sẽ thực thi tác vụ trong sandbox, trong khi một meta-agent sẽ kiểm tra execution trace, test suite và telemetry. Nếu thay đổi vượt qua các bước kiểm tra hồi quy tự động và policy gate, meta-agent sẽ đưa harness hoặc định nghĩa tool đã cập nhật lên production registry. Với các senior engineer, mô hình này biến các hệ thống tự cải thiện thành các pipeline CI/CD tự động đi kèm evaluation gate nghiêm ngặt."
   },
   {
-   "startMs": 58560,
-   "title": "Kiến trúc Intelligent UI của OpenAI",
-   "text": "OpenAI vừa công bố design pattern đằng sau Intelligent U I trong Chat G P T. Thay vì để model tự sinh JavaScript tùy ý hay các block iframe mong manh, kiến trúc này áp đặt một response format nghiêm ngặt và đưa qua một deterministic compiler phía server. Compiler này chuyển đổi payload của model thành một abstract syntax tree đa nền tảng để runtime native của client render an toàn. Đối với các team đang xây dựng console nội bộ cho agent, đây là một blueprint rõ ràng: giữ code generation hoàn toàn ở dạng declarative để đảm bảo bảo mật và hiệu năng streaming."
+   "startMs": 62530,
+   "title": "Giảm Thinking Token Bằng RL",
+   "text": "Trong phân tích dạng hội thoại, các chuỗi chain-of-thought quá dài sẽ làm tăng latency và giảm trải nghiệm người dùng. Google đã áp dụng Group Relative Policy Optimization (G.R.P.O.) trên Gemma 4 31B để tối ưu reasoning budget cho các tác vụ BigQuery. Bằng cách reward việc sinh SQL trực tiếp, có thể kiểm chứng và penalize các vòng lặp suy luận thừa thãi, họ đã cắt giảm 44% lượng thinking token trung bình và giảm multi-turn latency tới 26%. Điều này chứng minh rằng fine-tuning có chủ đích có thể kiềm chế tình trạng suy nghĩ lan man của model mà không làm giảm độ chính xác của tác vụ."
   },
   {
-   "startMs": 89110,
-   "title": "Khả năng hiển thị chi phí của Bedrock AgentCore",
-   "text": "Autonomous agent thường điều hướng qua các branch runtime động, khiến lượng token tiêu thụ rất khó đoán. Amazon Bedrock AgentCore đã bổ sung telemetry chi tiết giúp quy chi phí inference về chính xác từng session, trace và tool span của agent. Sử dụng context propagation của OpenTelemetry, các team có thể monitor các quyết định rẽ nhánh theo thời gian thực và kích hoạt CloudWatch alarm khi agent rơi vào vòng lặp retry vô tận. Nếu bạn đang deploy multi-turn agent, hãy gắn instrumentation để theo dõi chi phí per-span nhằm ngắt kịp thời các vòng lặp thực thi bị treo trước khi ngân sách hàng tháng bị đốt sạch."
+   "startMs": 96120,
+   "title": "Di Trú Edge Sang LiteRT",
+   "text": "Google đã chính thức hóa lộ trình nâng cấp từ TensorFlow Lite lên LiteRT, tinh chỉnh runtime cho các language model chạy local và agentic subroutine trên mobile lẫn desktop. LiteRT giới thiệu CompiledModel A.P.I. và LiteRT-LM, tách rời việc thực thi khỏi generic interpreter loop và ủy quyền trực tiếp các phần của graph cho Neural Processing Unit hiện đại và mobile G.P.U. thông qua M.L. Drift. Nếu team của bạn đang nhúng các tác vụ validation local hoặc model fallback gọn nhẹ, việc di trú sang LiteRT sẽ đảm bảo memory footprint thấp hơn và tăng tốc inference mà không cần viết lại core pipeline."
   },
   {
-   "startMs": 121740,
-   "title": "RL giúp tối ưu Thinking Token",
-   "text": "Các reasoning model thường suy nghĩ quá mức cần thiết cho các lệnh gọi tool đơn giản, làm tăng latency và chi phí. Google đã trình diễn một giải pháp sử dụng Group Relative Policy Optimization, hay G R P O, để fine-tune Gemma 4 trên Cloud T P U cho tác vụ phân tích hội thoại. Bằng cách áp dụng length-aware reward penalty trong quá trình reinforcement learning, team đã giảm 44% reasoning token và giảm 26% multi-turn latency trong khi vẫn cải thiện độ chính xác thực thi. Cắt giảm reasoning dài dòng không đồng nghĩa với việc phải hy sinh năng lực của model."
+   "startMs": 130270,
+   "title": "Muse Glimmer 1.5 Trên Các Gateway",
+   "text": "Muse Glimmer 1.5 của Meta hiện đã bắt đầu có mặt trên các routing gateway và local runtime như Ollama. Với quy mô 30 tỷ tham số, model tập trung tối ưu reasoning trace tinh gọn và giảm số lượng tool call, đồng thời mở rộng context window lên tới 1 triệu token. Khả năng xử lý multimodal native hỗ trợ cả đầu vào video lẫn text, biến nó thành một baseline open-weight hấp dẫn cho các team phát triển agent cần SLA latency chặt chẽ mà không làm đội chi phí token."
   },
   {
-   "startMs": 151730,
-   "title": "Tổng kết",
-   "text": "Dưới đây là ba bài học thực tế cho sprint kỹ thuật của bạn. Thứ nhất, audit các tool call parser tại ranh giới serialization bằng property-based testing. Thứ hai, cô lập UI của generative agent đằng sau các declarative schema đã qua compile thay vì chạy script chưa kiểm duyệt phía client. Thứ ba, thiết lập budget limit rõ ràng ở cấp độ span cho các vòng lặp thực thi của agent để chặn chi phí tăng vọt trước khi lên production."
+   "startMs": 156340,
+   "title": "Điểm Cần Nhớ",
+   "text": "Tóm lại: hãy ưu tiên các closed-loop evaluation harness khi thiết kế workflow tự trị. Cân nhắc áp dụng post-training reinforcement learning để cắt tỉa các reasoning token rườm rà trong hệ thống production. Và hãy đánh giá LiteRT hoặc Muse Glimmer 1.5 nếu bạn cần năng lực agent chạy local, tốc độ nhanh với ngân sách dự đoán được."
   },
   {
-   "startMs": 174040,
-   "title": "Kết bài",
-   "text": "Bản tin kỹ thuật hôm nay từ NiHi A.I. xin được khép lại tại đây. Chúc các bạn build được những kiến trúc bền bỉ, tối ưu tốt ngân sách inference, và hẹn gặp lại vào ngày mai."
+   "startMs": 173930,
+   "title": "Outro",
+   "text": "Bản tin hôm nay từ NiHi A.I. đến đây là hết. Hãy chạy benchmark, siết chặt các gate kiểm định, và chúc các bạn một ngày làm việc hiệu quả."
   }
  ],
  "items": [
   {
-   "id": "anthropic-rattle-parser-bugs",
-   "tag": "evals",
+   "id": "self-evolving-ai-enterprise-patterns",
+   "tag": "agentic",
    "difficulty": "advanced",
    "readMinutes": 4,
-   "title": "Phát hiện 3 bug sai lệch đặc tả trong Rattle Parser của Anthropic",
-   "tldr": "Phân tích bảo mật chi tiết đã phát hiện ba bug riêng biệt trong Rattle parser đã được formally verified của Anthropic. Lỗ hổng bắt nguồn từ các edge case chưa được mô hình hóa của tokenizer và giả định ranh giới chưa được verify giữa proof harness và runtime thực thi.",
-   "whyItMatters": "Formal verification chỉ đảm bảo an toàn cho các specification đã được mô hình hóa; các edge case tại ranh giới tokenizer hoặc deserializer vẫn có thể âm thầm đe dọa sự an toàn của tool call trong agent harness.",
+   "title": "AI Tự Tiến Hóa Trong Thực Tế: Sáu Enterprise Pattern",
+   "tldr": "Google chi tiết hóa kiến trúc production cho agent đệ quy tự cải thiện bằng cách sử dụng vòng lặp đánh giá khép kín và safety harness. Các pattern này tách biệt execution telemetry khỏi việc cập nhật harness của model, bắt buộc phải qua bước xác minh tự động trước khi promote thay đổi.",
+   "whyItMatters": "Ngăn chặn tình trạng agent drift và các sửa đổi prompt thiếu ổn định bằng cách quản lý bộ công cụ cùng harness prompt của agent như các software artifact có quản trị, được kiểm chứng qua eval suite kiểu CI.",
    "whyItMattersByRole": {
-    "backend": "Khẳng định lý do tại sao grammar-constrained generation vẫn cần fuzz testing trên input không tin cậy, ngay cả khi đã được verify.",
-    "staff": "Nhấn mạnh rủi ro khi lầm tưởng rằng formal verification có thể loại bỏ hoàn toàn yêu cầu integration testing."
-   },
-   "sandbox": [
-    {
-     "type": "quiz",
-     "question": "Tại sao một parser đã formally verified vẫn có thể sinh bug khi tích hợp vào LLM agent harness trên production?",
-     "options": [
-      "Thuật toán formal verification chạy quá chậm và bỏ qua các nhánh edge case trong khi thực thi",
-      "Chứng minh toán học chỉ đúng với formal specification, bỏ ngỏ các ranh giới runtime và edge case tokenizer chưa được mô hình hóa",
-      "Các LLM hiện đại bỏ qua abstract syntax tree đã verified trong quá trình streaming JSON",
-      "Formal proof tự động mất hiệu lực bất cứ khi nào độ đệ quy ngữ pháp vượt quá mười cấp"
-     ],
-     "correctIndex": 1,
-     "explanation": "Formal verification chứng minh bằng toán học rằng code thỏa mãn một formal model cụ thể. Nếu model đó bỏ sót các edge case thực tế—chẳng hạn như cơ chế hoạt động dị biệt của tokenizer, ranh giới buffer, hoặc glue code runtime chưa được verify—bug vẫn sẽ xuất hiện trên production."
-    }
-   ],
-   "share": {
-    "headline": "Tại sao Parser đã được Verify của Anthropic vẫn dính bug",
-    "tldr": "Formal verification chỉ bao quát specification toán học; các bug tích hợp parser thực tế vẫn tồn tại ở ranh giới hệ thống.",
-    "teamUses": [
-     "Bổ sung các bộ fuzz testing nhắm vào tool-call parser thay vì chỉ dựa hoàn toàn vào type safety",
-     "Review các schema structured output để tìm các token chuyển trạng thái null hoặc đệ quy chưa được mô hình hóa"
-    ],
-    "callToAction": "Team mình có muốn audit các ranh giới parse structured JSON bằng hypothesis fuzz testing không?"
-   },
-   "diagram": {
-    "title": "Khoảng cách Kiểm chứng Parser",
-    "caption": "Nơi lỗi runtime chọc thủng các formal safety model",
-    "rows": [
-     [
-      {
-       "label": "LLM Token Stream",
-       "sub": "Raw byte output",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Boundary Adapter",
-       "sub": "Unverified glue logic",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "Verified Parser",
-       "sub": "Core đã được chứng minh chính xác",
-       "tone": "emerald"
-      }
-     ],
-     [
-      {
-       "label": "Execution AST",
-       "sub": "Thoát sang trạng thái không hợp lệ",
-       "tone": "violet"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
-   "sourceName": "modulovalue.com"
-  },
-  {
-   "id": "openai-intelligent-ui",
-   "tag": "agentic",
-   "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "Bên trong Intelligent UI của OpenAI: Declarative Compiler cho Frontend của Agent",
-   "tldr": "OpenAI đã công bố kiến trúc vận hành dynamic component trong ChatGPT, kết hợp structured output từ model, compiler phía server và các renderer native phía client. Thiết kế này tách biệt logic layout dạng sinh (generative) khỏi runtime code execution, đảm bảo các interactive component dạng streaming hoạt động an toàn trên nhiều nền tảng.",
-   "whyItMatters": "Loại bỏ rủi ro bảo mật và sự thiếu ổn định khi render từ việc evaluate HTML hoặc script do agent sinh ra trong web app, nhờ áp đặt component AST kiểu strongly typed.",
-   "whyItMattersByRole": {
-    "frontend": "Cung cấp schema pattern rõ ràng để xây dựng các widget UI reactive, streaming từ LLM response mà không cần đến các hack cô lập bằng iframe.",
-    "fullstack": "Đơn giản hóa việc validate các artifact tương tác do model sinh ra trước khi đẩy xuống client web và mobile."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "config",
-     "language": "json",
-     "fileName": "ui-component-schema.json",
-     "code": "{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"title\": \"DeclarativeWidgetAST\",\n  \"type\": \"object\",\n  \"required\": [\"type\", \"version\", \"children\"],\n  \"properties\": {\n    \"type\": { \"type\": \"string\", \"enum\": [\"card\", \"table\", \"metric-grid\", \"chart\"] },\n    \"version\": { \"type\": \"string\", \"enum\": [\"1.0.0\"] },\n    \"props\": { \"type\": \"object\" },\n    \"children\": {\n      \"type\": \"array\",\n      \"items\": { \"$ref\": \"#\" }\n    }\n  }\n}",
-     "instructions": "Định nghĩa JSON Schema này trong định nghĩa agent tool của bạn để bắt buộc output component UI dạng declarative."
-    }
-   ],
-   "share": {
-    "headline": "Architectural Pattern của OpenAI cho Generative UI",
-    "tldr": "Sử dụng server compiler và AST schema mang tính deterministic thay vì để model sinh code frontend thô.",
-    "teamUses": [
-     "Thay thế việc sinh code block HTML thô trong chat của agent bằng declarative JSON schema đã được validate",
-     "Triển khai streaming widget renderer cho dashboard vận hành nội bộ"
-    ],
-    "callToAction": "Tuần này team mình dựng prototype declarative renderer cho output từ tool của agent nhé?"
-   },
-   "diagram": {
-    "title": "Pipeline Declarative UI",
-    "caption": "Luồng end-to-end từ model token đến native component",
-    "rows": [
-     [
-      {
-       "label": "Model Streaming",
-       "sub": "Structured JSON delta",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Server Compiler",
-       "sub": "Validate component AST",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Client Runtime",
-       "sub": "Sandboxed state manager",
-       "tone": "emerald"
-      }
-     ],
-     [
-      {
-       "label": "Native Renderers",
-       "sub": "UI Web / iOS / Android",
-       "tone": "violet"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://openai.com/index/how-we-built-intelligent-ui",
-   "sourceName": "openai.com"
-  },
-  {
-   "id": "bedrock-agentcore-cost-visibility",
-   "tag": "agentic",
-   "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "Quan sát Chi phí Agent Chi tiết với OpenTelemetry và Bedrock AgentCore",
-   "tldr": "Amazon Bedrock AgentCore đã bổ sung runtime telemetry giúp ánh xạ lượng token tiêu thụ trực tiếp vào từng agent span, session và quyết định rẽ nhánh. Điều này cho phép các team kỹ thuật cô lập các vòng lặp multi-agent tốn kém và thiết lập cơ chế ngắt ngân sách động trên CloudWatch.",
-   "whyItMatters": "Autonomous tool-use agent thường thực hiện retry phi tất định (non-deterministic); việc phân bổ chi tiết theo từng span cung cấp chính xác metric cần thiết để tự động kill các vòng lặp thực thi vượt tầm kiểm soát.",
-   "whyItMattersByRole": {
-    "backend": "Cho phép gắn các context attribute chuẩn của OpenTelemetry để tính chi phí trên mỗi request và mỗi tool call.",
-    "staff": "Cung cấp cho ban lãnh đạo khả năng phân bổ chi phí chi tiết theo từng workflow nghiệp vụ thay vì chỉ có hóa đơn tổng gộp thô từ LLM."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "code",
-     "language": "python",
-     "fileName": "agent_cost_span.py",
-     "code": "from opentelemetry import trace\n\ntracer = trace.get_tracer(\"agent.workflow\")\n\ndef execute_agent_step(session_id: str, step_index: int, model_id: str):\n    with tracer.start_as_current_span(\"agent.step.execution\") as span:\n        span.set_attribute(\"agent.session_id\", session_id)\n        span.set_attribute(\"agent.step_index\", step_index)\n        span.set_attribute(\"agent.model_id\", model_id)\n        # Set maximum permissible cost per step in USD\n        span.set_attribute(\"agent.budget.max_step_usd\", 0.05)\n        \n        # Tool invocation logic executes here\n        span.add_event(\"tool_dispatched\", {\"tool\": \"sql_query\"})",
-     "instructions": "Inject baggage phân bổ chi phí vào OpenTelemetry tracer span của agent trước khi khởi chạy tool call."
-    }
-   ],
-   "share": {
-    "headline": "Trace Chi phí Agent Chi tiết tới Từng Span",
-    "tldr": "Bedrock AgentCore giới thiệu khả năng quan sát chi phí ở cấp độ span nhằm ngăn chặn các vòng lặp agent non-deterministic làm cạn kiệt ngân sách.",
-    "teamUses": [
-     "Thiết lập CloudWatch circuit breaker để hủy workflow của agent nếu vượt quá $0.20 cho mỗi prompt của user",
-     "Phân bổ chi phí cloud của agent theo team và tính năng thay vì một hóa đơn LLM chung chung"
-    ],
-    "callToAction": "Hãy cùng review lại các tracing span của agent để đảm bảo chúng ta ghi nhận đủ số lượng prompt token và completion token."
-   },
-   "diagram": {
-    "title": "Span Cost Tracing",
-    "caption": "Lan truyền context qua các bước của agent và các lệnh gọi tool",
-    "rows": [
-     [
-      {
-       "label": "User Session",
-       "sub": "Root trace kèm budget",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Agent Orchestrator",
-       "sub": "Đánh giá execution plan",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Tool Span A",
-       "sub": "$0.012 - 420 tokens",
-       "tone": "emerald"
-      },
-      {
-       "label": "Tool Span B",
-       "sub": "$0.045 - 1.8k tokens",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "Circuit Breaker",
-       "sub": "Dừng thực thi khi vượt ngưỡng",
-       "tone": "violet"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
-   "sourceName": "aws.amazon.com"
-  },
-  {
-   "id": "grpo-thinking-token-optimization",
-   "tag": "perf",
-   "difficulty": "advanced",
-   "readMinutes": 4,
-   "title": "Cắt giảm 44% Reasoning Token bằng GRPO Fine-Tuning trên TPU",
-   "tldr": "Google đã sử dụng Group Relative Policy Optimization (GRPO) để fine-tune Gemma 4 cho tác vụ phân tích cơ sở dữ liệu, đạt mức giảm 44.4% thinking token và giảm 26.4% multi-turn latency. Nghiên cứu chứng minh rằng reward function trong reinforcement learning có thể chủ động phạt các bước suy luận dư thừa trong khi vẫn duy trì độ chuẩn xác khi gọi tool.",
-   "whyItMatters": "Các chuỗi chain-of-thought dài làm tăng latency và chi phí token; reinforcement learning kèm length penalty giúp các production agent phản hồi nhanh hơn đáng kể trên các tác vụ phân tích có cấu trúc.",
-   "whyItMattersByRole": {
-    "backend": "Trực tiếp giảm time-to-first-token phía server và thời gian phản hồi multi-turn conversation trong các workflow xử lý nhiều dữ liệu.",
-    "fullstack": "Cải thiện trải nghiệm người dùng theo thời gian thực trong giao diện chat của agent mà không cần hạ cấp xuống các model yếu hơn."
+    "backend": "Cung cấp blueprint kiến trúc để sandbox việc sinh tool động của agent trong môi trường thực thi ngắn hạn (ephemeral).",
+    "staff": "Thiết lập các policy gate và guardrail tuân thủ cần thiết trước khi triển khai các agent tối ưu hóa tự trị lên production."
    },
    "sandbox": [
     {
@@ -278,53 +65,148 @@
      "kind": "claudeMd",
      "language": "markdown",
      "fileName": "CLAUDE.md",
-     "code": "## Reasoning Efficiency Constraints\n- For deterministic SQL, AST, and schema operations, keep internal thinking under 200 tokens.\n- Directly formulate the structured tool argument payload without summarizing existing table schemas.\n- Omit intermediate stream-of-consciousness narration unless an ambiguity or error recovery path is required.",
-     "instructions": "Thêm rule ràng buộc reasoning này vào `CLAUDE.md` của bạn để ngăn chặn tình trạng suy luận dài dòng không cần thiết trong các tool của agent."
+     "code": "## Self-Improving Harness Rules\n- Any automated modification to tool schemas or prompt templates must run against `/evals/regression_suite.py`.\n- Changes failing accuracy (> 0.95), latency budgets, or safety assertions must revert immediately.\n- Never allow runtime in-memory monkeypatching; all harness mutations must land via version-controlled PRs.",
+     "instructions": "Bắt buộc điều kiện eval khép kín trước khi cập nhật định nghĩa tool của agent trong repo rule."
+    },
+    {
+     "type": "quiz",
+     "question": "Yêu cầu kiến trúc tiên quyết nào đảm bảo việc đệ quy tự cải thiện an toàn trong workflow agent doanh nghiệp?",
+     "options": [
+      "Cấp quyền truy cập shell không giới hạn vào môi trường production",
+      "Các evaluation gate khép kín và môi trường staging ứng viên biệt lập",
+      "Retrain liên tục weight của base foundation model",
+      "End-user phải phê duyệt trực tiếp trên từng lệnh gọi tool riêng lẻ"
+     ],
+     "correctIndex": 1,
+     "explanation": "Evaluation harness khép kín tách rời các cập nhật thử nghiệm khỏi traffic production, kiểm thử prompt và tool đã biến đổi trong môi trường cô lập trước khi deploy."
     }
    ],
    "share": {
-    "headline": "Phạt Suy luận Dài dòng để Giảm 26% Latency",
-    "tldr": "Nghiên cứu GRPO fine-tuning của Google cho thấy model có thể được định hướng để tư duy súc tích hơn mà không làm giảm độ chính xác.",
+    "headline": "Xây Dựng Cơ Chế Quản Trị Khép Kín Cho Agent Tự Cải Thiện",
+    "tldr": "Kiến trúc agent đệ quy trong doanh nghiệp phải mô phỏng lại CI/CD pipeline với deterministic test suite thay vì chạy runtime không kiểm soát.",
     "teamUses": [
-     "Tinh chỉnh system instruction trong prompt để phạt việc thuyết minh CoT lặp đi lặp lại trên các task sinh SQL",
-     "Benchmark cải thiện latency bằng cách giới hạn max reasoning token cho các query phân tích lặp lại"
+     "Bọc các tool Claude Code hoặc Cursor tùy biến trong unit test có tính deterministic trước khi cho phép cập nhật tự động.",
+     "Triển khai sandbox staging nơi meta-agent có thể benchmark prompt mới của agent dựa trên tập query lịch sử cố định."
     ],
-    "callToAction": "Team mình có nên làm một spike benchmark đánh giá trên các tool agent chậm nhất bằng bộ guideline reasoning súc tích không?"
+    "callToAction": "Hãy phối hợp với platform engineering để xây dựng regression harness tự động cho các tool của agent."
    },
    "diagram": {
-    "title": "Tối ưu hóa Reward bằng GRPO",
-    "caption": "Cân bằng giữa độ chính xác phân tích và hình phạt độ dài token",
+    "title": "Vòng Lặp Dual Harness",
+    "caption": "Chu kỳ đánh giá liên tục phục vụ quá trình tiến hóa có kiểm soát của agent",
     "rows": [
      [
       {
-       "label": "Policy Trajectories",
-       "sub": "Sample K reasoning path",
+       "label": "Production Agent",
+       "sub": "Xử lý task người dùng",
        "tone": "neutral"
-      }
-     ],
-     [
+      },
       {
-       "label": "GRPO Scoring",
-       "sub": "Đánh giá theo nhóm tương đối",
+       "label": "Execution Log",
+       "sub": "Trace & trạng thái lỗi",
        "tone": "blue"
       }
      ],
      [
       {
-       "label": "Length Penalty",
-       "sub": "Phạt token dài dòng",
+       "label": "Meta Analyzer",
+       "sub": "Tổng hợp diff của harness",
        "tone": "amber"
-      },
-      {
-       "label": "Task Correctness",
-       "sub": "Thưởng khi thực thi thành công",
-       "tone": "emerald"
       }
      ],
      [
       {
-       "label": "Compact Policy",
-       "sub": "-44% thinking tokens",
+       "label": "Eval Gate Suite",
+       "sub": "Chạy regression test",
+       "tone": "violet"
+      },
+      {
+       "label": "Deploy Registry",
+       "sub": "Promote config hợp lệ",
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/",
+   "sourceName": "developers.googleblog.com"
+  },
+  {
+   "id": "rl-thinking-reduction-gemma4",
+   "tag": "perf",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Nghĩ Ít Hơn, Phản Hồi Nhanh Hơn: Fine-Tuning RL Với GRPO",
+   "tldr": "Google đã áp dụng Group Relative Policy Optimization lên Gemma 4 31B, cắt giảm 44.4% lượng thinking token trung bình và 26.4% multi-turn latency. Model vẫn duy trì độ chính xác thực thi cao trên các tác vụ phân tích BigQuery trong khi lược bỏ đáng kể các bước reasoning dư thừa.",
+   "whyItMatters": "Chứng minh rằng reasoning model có thể được căn chỉnh một cách có hệ thống để tạo ra output ngắn gọn với throughput cao, giải quyết vấn đề overhead về latency và chi phí từ các chain-of-thought trace rườm rà.",
+   "whyItMattersByRole": {
+    "backend": "Giảm đáng kể lượng token tiêu thụ và response latency trên các API phân tích dữ liệu chuyên biệt.",
+    "fullstack": "Cải thiện độ phản hồi UI cảm nhận được cho chatbot khám phá dữ liệu mang tính tương tác."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "code",
+     "language": "python",
+     "fileName": "reward_fn.py",
+     "code": "def analytical_reward(generated_sql: str, ground_truth_sql: str, token_count: int) -> float:\n    # Verify semantic match or execution parity\n    is_valid = execute_dry_run(generated_sql) and match_results(generated_sql, ground_truth_sql)\n    if not is_valid:\n        return -1.0\n    # Length penalty to prune excessive chain-of-thought\n    length_penalty = 0.001 * max(0, token_count - 250)\n    return 1.0 - length_penalty",
+     "instructions": "Ví dụ tính toán reward: thưởng cho độ chính xác thực thi và phạt độ dài token."
+    },
+    {
+     "type": "quiz",
+     "question": "Tại sao GRPO lại có lợi thế hơn PPO tiêu chuẩn khi fine-tune reasoning model?",
+     "options": [
+      "Nó bỏ qua hoàn toàn sự cần thiết của reward model bên ngoài hoặc critic baseline",
+      "Nó loại bỏ hoàn toàn việc cần nhãn dữ liệu huấn luyện",
+      "Nó chỉ chạy được trên vi điều khiển edge đã lượng tử hóa (quantized)",
+      "Nó tăng thinking token lên tối đa context length"
+     ],
+     "correctIndex": 0,
+     "explanation": "GRPO chuẩn hóa reward qua một nhóm completion được lấy mẫu cho mỗi prompt, loại bỏ nhu cầu về mạng critic model riêng biệt và giảm bộ nhớ overhead."
+    }
+   ],
+   "share": {
+    "headline": "Lược Bớt Verbosity Trong Chain-of-Thought Bằng Reinforcement Learning",
+    "tldr": "Fine-tuning bằng GRPO giúp giảm hơn 40% thinking token trong khi vẫn bảo toàn độ chính xác khi phân tích.",
+    "teamUses": [
+     "Audit trace của agent nội bộ để xác định các workflow đang bị chậm do các bước reasoning thừa thãi.",
+     "Thử nghiệm GRPO hoặc preference tuning trên dataset domain nội bộ để nén response latency."
+    ],
+    "callToAction": "Hãy benchmark latency prompt của agent text-to-SQL và test các ràng buộc reasoning ngắn gọn."
+   },
+   "diagram": {
+    "title": "Flow Tối Ưu Hóa GRPO",
+    "caption": "Chuẩn hóa reward theo nhóm giúp lược tỉa các token trace rườm rà",
+    "rows": [
+     [
+      {
+       "label": "Input Prompt",
+       "sub": "Mục tiêu & schema phân tích",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "Sample N Output",
+       "sub": "Các độ dài trace khác nhau",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "Đánh Giá Độ Chính Xác",
+       "sub": "Xác thực thực thi",
+       "tone": "emerald"
+      },
+      {
+       "label": "Phạt Độ Dài",
+       "sub": "Phạt token dư thừa",
+       "tone": "amber"
+      }
+     ],
+     [
+      {
+       "label": "Policy Gradient",
+       "sub": "Cập nhật weight của Gemma",
        "tone": "violet"
       }
      ]
@@ -332,6 +214,162 @@
    },
    "sourceUrl": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
    "sourceName": "developers.googleblog.com"
+  },
+  {
+   "id": "migrating-tflite-to-litert",
+   "tag": "perf",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Nâng Cấp TensorFlow Lite Lên LiteRT Cho Edge AI Local",
+   "tldr": "Google đổi tên và tái cấu trúc TFLite thành LiteRT, giới thiệu CompiledModel API và LiteRT-LM cho generative model tại edge. Bản nâng cấp này mở khóa khả năng ủy quyền trực tiếp tới NPU và tăng tốc inference trên GPU qua ML Drift trong khi vẫn tương thích ngược với code dùng Interpreter cũ.",
+   "whyItMatters": "Cho phép các ứng dụng edge và agent runtime phía client thực thi model nhỏ ngay trên thiết bị local với memory overhead thấp hơn cùng latency được tăng tốc bằng phần cứng.",
+   "whyItMattersByRole": {
+    "mobile": "Thay thế GPU delegate binding cũ bằng luồng NPU tối ưu và binary footprint nhỏ hơn.",
+    "fullstack": "Cho phép offload tác vụ validate dữ liệu đầu vào và các phân loại nhỏ từ cloud API call xuống thẳng thiết bị edge."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "cli",
+     "language": "bash",
+     "fileName": "terminal",
+     "code": "pip install litert\npython -c \"import litert; print(litert.__version__)\"",
+     "instructions": "Cài đặt LiteRT Python runtime hiện đại và kiểm tra cài đặt."
+    },
+    {
+     "type": "quiz",
+     "question": "Lợi ích chính của việc di trú từ TFLite Interpreter cũ sang CompiledModel API của LiteRT là gì?",
+     "options": [
+      "Bỏ hỗ trợ cross-platform để chỉ ưu tiên chạy trên server",
+      "Biên dịch subgraph thực thi được may đo trực tiếp để tăng tốc trên NPU và GPU",
+      "Bắt buộc phải train lại model hoàn toàn bằng Jax",
+      "Bắt buộc xác thực cloud cho mỗi forward pass của model"
+     ],
+     "correctIndex": 1,
+     "explanation": "CompiledModel API pre-compile và tối ưu hóa graph tính toán riêng cho accelerator của thiết bị đích (NPU/GPU) thay vì thông dịch các toán tử chung trên CPU."
+    }
+   ],
+   "share": {
+    "headline": "Nâng Cấp Edge AI Từ TFLite Lên LiteRT",
+    "tldr": "LiteRT tăng tốc inference local nhờ biên dịch trực tiếp cho NPU và hỗ trợ tối ưu các model GenAI.",
+    "teamUses": [
+     "Đánh giá các SLM chạy on-device local để lọc dữ liệu riêng tư phía client trước khi gửi lên cloud LLM.",
+     "Audit các app mobile đang dùng TFLite delegate cũ và di trú sang CompiledModel của LiteRT."
+    ],
+    "callToAction": "Hãy benchmark LiteRT trên nguyên mẫu mobile client so với roundtrip API hiện tại."
+   },
+   "diagram": {
+    "title": "LiteRT Runtime Stack",
+    "caption": "Đường dẫn ủy quyền phần cứng trong LiteRT",
+    "rows": [
+     [
+      {
+       "label": "Client Application",
+       "sub": "LiteRT-LM / CompiledModel",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "LiteRT Core",
+       "sub": "Phân vùng graph & cache",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "NPU Accelerator",
+       "sub": "Toán tử native trên phần cứng",
+       "tone": "emerald"
+      },
+      {
+       "label": "ML Drift GPU",
+       "sub": "Shader tối ưu hóa",
+       "tone": "violet"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/",
+   "sourceName": "developers.googleblog.com"
+  },
+  {
+   "id": "muse-glimmer-15-ai-gateway",
+   "tag": "modelRelease",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Muse Glimmer 1.5 Ra Mắt Với Context Window 1M",
+   "tldr": "Meta phát hành Muse Glimmer 1.5, model dense 30B được tối ưu cho các tác vụ agent nhiều bước với reasoning trace ngắn hơn và ít tool call hơn. Context length mở rộng lên tới 1M token, đi kèm hỗ trợ native video input và độ khả dụng trên các gateway.",
+   "whyItMatters": "Mang đến một model phân khúc open-weight 30B hiệu năng cao, đủ sức xử lý lịch sử agent multi-turn dài mà không làm bùng nổ token latency hay chi phí API.",
+   "whyItMattersByRole": {
+    "fullstack": "Giúp định tuyến các agent tool-calling phức tạp qua gateway hợp nhất một cách tiết kiệm chi phí.",
+    "backend": "Rút ngắn thời gian chạy vòng lặp agent nhiều bước bằng cách giảm bớt các tool call thăm dò không cần thiết."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "code",
+     "language": "typescript",
+     "fileName": "gateway-client.ts",
+     "code": "import OpenAI from 'openai';\n\nconst client = new OpenAI({\n  apiKey: process.env.AI_GATEWAY_TOKEN,\n  baseURL: 'https://gateway.ai.cloudflare.com/v1/ACCOUNT/GATEWAY/openai',\n});\n\nconst response = await client.chat.completions.create({\n  model: 'meta/muse-glimmer-1.5',\n  messages: [{ role: 'user', content: 'Analyze this trace for memory leaks.' }],\n  max_tokens: 1024,\n});\n\nconsole.log(response.choices[0].message.content);",
+     "instructions": "Gọi Muse Glimmer 1.5 thông qua endpoint gateway chuẩn tương thích với OpenAI."
+    },
+    {
+     "type": "quiz",
+     "question": "Đặc tính vận hành nổi bật của Muse Glimmer 1.5 đối với các hệ thống agent là gì?",
+     "options": [
+      "Nó sinh ra reasoning trace dài dòng không giới hạn cho các prompt đơn giản",
+      "Nó giảm số lượng lệnh gọi tool và tạo ra reasoning trace ngắn hơn",
+      "Nó loại bỏ hoàn toàn khả năng xử lý vision và multimodal",
+      "Nó giới hạn context window tối đa ở mức 8k token"
+     ],
+     "correctIndex": 1,
+     "explanation": "Muse Glimmer 1.5 được tinh chỉnh đặc biệt để hoàn thành tác vụ với ít tool call hơn, quyết đoán hơn và reasoning trace cô đọng hơn, giúp giảm latency."
+    }
+   ],
+   "share": {
+    "headline": "Đánh Giá Muse Glimmer 1.5 Cho Workflow Của Agent",
+    "tldr": "Model 30B của Meta kết hợp context window 1M token cùng reasoning trace tinh gọn và khả năng hỗ trợ video native.",
+    "teamUses": [
+     "Thử nghiệm làm reasoning layer trung gian trong agent orchestrator để giảm chi phí Claude 3.5 Sonnet.",
+     "Tận dụng window 1M token để đọc hiểu kiến trúc codebase lớn trong quá trình review PR."
+    ],
+    "callToAction": "Chạy test suite so sánh Glimmer 1.5 với routing tier hiện tại trên các eval tool-call tiêu chuẩn."
+   },
+   "diagram": {
+    "title": "Agent Routing Layer",
+    "caption": "Ủy quyền gateway sử dụng Glimmer 1.5",
+    "rows": [
+     [
+      {
+       "label": "Task Đến",
+       "sub": "Audit codebase / Vòng lặp tool",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "AI Gateway",
+       "sub": "Đánh giá độ phức tạp task",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "Muse Glimmer 1.5",
+       "sub": "Dense 30B / 1M Context",
+       "tone": "emerald"
+      },
+      {
+       "label": "Frontier Model",
+       "sub": "Tác vụ độ phức tạp cao",
+       "tone": "violet"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://vercel.com/changelog/muse-glimmer-1-5-now-available-on-ai-gateway",
+   "sourceName": "vercel.com"
   }
  ]
 }
