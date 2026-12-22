@@ -1,196 +1,120 @@
 {
- "id": "briefing-2026-12-22",
- "date": "2026-12-22T00:00:00.000",
- "headline": "Claude 5.6 models, Vercel OIDC for CI, & Git 2.98 high-speed pushes",
+ "id": "briefing-2026-12-23",
+ "date": "2026-12-23T00:00:00.000",
+ "headline": "Gemma RL Fine-Tuning, Disaggregated MoE Serving, and Supply Chain MCP Platforms",
  "audioUri": "today.mp3",
- "durationMs": 135480,
+ "durationMs": 130440,
  "keyTakeaways": [
-  "Claude Opus 5.6 and Sonnet 5.6 are now available, offering state-of-the-art benchmark performance and cost efficiency.",
-  "Vercel CI tasks can now authenticate directly against AWS, GCP, and Azure using short-lived OIDC tokens.",
-  "Git 2.98 significantly accelerates pushes into large repositories and improves performance for shared object stores."
+  "Fine-tuning open models with RL like GRPO cuts thinking tokens and reduces multi-turn API latency.",
+  "Disaggregated serving separates prefill and decode tasks on TPUs to maximize chip throughput.",
+  "Unified Model Context Protocol platforms simplify governance across massive enterprise data sources."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Intro",
-   "text": "Welcome to your daily NiHi A.I. briefing for senior software engineers using Claude Code, Cursor, and multi-agent workflows. Today we examine four critical technical updates, starting with the release of Claude Opus and Sonnet version five point six."
+   "text": "Welcome back to NiHi A.I., your daily briefing for senior engineers building with modern coding assistants and agentic workflows. Today we examine three technical breakthroughs: RL fine-tuning for low-latency analytics, disaggregated MoE serving on TPUs, and enterprise Model Context Protocol platforms."
   },
   {
-   "startMs": 15360,
-   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card",
-   "text": "Anthropic has released Claude Opus five point six and Claude Sonnet five point six, which take the top spot on the Artificial Analysis Intelligence Index. Opus five point six scores sixty five while reducing cost per task by over fifty percent compared to previous market leaders. For full stack and backend engineers, this means higher reasoning fidelity for complex multi-file refactors in Claude Code and Cursor without a proportional spike in API costs."
+   "startMs": 18864,
+   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+   "text": "Our first story explores how Google used reinforcement learning with Group Relative Policy Optimization to fine-tune Gemma 4 31B for BigQuery Conversational Analytics. Running on Cloud TPU v6e with Tunix, the team achieved a 44.4 percent reduction in mean thinking tokens and a 26.4 percent drop in multi-turn latency while boosting overall execution accuracy. This demonstrates how targeted RL can strip away redundant reasoning bloat from open weights for production analytical workloads."
   },
   {
-   "startMs": 43992,
-   "title": "Vercel CI tasks can now access AWS, Google Cloud, and Azure with OIDC",
-   "text": "Vercel C I has added native support for OIDC authentication. Your C I tasks can now securely access AWS, Google Cloud, and Azure using short-lived tokens instead of static secrets. By tagging tasks with environment specific C I directives, your deployment pipelines eliminate hardcoded credentials entirely, drastically improving cloud security posture."
+   "startMs": 50808,
+   "title": "Disaggregated Serving for Hybrid MoE Models: Scaling GLM-5.3-Flash on Ironwood TPU with SGLang-TorchTPU",
+   "text": "Next, Google Developers shared a deep dive into serving GLM-5.3-Flash on Ironwood TPUs using SGLang-TorchTPU. By disaggregating prefill and decode phases, the runtime uses targeted XLA fusions and single-host topologies to hit up to 45 thousand tokens per second per chip. This approach outperforms colocated setups by 15 to 62 percent throughput, vital for high-concurrency multi-agent setups."
   },
   {
-   "startMs": 66960,
-   "title": "Highlights from Git 2.98",
-   "text": "Git version two point nine eight has landed, bringing major performance improvements for large codebases. The release specifically speeds up pushes into massive repositories and optimizes object sharing through alternates. If your engineering team manages monolithic repositories or heavy asset stores, this upgrade noticeably reduces local C I wait times."
+   "startMs": 79200,
+   "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+   "text": "Our third topic highlights how Google reconciles over 100 data sources across supply chain operations using a unified Agent Development Kit and remote Model Context Protocol platform. Built over Spanner and BigQuery, it routes queries through a single IAM guardrail and semantic router, serving human operators and IDE coding agents through one secure boundary."
   },
   {
-   "startMs": 88176,
-   "title": "Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation",
-   "text": "Amazon Bedrock AgentCore evaluation now supports dataset generation to calibrate LLM judges against human expert ratings. You can build calibration sets from stored agent sessions, capture subject matter expert ground truth scores, and version your evaluator models. This gives enterprise agent teams a rigorous regression test suite for prompt and harness changes."
-  },
-  {
-   "startMs": 110784,
+   "startMs": 101520,
    "title": "Takeaways",
-   "text": "Key takeaways from today. Upgrade your models to Claude five point six for cheaper, deeper reasoning. Migrate your Vercel C I pipelines to OIDC to drop long-lived cloud keys. And roll out Git two point nine eight across your team to accelerate large repository workflows."
+   "text": "Key takeaways for your engineering team today: first, apply reinforcement learning policies to trim unnecessary reasoning tokens in smaller models; second, evaluate disaggregated serving architectures to scale mixture of experts throughput; and third, adopt remote Model Context Protocol servers to unify enterprise data governance."
   },
   {
-   "startMs": 127656,
+   "startMs": 122616,
    "title": "Outro",
-   "text": "That wraps up today's NiHi A.I. briefing. Review the sandbox snippets and quizzes in your dashboard, and let's ship some robust code today."
+   "text": "That wraps up today is briefing. Keep your prompts sharp, your context windows clean, and we will see you tomorrow on NiHi A.I."
   }
  ],
  "items": [
   {
-   "id": "claude-5-6-release",
-   "tag": "modelRelease",
-   "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card",
-   "tldr": "Anthropic's 5.6 models set new benchmark highs on the Artificial Analysis Intelligence Index while cutting cost per task by over half. Claude Opus 5.6 reaches an intelligence index score of 65, outperforming previous models with significantly improved multi-step reasoning.",
-   "whyItMatters": "Lower per-task costs combined with higher reasoning fidelity makes fully autonomous multi-file agentic loops economically viable for daily production tasks.",
+   "id": "gemma-rl-fine-tuning-bigquery",
+   "tag": "evals",
+   "difficulty": "advanced",
+   "readMinutes": 4,
+   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+   "tldr": "Google used end-to-end reinforcement learning with Group Relative Policy Optimization to fine-tune Gemma 4 31B. This approach yielded a 44.4% reduction in thinking tokens and a 26.4% drop in multi-turn latency.",
+   "whyItMatters": "Reducing reasoning overhead without sacrificing accuracy is critical for lowering inference costs and improving interactive coding assistant responsiveness.",
    "whyItMattersByRole": {
-    "fullstack": "Handles complex cross-service type adjustments and API contract migrations with far fewer hallucinations.",
-    "backend": "Improves correctness when generating intricate SQL migration scripts and distributed state machines."
+    "backend": "Lower token overhead directly translates to higher throughput and reduced tail latency in database generation services."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "code",
-     "language": "typescript",
-     "fileName": "anthropic.config.ts",
-     "code": "import Anthropic from '@anthropic-ai/sdk';\n\nconst anthropic = new Anthropic();\n\nconst response = await anthropic.messages.create({\n  model: 'claude-opus-5.6',\n  max_tokens: 4096,\n  messages: [{ role: 'user', content: 'Refactor this monolith module into clean microservices.' }],\n});\n\nconsole.log(response.content);",
-     "instructions": "Configure your SDK client to target the 5.6 model generation."
+     "language": "python",
+     "fileName": "train_grpo.py",
+     "code": "from tunix.rl import GRPOTrainer, RewardConfig\n\nconfig = RewardConfig(\n    group_size=4,\n    kl_penalty_coef=0.02,\n    max_thinking_tokens=512\n)\n\ntrainer = GRPOTrainer(\n    model=\"gemma-4-31b\",\n    reward_fn=sql_execution_reward,\n    config=config\n)",
+     "instructions": "Configure Group Relative Policy Optimization reward parameters in Tunix."
     },
     {
      "type": "quiz",
-     "question": "What primary architectural advantage do the Claude 5.6 models offer over previous generations according to benchmark evaluations?",
+     "question": "What is the primary advantage of GRPO over standard PPO in this tuning pipeline?",
      "options": [
-      "Higher context window limits up to 10 million tokens",
-      "Higher intelligence index scores at less than half the cost per task",
-      "Native execution of arbitrary shell scripts inside the transformer layers",
-      "Zero latency inference via local browser WebAssembly runtimes"
+      "It eliminates the need for a separate value network, saving memory during TPU training.",
+      "It forces models to double their reasoning steps.",
+      "It replaces gradient descent with random search.",
+      "It requires zero labeled training pairs."
      ],
-     "correctIndex": 1,
-     "explanation": "Claude Opus 5.6 takes the top spot on the Intelligence Index while slashing cost per task by more than half."
+     "correctIndex": 0,
+     "explanation": "GRPO estimates the baseline from the group scores themselves, omitting the resource-heavy critic model."
     }
    ],
    "share": {
-    "headline": "Upgrading our agent runtime to Claude 5.6",
-    "tldr": "Claude 5.6 delivers higher reasoning scores at half the cost per task, perfect for our multi-agent pipelines.",
+    "headline": "Slim down model reasoning overhead with RL",
+    "tldr": "Group Relative Policy Optimization cuts wasted thinking tokens while preserving task execution accuracy.",
     "teamUses": [
-     "Update our default Cursor and Claude Code model configurations to use opus-5.6",
-     "Benchmark our automated refactoring test suite against the new sonnet-5.6 model",
-     "Review cost projections now that token efficiency has doubled"
+     "Audit our local coding models for excessive reasoning latency.",
+     "Implement GRPO reward functions for internal SQL generation pipelines."
     ],
-    "callToAction": "Want to pair on benchmarking 5.6 against our current test harness?"
+    "callToAction": null
    },
    "diagram": {
-    "title": "5.6 Model Tiers",
-    "caption": "Comparison of throughput and reasoning index",
+    "title": "GRPO Pipeline",
+    "caption": "Comparison of standard generation vs GRPO optimized path",
     "rows": [
      [
       {
-       "label": "Sonnet 5.6",
-       "sub": "Fast & Efficient",
-       "tone": "blue"
+       "label": "Standard LLM",
+       "sub": "1024 thinking tokens",
+       "tone": "amber"
       },
       {
-       "label": "Opus 5.6",
-       "sub": "Max Intelligence (65)",
+       "label": "Gemma 4 + GRPO",
+       "sub": "568 thinking tokens",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
-   "sourceName": "claude.com"
+   "sourceUrl": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+   "sourceName": "Google Developers Blog"
   },
   {
-   "id": "vercel-ci-oidc",
+   "id": "disaggregated-serving-moe-sglang",
    "tag": "perf",
-   "difficulty": "intermediate",
-   "readMinutes": 2,
-   "title": "Vercel CI tasks can now access AWS, Google Cloud, and Azure with OIDC",
-   "tldr": "Vercel CI tasks can authenticate directly with major cloud providers using short-lived OIDC tokens. Tagging tasks eliminates the need to store static cloud access keys as persistent CI secrets.",
-   "whyItMatters": "Removes the security liability of long-lived cloud credentials sitting in repository environment variables, adhering strictly to zero-trust principles.",
+   "difficulty": "advanced",
+   "readMinutes": 4,
+   "title": "Disaggregated Serving for Hybrid MoE Models: Scaling GLM-5.3-Flash on Ironwood TPU",
+   "tldr": "Disaggregating prefill and decode stages on TPUs using SGLang-TorchTPU achieves up to 45k tokens per second per chip. This design outperforms traditional colocated setups by up to 62% in throughput.",
+   "whyItMatters": "As models grow larger and multi-agent systems spike concurrent requests, resource contention between prompt ingestion and token generation becomes the primary throughput bottleneck.",
    "whyItMattersByRole": {
-    "backend": "Allows automated deployment scripts and database migrations to assume cloud IAM roles securely without hardcoded secrets."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "config",
-     "language": "json",
-     "fileName": "vercel.json",
-     "code": "{\n  \"ci\": {\n    \"tasks\": {\n      \"deploy-infra\": {\n        \"command\": \"terraform apply -auto-approve\",\n        \"tags\": [\"ci:oidc:aws\"]\n      }\n    }\n  }\n}",
-     "instructions": "Configure a Vercel CI task to use an OIDC token for AWS authentication."
-    },
-    {
-     "type": "quiz",
-     "question": "What security benefit does Vercel CI OIDC integration provide over traditional CI secrets?",
-     "options": [
-      "It encrypts your git commit history using quantum keys",
-      "It replaces long-lived static access keys with short-lived dynamic tokens",
-      "It prevents developers from running unauthorized shell commands",
-      "It automatically rotates database passwords every 10 seconds"
-     ],
-     "correctIndex": 1,
-     "explanation": "OIDC eliminates static access keys by exchanging identity tokens for short-lived credentials right before task execution."
-    }
-   ],
-   "share": {
-    "headline": "Eliminating static AWS keys in Vercel CI",
-    "tldr": "We can now use OIDC tags in Vercel CI to securely assume cloud IAM roles without storing secrets.",
-    "teamUses": [
-     "Audit our current Vercel CI environment secrets and identify AWS/GCP keys to remove",
-     "Add ci:oidc:aws tags to our infrastructure deployment tasks",
-     "Verify IAM trust policies in AWS to accept Vercel's OIDC issuer"
-    ],
-    "callToAction": "Let's migrate our staging deployment pipeline to OIDC this afternoon."
-   },
-   "diagram": {
-    "title": "OIDC Auth Flow",
-    "caption": "Token exchange mechanism",
-    "rows": [
-     [
-      {
-       "label": "Vercel CI Task",
-       "sub": "tag: ci:oidc:aws",
-       "tone": "neutral"
-      },
-      {
-       "label": "OIDC Exchange",
-       "sub": "Short-lived token",
-       "tone": "blue"
-      },
-      {
-       "label": "Cloud IAM",
-       "sub": "AWS / GCP / Azure",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://vercel.com/changelog/vercel-ci-tasks-can-now-access-aws-google-cloud-and-azure-with-oidc",
-   "sourceName": "vercel.com"
-  },
-  {
-   "id": "git-2-98-highlights",
-   "tag": "perf",
-   "difficulty": "beginner",
-   "readMinutes": 2,
-   "title": "Highlights from Git 2.98",
-   "tldr": "Git 2.98 introduces optimizations that speed up pushes into large repositories and improve object sharing via alternates. These improvements prepare the core toolchain for upcoming Git 3.0 standards.",
-   "whyItMatters": "Large enterprise repositories often suffer from slow network bottlenecks during pushes; this release directly targets write-performance bottlenecks.",
-   "whyItMattersByRole": {
-    "fullstack": "Speeds up routine git push cycles when working in large monorepos containing frontend and backend services."
+    "backend": "Enables high-density cluster provisioning for internal LLM gateways without linear cost scaling."
    },
    "sandbox": [
     {
@@ -198,121 +122,187 @@
      "kind": "cli",
      "language": "bash",
      "fileName": "terminal",
-     "code": "git --version\ngit config --global pack.windowMemory 100m\ngit config --global pack.packSizeLimit 2g",
-     "instructions": "Verify your git version and configure pack window memory for optimal large repo performance."
+     "code": "python3 -m sglang.launch_server \\\n  --model-path GLM-5.3-Flash \\\n  --tp-size 8 \\\n  --disaggregated-serving \\\n  --node-role prefill",
+     "instructions": "Launch SGLang with disaggregated prefill and decode instances on TPU."
     },
     {
      "type": "quiz",
-     "question": "What specific workflow performance does Git 2.98 primarily improve?",
+     "question": "Why does disaggregating prefill and decode phases improve Mixture of Experts throughput?",
      "options": [
-      "Local branch creation and deletion speed",
-      "Pushes into large repositories and object sharing through alternates",
-      "Automatic merge conflict resolution using local LLMs",
-      "SSH key generation speed for post-quantum algorithms"
+      "It allows independent scaling of memory bandwidth-heavy decoders and compute-heavy prefill nodes.",
+      "It removes the need for weight quantization.",
+      "It runs all computations purely on CPU cache.",
+      "It bypasses the networking layer entirely."
      ],
-     "correctIndex": 1,
-     "explanation": "Git 2.98 specifically focuses on speeding up pushes into large repositories and optimizing object sharing through alternates."
+     "correctIndex": 0,
+     "explanation": "Prefill is compute-bound while decode is memory bandwidth-bound; separating them prevents interference and optimizes hardware utilization."
     }
    ],
    "share": {
-    "headline": "Adopting Git 2.98 for monorepo push speedups",
-    "tldr": "Git 2.98 drastically improves push performance in large repositories.",
+    "headline": "Scale MoE inference past colocated limits",
+    "tldr": "Separate prefill and decode workers to eliminate compute contention on TPU clusters.",
     "teamUses": [
-     "Upgrade our developer workstations and CI runners to Git 2.98",
-     "Tune global pack configuration settings to leverage the new performance improvements",
-     "Measure push duration deltas on our main repository"
+     "Profile our staging inference cluster for prefill vs decode bottlenecks.",
+     "Test SGLang disaggregated deployment topologies."
     ],
     "callToAction": null
    },
    "diagram": {
-    "title": "Git 2.98 Upgrades",
-    "caption": "Core performance enhancements",
+    "title": "Disaggregated Topology",
+    "caption": "Separating compute and memory workflows",
     "rows": [
      [
       {
-       "label": "Large Repos",
-       "sub": "Faster push times",
+       "label": "Prefill Node",
+       "sub": "Compute Heavy TPU",
+       "tone": "blue"
+      },
+      {
+       "label": "Decode Node",
+       "sub": "Bandwidth Heavy TPU",
+       "tone": "violet"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
+   "sourceName": "Google Developers Blog"
+  },
+  {
+   "id": "supply-chain-mcp-platform",
+   "tag": "mcp",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+   "tldr": "Google unified over 100 data sources using a remote Model Context Protocol platform and Agent Development Kit. A single entry boundary enforces IAM guardrails across both human operations and IDE coding agents.",
+   "whyItMatters": "Scaling agentic tooling across an enterprise requires centralized security boundaries and semantic routers rather than fragmented tool integrations.",
+   "whyItMattersByRole": {
+    "fullstack": "Provides a clean architectural pattern for exposing internal microservice data to AI coding assistants safely."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "mcpConfig",
+     "language": "json",
+     "fileName": ".mcp.json",
+     "code": "{\n  \"mcpServers\": {\n    \"supply-chain\": {\n      \"url\": \"https://mcp.internal.corp/v1\",\n      \"authHeader\": \"Bearer ${CORP_IAM_TOKEN}\",\n      \"tools\": [\"query_inventory\", \"check_shipment\"]\n    }\n  }\n}",
+     "instructions": "Configure a secure remote MCP server with IAM gateway bindings."
+    },
+    {
+     "type": "quiz",
+     "question": "What is the primary security benefit of routing all agent requests through a unified MCP semantic boundary?",
+     "options": [
+      "It centralizes IAM policy enforcement and audit logging in a single choke point.",
+      "It increases network latency to prevent rapid prompt injection.",
+      "It encrypts database passwords inside the prompt context.",
+      "It eliminates the need for API schemas."
+     ],
+     "correctIndex": 0,
+     "explanation": "A unified semantic router with IAM guardrails prevents disparate agents from bypassing organizational access controls."
+    }
+   ],
+   "share": {
+    "headline": "Secure agent tools with remote MCP gateways",
+    "tldr": "Unify internal data access for coding assistants and operational agents behind a single IAM boundary.",
+    "teamUses": [
+     "Audit our current `.mcp.json` configs for hardcoded local scripts.",
+     "Propose a centralized remote MCP server for database tools."
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "Unified MCP Gateway",
+    "caption": "Single boundary for agents and operators",
+    "rows": [
+     [
+      {
+       "label": "Claude Code / Agents",
+       "sub": "IDE Clients",
+       "tone": "neutral"
+      },
+      {
+       "label": "Remote MCP Router",
+       "sub": "IAM & Guardrails",
        "tone": "emerald"
       },
       {
-       "label": "Alternates",
-       "sub": "Optimized sharing",
+       "label": "Spanner / BigQuery",
+       "sub": "100+ Data Sources",
        "tone": "blue"
       }
      ]
     ]
    },
-   "sourceUrl": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
-   "sourceName": "blog.github.com"
+   "sourceUrl": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+   "sourceName": "Google Developers Blog"
   },
   {
-   "id": "bedrock-agentcore-evaluation",
+   "id": "code-retrieval-benchmarks-negatives",
    "tag": "evals",
-   "difficulty": "advanced",
+   "difficulty": "intermediate",
    "readMinutes": 3,
-   "title": "Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation",
-   "tldr": "Amazon Bedrock AgentCore now enables dataset generation to align LLM-as-a-judge evaluators with human expert ratings. Teams can build calibration sets from stored sessions and version their evaluators against ground truth standards.",
-   "whyItMatters": "Uncalibrated LLM judges drift and produce noisy evaluation scores, making it risky to automate prompt and agent harness changes without human-verified baselines.",
+   "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+   "tldr": "Code retrieval benchmarks routinely treat valid alternative implementations as negatives, misclassifying between 58.9% and 92.6% of sampled pairs. This systemic flaw makes cross-model comparison unstable and depresses measured performance.",
+   "whyItMatters": "Evaluating retrieval-augmented generation and code embedding models against flawed ground truth leads teams to discard superior architectures.",
    "whyItMattersByRole": {
-    "backend": "Provides reproducible evaluation pipelines that integrate cleanly into backend CI/CD gates for agentic systems."
+    "backend": "Highlights why internal evaluation harnesses must account for semantic equivalence rather than strict string matching."
    },
    "sandbox": [
+    {
+     "type": "quiz",
+     "question": "Why do traditional code retrieval benchmarks misclassify alternative implementations as negatives?",
+     "options": [
+      "They rely on exact token or AST string matching rather than functional semantic equivalence.",
+      "They only evaluate Python 2 codebases.",
+      "They execute all code inside a sandboxed browser.",
+      "They restrict embedding dimensions to 16 bits."
+     ],
+     "correctIndex": 0,
+     "explanation": "Strict string or rigid AST matching penalizes valid stylistic or algorithmic variations that achieve identical behavior."
+    },
     {
      "type": "snippet",
      "kind": "code",
      "language": "python",
-     "fileName": "evaluate_agent.py",
-     "code": "import boto3\n\nclient = boto3.client('bedrock-agentcore')\n\nresponse = client.create_evaluation_calibration_job(\n    EvaluatorModelId='anthropic.claude-opus-5.6',\n    DatasetSource='s3://my-agent-logs/calibration-set-v1.json',\n    HumanExpertAlignmentWeight=0.85\n)\n\nprint(f\"Calibration Job ID: {response['JobId']}\");",
-     "instructions": "Initialize an evaluation calibration job using the Bedrock AgentCore SDK."
-    },
-    {
-     "type": "quiz",
-     "question": "Why is calibration of LLM-as-a-judge evaluators critical for production agent systems?",
-     "options": [
-      "It reduces AWS billing costs by caching HTTP headers",
-      "It prevents evaluator drift and aligns automated scores with human expert ground truth",
-      "It automatically generates unit tests in Rust and TypeScript",
-      "It bypasses API rate limits during peak traffic hours"
-     ],
-     "correctIndex": 1,
-     "explanation": "Calibration ensures that LLM judges reliably match human expert evaluations, maintaining trust in automated agent regression testing."
+     "fileName": "eval_equivalence.py",
+     "code": "from hypothesis import given, strategies as st\n\n@given(st.lists(st.integers()))\ndef test_alternative_implementations(xs):\n    assert bubble_sort(xs) == quick_sort(xs)\n",
+     "instructions": "Verify functional equivalence using property-based testing instead of string comparison."
     }
    ],
    "share": {
-    "headline": "Calibrating our agent evaluation judges",
-    "tldr": "We can use Bedrock AgentCore to align our LLM evaluation judges with human SME ratings.",
+    "headline": "Fix your RAG evaluation harnesses",
+    "tldr": "Traditional code benchmarks penalize semantically equivalent implementations as false negatives.",
     "teamUses": [
-     "Export historical agent session logs from S3 into a Bedrock calibration dataset",
-     "Define SME ground truth scores for our core agent tasks",
-     "Incorporate calibrated judge metrics into our agent deployment gate"
+     "Review our internal code retrieval evaluation pipeline for strict string matching biases.",
+     "Incorporate property-based testing into model output validations."
     ],
-    "callToAction": "Want to set up our first human-calibrated evaluation dataset?"
+    "callToAction": null
    },
    "diagram": {
-    "title": "Judge Calibration",
-    "caption": "Human-in-the-loop alignment",
+    "title": "Retrieval Bias",
+    "caption": "How benchmarks misclassify valid code",
     "rows": [
      [
       {
-       "label": "Stored Sessions",
-       "sub": null,
+       "label": "Query Code",
+       "sub": "Function A",
        "tone": "neutral"
       },
       {
-       "label": "SME Ground Truth",
-       "sub": null,
+       "label": "Valid Alternate",
+       "sub": "Marked Negative!",
        "tone": "amber"
       },
       {
-       "label": "Calibrated Judge",
-       "sub": null,
+       "label": "True Match",
+       "sub": "Strict String Match",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/",
-   "sourceName": "aws.amazon.com"
+   "sourceUrl": "https://huggingface.co/papers/2612.33656",
+   "sourceName": "HF Daily Papers"
   }
  ]
 }
