@@ -1,231 +1,196 @@
 {
- "id": "briefing-2026-12-21",
- "date": "2026-12-21T00:00:00.000",
- "headline": "Self-Evolving AI, Thinking-Token RL, LiteRT Migration, and Muse 1.5",
+ "id": "briefing-2026-12-22",
+ "date": "2026-12-22T00:00:00.000",
+ "headline": "Claude 5.6 models, Vercel OIDC for CI, & Git 2.98 high-speed pushes",
  "audioUri": "today.mp3",
- "durationMs": 193920,
+ "durationMs": 135480,
  "keyTakeaways": [
-  "Enterprise agent architectures are standardizing on closed-loop self-evaluation and safety harnesses rather than raw prompt iteration.",
-  "Reinforcement learning with GRPO can slash reasoning tokens by over 40% while preserving multi-turn execution accuracy.",
-  "Edge deployment is shifting to LiteRT and compiled models, unlocking dedicated NPU inference for local agentic workflows."
+  "Claude Opus 5.6 and Sonnet 5.6 are now available, offering state-of-the-art benchmark performance and cost efficiency.",
+  "Vercel CI tasks can now authenticate directly against AWS, GCP, and Azure using short-lived OIDC tokens.",
+  "Git 2.98 significantly accelerates pushes into large repositories and improves performance for shared object stores."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Intro",
-   "text": "Welcome to NiHi A.I., your daily technical briefing for senior engineers orchestrating modern A.I. systems and multi-agent workflows. Today, we unpack Google's enterprise patterns for recursive self-evolving agents, deep-dive into reasoning efficiency via reinforcement learning on Gemma 4, examine the shift from TensorFlow Lite to LiteRT for edge workloads, and explore the arrival of Muse Glimmer 1.5 with expanded context and compact reasoning traces. Let us dive in."
+   "text": "Welcome to your daily NiHi A.I. briefing for senior software engineers using Claude Code, Cursor, and multi-agent workflows. Today we examine four critical technical updates, starting with the release of Claude Opus and Sonnet version five point six."
   },
   {
-   "startMs": 30192,
-   "title": "Self-Evolving Enterprise Agents",
-   "text": "Google's latest architecture notes break down recursive self-improving agents into practical enterprise patterns. Rather than giving models unrestrained runtime code mutation, these setups use dual-agent harness loops. An operational agent executes tasks within sandboxes, while a meta-agent inspects execution traces, test suites, and telemetry. If a change passes automated regression checks and policy gates, the meta-agent promotes the updated harness or tool definitions to the production registry. For senior engineers, this frames self-improving systems as automated continuous delivery pipelines with strict evaluation gates."
+   "startMs": 15360,
+   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card",
+   "text": "Anthropic has released Claude Opus five point six and Claude Sonnet five point six, which take the top spot on the Artificial Analysis Intelligence Index. Opus five point six scores sixty five while reducing cost per task by over fifty percent compared to previous market leaders. For full stack and backend engineers, this means higher reasoning fidelity for complex multi-file refactors in Claude Code and Cursor without a proportional spike in API costs."
   },
   {
-   "startMs": 68688,
-   "title": "RL-Driven Thinking Reductions",
-   "text": "In conversational analytics, long chain-of-thought traces introduce latency penalties that degrade user experience. Google applied Group Relative Policy Optimization, or G.R.P.O., on Gemma 4 thirty-one billion to optimize reasoning budgets for BigQuery workloads. By rewarding direct, verifiable SQL generation and penalizing redundant cognitive loops, they achieved a forty-four percent cut in mean thinking tokens and dropped multi-turn latency by twenty-six percent. This demonstrates that target fine-tuning can rein in over-thinking models without sacrificing task accuracy."
+   "startMs": 43992,
+   "title": "Vercel CI tasks can now access AWS, Google Cloud, and Azure with OIDC",
+   "text": "Vercel C I has added native support for OIDC authentication. Your C I tasks can now securely access AWS, Google Cloud, and Azure using short-lived tokens instead of static secrets. By tagging tasks with environment specific C I directives, your deployment pipelines eliminate hardcoded credentials entirely, drastically improving cloud security posture."
   },
   {
-   "startMs": 104328,
-   "title": "Edge Migration to LiteRT",
-   "text": "Google has formalized the upgrade path from TensorFlow Lite to LiteRT, tailoring the runtime for local language models and agentic subroutines on mobile and desktop. LiteRT introduces the CompiledModel A.P.I. and LiteRT-LM, decoupling execution from generic interpreter loops and delegating graph chunks directly to modern Neural Processing Units and mobile G.P.U.s via M.L. Drift. If your team embeds local validation or lightweight fallback models, migrating to LiteRT ensures lower memory footprints and accelerated inference without rewriting core pipelines."
+   "startMs": 66960,
+   "title": "Highlights from Git 2.98",
+   "text": "Git version two point nine eight has landed, bringing major performance improvements for large codebases. The release specifically speeds up pushes into massive repositories and optimizes object sharing through alternates. If your engineering team manages monolithic repositories or heavy asset stores, this upgrade noticeably reduces local C I wait times."
   },
   {
-   "startMs": 140832,
-   "title": "Muse Glimmer 1.5 on Gateways",
-   "text": "Meta's Muse Glimmer 1.5 is now appearing across routing gateways and local runtimes like Ollama. Clocking in at thirty billion parameters, it doubles down on compact reasoning traces and reduced tool call counts, while expanding context capacity up to one million tokens. Native multimodal handling covers both video and text inputs, making it an attractive open-weight baseline for agent teams seeking tight latency SLAs without ballooning token expenses."
+   "startMs": 88176,
+   "title": "Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation",
+   "text": "Amazon Bedrock AgentCore evaluation now supports dataset generation to calibrate LLM judges against human expert ratings. You can build calibration sets from stored agent sessions, capture subject matter expert ground truth scores, and version your evaluator models. This gives enterprise agent teams a rigorous regression test suite for prompt and harness changes."
   },
   {
-   "startMs": 168504,
+   "startMs": 110784,
    "title": "Takeaways",
-   "text": "To wrap up: prioritize closed-loop evaluation harnesses when designing autonomous workflows. Consider post-training reinforcement learning to prune verbose reasoning tokens in production systems. And evaluate LiteRT or Muse Glimmer 1.5 if you need fast, local agent capabilities with predictable budgets."
+   "text": "Key takeaways from today. Upgrade your models to Claude five point six for cheaper, deeper reasoning. Migrate your Vercel C I pipelines to OIDC to drop long-lived cloud keys. And roll out Git two point nine eight across your team to accelerate large repository workflows."
   },
   {
-   "startMs": 188064,
+   "startMs": 127656,
    "title": "Outro",
-   "text": "That is today's briefing from NiHi A.I. Run your benchmarks, harden your gates, and have a productive day."
+   "text": "That wraps up today's NiHi A.I. briefing. Review the sandbox snippets and quizzes in your dashboard, and let's ship some robust code today."
   }
  ],
  "items": [
   {
-   "id": "self-evolving-ai-enterprise-patterns",
-   "tag": "agentic",
-   "difficulty": "advanced",
-   "readMinutes": 4,
-   "title": "Self-Evolving AI in Practice: Six Enterprise Patterns",
-   "tldr": "Google details production architectures for recursive self-improving agents using closed-loop evaluation loops and safety harnesses. The patterns decouple execution telemetry from model harness updates, enforcing automated verification before promoting changes.",
-   "whyItMatters": "Prevents agent drift and brittle prompt modifications by treating agent toolkits and harness prompts as governed software artifacts validated by CI-style eval suites.",
-   "whyItMattersByRole": {
-    "backend": "Provides architectural blueprints for sandboxing dynamic agent tool generation with ephemeral execution environments.",
-    "staff": "Establishes policy gates and compliance guardrails required before deploying autonomous optimization agents in production."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "claudeMd",
-     "language": "markdown",
-     "fileName": "CLAUDE.md",
-     "code": "## Self-Improving Harness Rules\n- Any automated modification to tool schemas or prompt templates must run against `/evals/regression_suite.py`.\n- Changes failing accuracy (> 0.95), latency budgets, or safety assertions must revert immediately.\n- Never allow runtime in-memory monkeypatching; all harness mutations must land via version-controlled PRs.",
-     "instructions": "Enforce a closed-loop eval requirement before updating agent tool definitions in repository rules."
-    },
-    {
-     "type": "quiz",
-     "question": "What is the primary architectural requirement for safe recursive self-improvement in enterprise agent workflows?",
-     "options": [
-      "Unrestricted shell access to production environments",
-      "Closed-loop evaluation gates and isolated candidate staging",
-      "Continuous retraining of base foundation model weights",
-      "Direct end-user approval on every individual tool invocation"
-     ],
-     "correctIndex": 1,
-     "explanation": "Closed-loop evaluation harnesses decouple experimental updates from production traffic, testing mutated prompts and tools in isolated environments before deployment."
-    }
-   ],
-   "share": {
-    "headline": "Engineering Closed-Loop Governance for Self-Improving Agents",
-    "tldr": "Enterprise recursive agent architectures must mirror CI/CD pipelines with deterministic test suites instead of open-ended runtime execution.",
-    "teamUses": [
-     "Wrap custom Claude Code or Cursor tools in deterministic unit tests before allowing automated updates.",
-     "Implement staging sandboxes where meta-agents benchmark new agent prompts against fixed historical queries."
-    ],
-    "callToAction": "Pair with platform engineering to build an automated regression harness for agentic tools."
-   },
-   "diagram": {
-    "title": "Dual Harness Loop",
-    "caption": "Continuous evaluation cycle for governed agent evolution",
-    "rows": [
-     [
-      {
-       "label": "Production Agent",
-       "sub": "Serves user tasks",
-       "tone": "neutral"
-      },
-      {
-       "label": "Execution Logs",
-       "sub": "Traces & failure states",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Meta Analyzer",
-       "sub": "Synthesizes harness diff",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "Eval Gate Suite",
-       "sub": "Runs regression tests",
-       "tone": "violet"
-      },
-      {
-       "label": "Deploy Registry",
-       "sub": "Promotes valid config",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/",
-   "sourceName": "developers.googleblog.com"
-  },
-  {
-   "id": "rl-thinking-reduction-gemma4",
-   "tag": "perf",
+   "id": "claude-5-6-release",
+   "tag": "modelRelease",
    "difficulty": "intermediate",
    "readMinutes": 3,
-   "title": "Thinking Less, Answering Faster: RL Fine-Tuning with GRPO",
-   "tldr": "Google applied Group Relative Policy Optimization to Gemma 4 31B, cutting mean thinking tokens by 44.4% and multi-turn latency by 26.4%. The model maintained high execution accuracy on BigQuery analytics while significantly pruning redundant reasoning steps.",
-   "whyItMatters": "Demonstrates that reasoning models can be systematically aligned to emit concise, high-throughput outputs, solving the latency and cost overheads of verbose chain-of-thought traces.",
+   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card",
+   "tldr": "Anthropic's 5.6 models set new benchmark highs on the Artificial Analysis Intelligence Index while cutting cost per task by over half. Claude Opus 5.6 reaches an intelligence index score of 65, outperforming previous models with significantly improved multi-step reasoning.",
+   "whyItMatters": "Lower per-task costs combined with higher reasoning fidelity makes fully autonomous multi-file agentic loops economically viable for daily production tasks.",
    "whyItMattersByRole": {
-    "backend": "Dramatically reduces token consumption and response latency on domain-specific analytical APIs.",
-    "fullstack": "Improves perceived UI responsiveness for interactive data exploration chatbots."
+    "fullstack": "Handles complex cross-service type adjustments and API contract migrations with far fewer hallucinations.",
+    "backend": "Improves correctness when generating intricate SQL migration scripts and distributed state machines."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "code",
-     "language": "python",
-     "fileName": "reward_fn.py",
-     "code": "def analytical_reward(generated_sql: str, ground_truth_sql: str, token_count: int) -> float:\n    # Verify semantic match or execution parity\n    is_valid = execute_dry_run(generated_sql) and match_results(generated_sql, ground_truth_sql)\n    if not is_valid:\n        return -1.0\n    # Length penalty to prune excessive chain-of-thought\n    length_penalty = 0.001 * max(0, token_count - 250)\n    return 1.0 - length_penalty",
-     "instructions": "Example reward calculation rewarding execution correctness while penalizing token length."
+     "language": "typescript",
+     "fileName": "anthropic.config.ts",
+     "code": "import Anthropic from '@anthropic-ai/sdk';\n\nconst anthropic = new Anthropic();\n\nconst response = await anthropic.messages.create({\n  model: 'claude-opus-5.6',\n  max_tokens: 4096,\n  messages: [{ role: 'user', content: 'Refactor this monolith module into clean microservices.' }],\n});\n\nconsole.log(response.content);",
+     "instructions": "Configure your SDK client to target the 5.6 model generation."
     },
     {
      "type": "quiz",
-     "question": "Why is GRPO advantageous for fine-tuning reasoning models compared to standard PPO?",
+     "question": "What primary architectural advantage do the Claude 5.6 models offer over previous generations according to benchmark evaluations?",
      "options": [
-      "It completely bypasses the need for an external reward model or baseline critic",
-      "It eliminates the need for training dataset labels entirely",
-      "It only functions on quantized edge microcontrollers",
-      "It increases thinking tokens to maximum context length"
+      "Higher context window limits up to 10 million tokens",
+      "Higher intelligence index scores at less than half the cost per task",
+      "Native execution of arbitrary shell scripts inside the transformer layers",
+      "Zero latency inference via local browser WebAssembly runtimes"
      ],
-     "correctIndex": 0,
-     "explanation": "GRPO normalizes rewards across a group of sampled completions for each prompt, removing the need for a separate critic model network and reducing memory overhead."
+     "correctIndex": 1,
+     "explanation": "Claude Opus 5.6 takes the top spot on the Intelligence Index while slashing cost per task by more than half."
     }
    ],
    "share": {
-    "headline": "Pruning Chain-of-Thought Verbosity with Reinforcement Learning",
-    "tldr": "Fine-tuning with GRPO reduces thinking tokens by over 40% while preserving analytical accuracy.",
+    "headline": "Upgrading our agent runtime to Claude 5.6",
+    "tldr": "Claude 5.6 delivers higher reasoning scores at half the cost per task, perfect for our multi-agent pipelines.",
     "teamUses": [
-     "Audit internal agent traces to identify workflows weighed down by redundant reasoning steps.",
-     "Explore GRPO or preference tuning on internal domain datasets to compress response latency."
+     "Update our default Cursor and Claude Code model configurations to use opus-5.6",
+     "Benchmark our automated refactoring test suite against the new sonnet-5.6 model",
+     "Review cost projections now that token efficiency has doubled"
     ],
-    "callToAction": "Let's benchmark our text-to-SQL agent prompt latency and test concise reasoning constraints."
+    "callToAction": "Want to pair on benchmarking 5.6 against our current test harness?"
    },
    "diagram": {
-    "title": "GRPO Optimization Flow",
-    "caption": "Reward group normalization prunes verbose token traces",
+    "title": "5.6 Model Tiers",
+    "caption": "Comparison of throughput and reasoning index",
     "rows": [
      [
       {
-       "label": "Input Prompt",
-       "sub": "Analytical schema & goal",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Sample N Outputs",
-       "sub": "Varying trace lengths",
+       "label": "Sonnet 5.6",
+       "sub": "Fast & Efficient",
        "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Evaluate Accuracy",
-       "sub": "Execution validation",
-       "tone": "emerald"
       },
       {
-       "label": "Length Penalty",
-       "sub": "Penalize excess tokens",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "Policy Gradient",
-       "sub": "Update Gemma weights",
-       "tone": "violet"
+       "label": "Opus 5.6",
+       "sub": "Max Intelligence (65)",
+       "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
-   "sourceName": "developers.googleblog.com"
+   "sourceUrl": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+   "sourceName": "claude.com"
   },
   {
-   "id": "migrating-tflite-to-litert",
+   "id": "vercel-ci-oidc",
    "tag": "perf",
    "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "Upgrading TensorFlow Lite to LiteRT for Local Edge AI",
-   "tldr": "Google rebranded and rearchitected TFLite into LiteRT, introducing the CompiledModel API and LiteRT-LM for generative edge models. It unlocks direct NPU delegation and faster GPU inference via ML Drift while maintaining backward compatibility with Interpreter code.",
-   "whyItMatters": "Enables edge applications and client-side agent runtimes to execute small models locally with lower memory overhead and hardware-accelerated latency.",
+   "readMinutes": 2,
+   "title": "Vercel CI tasks can now access AWS, Google Cloud, and Azure with OIDC",
+   "tldr": "Vercel CI tasks can authenticate directly with major cloud providers using short-lived OIDC tokens. Tagging tasks eliminates the need to store static cloud access keys as persistent CI secrets.",
+   "whyItMatters": "Removes the security liability of long-lived cloud credentials sitting in repository environment variables, adhering strictly to zero-trust principles.",
    "whyItMattersByRole": {
-    "mobile": "Replaces legacy GPU delegate bindings with optimized NPU pathways and smaller binary footprints.",
-    "fullstack": "Allows offloading input validation and small classification tasks from cloud API calls to edge devices."
+    "backend": "Allows automated deployment scripts and database migrations to assume cloud IAM roles securely without hardcoded secrets."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "config",
+     "language": "json",
+     "fileName": "vercel.json",
+     "code": "{\n  \"ci\": {\n    \"tasks\": {\n      \"deploy-infra\": {\n        \"command\": \"terraform apply -auto-approve\",\n        \"tags\": [\"ci:oidc:aws\"]\n      }\n    }\n  }\n}",
+     "instructions": "Configure a Vercel CI task to use an OIDC token for AWS authentication."
+    },
+    {
+     "type": "quiz",
+     "question": "What security benefit does Vercel CI OIDC integration provide over traditional CI secrets?",
+     "options": [
+      "It encrypts your git commit history using quantum keys",
+      "It replaces long-lived static access keys with short-lived dynamic tokens",
+      "It prevents developers from running unauthorized shell commands",
+      "It automatically rotates database passwords every 10 seconds"
+     ],
+     "correctIndex": 1,
+     "explanation": "OIDC eliminates static access keys by exchanging identity tokens for short-lived credentials right before task execution."
+    }
+   ],
+   "share": {
+    "headline": "Eliminating static AWS keys in Vercel CI",
+    "tldr": "We can now use OIDC tags in Vercel CI to securely assume cloud IAM roles without storing secrets.",
+    "teamUses": [
+     "Audit our current Vercel CI environment secrets and identify AWS/GCP keys to remove",
+     "Add ci:oidc:aws tags to our infrastructure deployment tasks",
+     "Verify IAM trust policies in AWS to accept Vercel's OIDC issuer"
+    ],
+    "callToAction": "Let's migrate our staging deployment pipeline to OIDC this afternoon."
+   },
+   "diagram": {
+    "title": "OIDC Auth Flow",
+    "caption": "Token exchange mechanism",
+    "rows": [
+     [
+      {
+       "label": "Vercel CI Task",
+       "sub": "tag: ci:oidc:aws",
+       "tone": "neutral"
+      },
+      {
+       "label": "OIDC Exchange",
+       "sub": "Short-lived token",
+       "tone": "blue"
+      },
+      {
+       "label": "Cloud IAM",
+       "sub": "AWS / GCP / Azure",
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://vercel.com/changelog/vercel-ci-tasks-can-now-access-aws-google-cloud-and-azure-with-oidc",
+   "sourceName": "vercel.com"
+  },
+  {
+   "id": "git-2-98-highlights",
+   "tag": "perf",
+   "difficulty": "beginner",
+   "readMinutes": 2,
+   "title": "Highlights from Git 2.98",
+   "tldr": "Git 2.98 introduces optimizations that speed up pushes into large repositories and improve object sharing via alternates. These improvements prepare the core toolchain for upcoming Git 3.0 standards.",
+   "whyItMatters": "Large enterprise repositories often suffer from slow network bottlenecks during pushes; this release directly targets write-performance bottlenecks.",
+   "whyItMattersByRole": {
+    "fullstack": "Speeds up routine git push cycles when working in large monorepos containing frontend and backend services."
    },
    "sandbox": [
     {
@@ -233,143 +198,121 @@
      "kind": "cli",
      "language": "bash",
      "fileName": "terminal",
-     "code": "pip install litert\npython -c \"import litert; print(litert.__version__)\"",
-     "instructions": "Install the modern LiteRT Python runtime and verify installation."
+     "code": "git --version\ngit config --global pack.windowMemory 100m\ngit config --global pack.packSizeLimit 2g",
+     "instructions": "Verify your git version and configure pack window memory for optimal large repo performance."
     },
     {
      "type": "quiz",
-     "question": "What is the primary benefit of migrating from the legacy TFLite Interpreter to LiteRT's CompiledModel API?",
+     "question": "What specific workflow performance does Git 2.98 primarily improve?",
      "options": [
-      "It removes cross-platform support in favor of server-only execution",
-      "It compiles execution subgraphs tailored directly for NPU and GPU acceleration",
-      "It requires re-training models exclusively in Jax",
-      "It enforces cloud authentication for every model forward pass"
+      "Local branch creation and deletion speed",
+      "Pushes into large repositories and object sharing through alternates",
+      "Automatic merge conflict resolution using local LLMs",
+      "SSH key generation speed for post-quantum algorithms"
      ],
      "correctIndex": 1,
-     "explanation": "The CompiledModel API pre-compiles and optimizes computational graphs specifically for target device accelerators (NPUs/GPUs) instead of interpreting generic ops on the CPU."
+     "explanation": "Git 2.98 specifically focuses on speeding up pushes into large repositories and optimizing object sharing through alternates."
     }
    ],
    "share": {
-    "headline": "Upgrading Edge AI from TFLite to LiteRT",
-    "tldr": "LiteRT accelerates local inference through direct NPU compilation and optimized GenAI model support.",
+    "headline": "Adopting Git 2.98 for monorepo push speedups",
+    "tldr": "Git 2.98 drastically improves push performance in large repositories.",
     "teamUses": [
-     "Evaluate local on-device SLMs for client-side privacy filtering before passing data to cloud LLMs.",
-     "Audit mobile apps using legacy TFLite delegates and migrate to LiteRT's CompiledModel."
+     "Upgrade our developer workstations and CI runners to Git 2.98",
+     "Tune global pack configuration settings to leverage the new performance improvements",
+     "Measure push duration deltas on our main repository"
     ],
-    "callToAction": "Let's benchmark LiteRT on our mobile client prototypes against our existing API roundtrips."
+    "callToAction": null
    },
    "diagram": {
-    "title": "LiteRT Runtime Stack",
-    "caption": "Hardware delegation path in LiteRT",
+    "title": "Git 2.98 Upgrades",
+    "caption": "Core performance enhancements",
     "rows": [
      [
       {
-       "label": "Client Application",
-       "sub": "LiteRT-LM / CompiledModel",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "LiteRT Core",
-       "sub": "Graph partitioning & cache",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "NPU Accelerator",
-       "sub": "Hardware-native ops",
+       "label": "Large Repos",
+       "sub": "Faster push times",
        "tone": "emerald"
       },
       {
-       "label": "ML Drift GPU",
-       "sub": "Optimized shaders",
-       "tone": "violet"
+       "label": "Alternates",
+       "sub": "Optimized sharing",
+       "tone": "blue"
       }
      ]
     ]
    },
-   "sourceUrl": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/",
-   "sourceName": "developers.googleblog.com"
+   "sourceUrl": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+   "sourceName": "blog.github.com"
   },
   {
-   "id": "muse-glimmer-15-ai-gateway",
-   "tag": "modelRelease",
-   "difficulty": "intermediate",
+   "id": "bedrock-agentcore-evaluation",
+   "tag": "evals",
+   "difficulty": "advanced",
    "readMinutes": 3,
-   "title": "Muse Glimmer 1.5 Available with 1M Context Window",
-   "tldr": "Meta released Muse Glimmer 1.5, a 30B dense model optimized for multi-step agent tasks with shorter reasoning traces and fewer tool calls. Context length expands to 1M tokens, accompanied by native video input support and gateway availability.",
-   "whyItMatters": "Provides a high-efficiency 30B open-weight tier model capable of handling long multi-turn agent histories without ballooning token latency or API fees.",
+   "title": "Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation",
+   "tldr": "Amazon Bedrock AgentCore now enables dataset generation to align LLM-as-a-judge evaluators with human expert ratings. Teams can build calibration sets from stored sessions and version their evaluators against ground truth standards.",
+   "whyItMatters": "Uncalibrated LLM judges drift and produce noisy evaluation scores, making it risky to automate prompt and agent harness changes without human-verified baselines.",
    "whyItMattersByRole": {
-    "fullstack": "Enables cost-effective routing of complex tool-calling agents through unified gateways.",
-    "backend": "Reduces multi-step agent loop durations by cutting unnecessary exploratory tool calls."
+    "backend": "Provides reproducible evaluation pipelines that integrate cleanly into backend CI/CD gates for agentic systems."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "code",
-     "language": "typescript",
-     "fileName": "gateway-client.ts",
-     "code": "import OpenAI from 'openai';\n\nconst client = new OpenAI({\n  apiKey: process.env.AI_GATEWAY_TOKEN,\n  baseURL: 'https://gateway.ai.cloudflare.com/v1/ACCOUNT/GATEWAY/openai',\n});\n\nconst response = await client.chat.completions.create({\n  model: 'meta/muse-glimmer-1.5',\n  messages: [{ role: 'user', content: 'Analyze this trace for memory leaks.' }],\n  max_tokens: 1024,\n});\n\nconsole.log(response.choices[0].message.content);",
-     "instructions": "Invoke Muse Glimmer 1.5 via standard OpenAI-compatible gateway endpoints."
+     "language": "python",
+     "fileName": "evaluate_agent.py",
+     "code": "import boto3\n\nclient = boto3.client('bedrock-agentcore')\n\nresponse = client.create_evaluation_calibration_job(\n    EvaluatorModelId='anthropic.claude-opus-5.6',\n    DatasetSource='s3://my-agent-logs/calibration-set-v1.json',\n    HumanExpertAlignmentWeight=0.85\n)\n\nprint(f\"Calibration Job ID: {response['JobId']}\");",
+     "instructions": "Initialize an evaluation calibration job using the Bedrock AgentCore SDK."
     },
     {
      "type": "quiz",
-     "question": "What is a standout operational characteristic of Muse Glimmer 1.5 for agent systems?",
+     "question": "Why is calibration of LLM-as-a-judge evaluators critical for production agent systems?",
      "options": [
-      "It generates unlimited verbose reasoning traces for simple prompts",
-      "It reduces tool invocation count and emits shorter reasoning traces",
-      "It deprecates vision and multimodal processing completely",
-      "It limits maximum context window to 8k tokens"
+      "It reduces AWS billing costs by caching HTTP headers",
+      "It prevents evaluator drift and aligns automated scores with human expert ground truth",
+      "It automatically generates unit tests in Rust and TypeScript",
+      "It bypasses API rate limits during peak traffic hours"
      ],
      "correctIndex": 1,
-     "explanation": "Muse Glimmer 1.5 is specifically tuned to accomplish tasks with fewer, more decisive tool calls and tighter reasoning traces, reducing latency."
+     "explanation": "Calibration ensures that LLM judges reliably match human expert evaluations, maintaining trust in automated agent regression testing."
     }
    ],
    "share": {
-    "headline": "Evaluating Muse Glimmer 1.5 for Agent Workflows",
-    "tldr": "Meta's 30B model pairs a 1M token context window with compact reasoning traces and native video support.",
+    "headline": "Calibrating our agent evaluation judges",
+    "tldr": "We can use Bedrock AgentCore to align our LLM evaluation judges with human SME ratings.",
     "teamUses": [
-     "Test as an intermediate reasoning layer in our agent orchestrator to reduce Claude 3.5 Sonnet costs.",
-     "Leverage the 1M token window for ingesting large repository architectures during PR reviews."
+     "Export historical agent session logs from S3 into a Bedrock calibration dataset",
+     "Define SME ground truth scores for our core agent tasks",
+     "Incorporate calibrated judge metrics into our agent deployment gate"
     ],
-    "callToAction": "Run a test suite comparing Glimmer 1.5 against our current routing tier on standard tool-call evals."
+    "callToAction": "Want to set up our first human-calibrated evaluation dataset?"
    },
    "diagram": {
-    "title": "Agent Routing Layer",
-    "caption": "Gateway delegation using Glimmer 1.5",
+    "title": "Judge Calibration",
+    "caption": "Human-in-the-loop alignment",
     "rows": [
      [
       {
-       "label": "Incoming Task",
-       "sub": "Codebase audit / Tool loop",
+       "label": "Stored Sessions",
+       "sub": null,
        "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "AI Gateway",
-       "sub": "Evaluates task complexity",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Muse Glimmer 1.5",
-       "sub": "Dense 30B / 1M Context",
-       "tone": "emerald"
       },
       {
-       "label": "Frontier Model",
-       "sub": "High-complexity tasks",
-       "tone": "violet"
+       "label": "SME Ground Truth",
+       "sub": null,
+       "tone": "amber"
+      },
+      {
+       "label": "Calibrated Judge",
+       "sub": null,
+       "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://vercel.com/changelog/muse-glimmer-1-5-now-available-on-ai-gateway",
-   "sourceName": "vercel.com"
+   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/",
+   "sourceName": "aws.amazon.com"
   }
  ]
 }

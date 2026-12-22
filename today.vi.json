@@ -1,231 +1,196 @@
 {
- "id": "briefing-2026-12-21-vi",
- "date": "2026-12-21T00:00:00.000",
- "headline": "AI Tự Tiến Hóa, RL Tối Ưu Thinking-Token, Di Trú LiteRT, và Muse 1.5",
+ "id": "briefing-2026-12-22-vi",
+ "date": "2026-12-22T00:00:00.000",
+ "headline": "Các model Claude 5.6, Vercel OIDC cho CI & Git 2.98 tăng tốc push",
  "audioUri": "today.vi.mp3",
- "durationMs": 180880,
+ "durationMs": 127440,
  "keyTakeaways": [
-  "Kiến trúc agent doanh nghiệp đang chuẩn hóa theo hướng tự đánh giá khép kín (closed-loop self-evaluation) và safety harness thay vì lặp prompt thủ công.",
-  "Reinforcement learning với GRPO có thể cắt giảm hơn 40% reasoning token mà vẫn duy trì độ chính xác khi thực thi multi-turn.",
-  "Triển khai tại edge đang chuyển dịch sang LiteRT và compiled model, khai phóng khả năng inference trên NPU chuyên dụng cho các agentic workflow chạy local."
+  "Claude Opus 5.6 và Sonnet 5.6 đã chính thức ra mắt, mang lại hiệu năng benchmark SOTA cùng chi phí tối ưu hơn.",
+  "Các task Vercel CI giờ đây có thể xác thực trực tiếp với AWS, GCP và Azure bằng short-lived OIDC token.",
+  "Git 2.98 tăng tốc đáng kể thao tác push vào các repository lớn và cải thiện hiệu năng cho các object store dùng chung."
  ],
  "transcript": [
   {
    "startMs": 0,
-   "title": "Intro",
-   "text": "Chào mừng đến với NiHi A.I., bản tin kỹ thuật hằng ngày dành cho các senior engineer phụ trách điều phối hệ thống AI hiện đại và multi-agent workflow. Hôm nay, chúng ta sẽ bóc tách các enterprise pattern của Google dành cho agent đệ quy tự tiến hóa, đào sâu vào hiệu quả suy luận thông qua reinforcement learning trên Gemma 4, phân tích bước chuyển dịch từ TensorFlow Lite sang LiteRT cho các tác vụ edge, và khám phá sự xuất hiện của Muse Glimmer 1.5 với context mở rộng cùng reasoning trace tinh gọn. Hãy cùng bắt đầu."
+   "title": "Giới thiệu",
+   "text": "Chào mừng bạn đến với bản tin NiHi A.I. hàng ngày dành cho senior software engineer đang dùng Claude Code, Cursor và workflow multi-agent. Hôm nay chúng ta sẽ điểm qua bốn cập nhật kỹ thuật quan trọng, mở đầu với bản phát hành Claude Opus và Sonnet 5.6."
   },
   {
-   "startMs": 28460,
-   "title": "Agent Doanh Nghiệp Tự Tiến Hóa",
-   "text": "Tài liệu kiến trúc mới nhất của Google phân tích các agent đệ quy tự cải thiện thành những pattern thực tế cho doanh nghiệp. Thay vì cho phép model tùy tiện sửa code lúc runtime, các thiết lập này dùng vòng lặp harness hai agent. Một agent vận hành sẽ thực thi tác vụ trong sandbox, trong khi một meta-agent sẽ kiểm tra execution trace, test suite và telemetry. Nếu thay đổi vượt qua các bước kiểm tra hồi quy tự động và policy gate, meta-agent sẽ đưa harness hoặc định nghĩa tool đã cập nhật lên production registry. Với các senior engineer, mô hình này biến các hệ thống tự cải thiện thành các pipeline CI/CD tự động đi kèm evaluation gate nghiêm ngặt."
+   "startMs": 14150,
+   "title": "System Card của Claude Opus 5.6 và Claude Sonnet 5.6",
+   "text": "Anthropic vừa ra mắt Claude Opus 5.6 và Claude Sonnet 5.6, vươn lên dẫn đầu bảng xếp hạng Artificial Analysis Intelligence Index. Opus 5.6 đạt 65 điểm đồng thời giảm hơn 50% chi phí trên mỗi task so với các model dẫn đầu thị trường trước đây. Với fullstack và backend engineer, điều này đồng nghĩa với độ chính xác reasoning cao hơn khi refactor nhiều file phức tạp trong Claude Code và Cursor mà không làm tăng vọt chi phí API."
   },
   {
-   "startMs": 62530,
-   "title": "Giảm Thinking Token Bằng RL",
-   "text": "Trong phân tích dạng hội thoại, các chuỗi chain-of-thought quá dài sẽ làm tăng latency và giảm trải nghiệm người dùng. Google đã áp dụng Group Relative Policy Optimization (G.R.P.O.) trên Gemma 4 31B để tối ưu reasoning budget cho các tác vụ BigQuery. Bằng cách reward việc sinh SQL trực tiếp, có thể kiểm chứng và penalize các vòng lặp suy luận thừa thãi, họ đã cắt giảm 44% lượng thinking token trung bình và giảm multi-turn latency tới 26%. Điều này chứng minh rằng fine-tuning có chủ đích có thể kiềm chế tình trạng suy nghĩ lan man của model mà không làm giảm độ chính xác của tác vụ."
+   "startMs": 39580,
+   "title": "Các task Vercel CI giờ đã có thể truy cập AWS, Google Cloud và Azure qua OIDC",
+   "text": "Vercel CI đã hỗ trợ native cơ chế xác thực OIDC. Các CI task của bạn giờ đây có thể truy cập an toàn vào AWS, Google Cloud và Azure bằng short-lived token thay vì static secret. Bằng cách gắn tag cho task với directive CI theo từng môi trường, deployment pipeline sẽ loại bỏ hoàn toàn credential bị hardcode, cải thiện đáng kể security posture trên cloud."
   },
   {
-   "startMs": 96120,
-   "title": "Di Trú Edge Sang LiteRT",
-   "text": "Google đã chính thức hóa lộ trình nâng cấp từ TensorFlow Lite lên LiteRT, tinh chỉnh runtime cho các language model chạy local và agentic subroutine trên mobile lẫn desktop. LiteRT giới thiệu CompiledModel A.P.I. và LiteRT-LM, tách rời việc thực thi khỏi generic interpreter loop và ủy quyền trực tiếp các phần của graph cho Neural Processing Unit hiện đại và mobile G.P.U. thông qua M.L. Drift. Nếu team của bạn đang nhúng các tác vụ validation local hoặc model fallback gọn nhẹ, việc di trú sang LiteRT sẽ đảm bảo memory footprint thấp hơn và tăng tốc inference mà không cần viết lại core pipeline."
+   "startMs": 60850,
+   "title": "Điểm nhấn trên Git 2.98",
+   "text": "Git 2.98 vừa ra mắt, mang lại nhiều cải tiến hiệu năng lớn cho các codebase đồ sộ. Bản phát hành này tối ưu rõ rệt tốc độ push vào các repo dung lượng lớn và tối ưu hóa việc chia sẻ object thông qua alternates. Nếu team kỹ thuật của bạn đang quản lý monorepo hoặc kho asset nặng, bản nâng cấp này sẽ giúp giảm đáng kể thời gian chờ CI ở local."
   },
   {
-   "startMs": 130270,
-   "title": "Muse Glimmer 1.5 Trên Các Gateway",
-   "text": "Muse Glimmer 1.5 của Meta hiện đã bắt đầu có mặt trên các routing gateway và local runtime như Ollama. Với quy mô 30 tỷ tham số, model tập trung tối ưu reasoning trace tinh gọn và giảm số lượng tool call, đồng thời mở rộng context window lên tới 1 triệu token. Khả năng xử lý multimodal native hỗ trợ cả đầu vào video lẫn text, biến nó thành một baseline open-weight hấp dẫn cho các team phát triển agent cần SLA latency chặt chẽ mà không làm đội chi phí token."
+   "startMs": 79160,
+   "title": "Calibrate LLM judge với chuyên gia thông qua tính năng tạo dataset trong Amazon Bedrock AgentCore evaluation",
+   "text": "Amazon Bedrock AgentCore evaluation hiện đã hỗ trợ sinh dataset để calibrate các LLM judge theo đánh giá của chuyên gia. Bạn có thể dựng các bộ calibration set từ session đã lưu của agent, ghi nhận điểm ground truth từ chuyên gia nghiệp vụ (SME), và quản lý version cho các model evaluator. Nhờ đó, các team enterprise phát triển agent có được bộ regression test suite chuẩn chỉnh cho mỗi lần thay đổi prompt hay harness."
   },
   {
-   "startMs": 156340,
-   "title": "Điểm Cần Nhớ",
-   "text": "Tóm lại: hãy ưu tiên các closed-loop evaluation harness khi thiết kế workflow tự trị. Cân nhắc áp dụng post-training reinforcement learning để cắt tỉa các reasoning token rườm rà trong hệ thống production. Và hãy đánh giá LiteRT hoặc Muse Glimmer 1.5 nếu bạn cần năng lực agent chạy local, tốc độ nhanh với ngân sách dự đoán được."
+   "startMs": 102190,
+   "title": "Tổng kết",
+   "text": "Tóm tắt các điểm chính hôm nay: Hãy nâng cấp model lên Claude 5.6 để có khả năng reasoning sâu hơn với chi phí rẻ hơn; Migrate pipeline Vercel CI sang OIDC để bỏ hẳn cloud key dài hạn; Và rollout Git 2.98 cho cả team nhằm tăng tốc workflow trên các repo lớn."
   },
   {
-   "startMs": 173930,
-   "title": "Outro",
-   "text": "Bản tin hôm nay từ NiHi A.I. đến đây là hết. Hãy chạy benchmark, siết chặt các gate kiểm định, và chúc các bạn một ngày làm việc hiệu quả."
+   "startMs": 118810,
+   "title": "Lời kết",
+   "text": "Đó là toàn bộ bản tin NiHi A.I. hôm nay. Hãy xem qua các snippet trong sandbox và làm quiz trên dashboard nhé. Chúc anh em ship code mượt mà hôm nay!"
   }
  ],
  "items": [
   {
-   "id": "self-evolving-ai-enterprise-patterns",
-   "tag": "agentic",
-   "difficulty": "advanced",
-   "readMinutes": 4,
-   "title": "AI Tự Tiến Hóa Trong Thực Tế: Sáu Enterprise Pattern",
-   "tldr": "Google chi tiết hóa kiến trúc production cho agent đệ quy tự cải thiện bằng cách sử dụng vòng lặp đánh giá khép kín và safety harness. Các pattern này tách biệt execution telemetry khỏi việc cập nhật harness của model, bắt buộc phải qua bước xác minh tự động trước khi promote thay đổi.",
-   "whyItMatters": "Ngăn chặn tình trạng agent drift và các sửa đổi prompt thiếu ổn định bằng cách quản lý bộ công cụ cùng harness prompt của agent như các software artifact có quản trị, được kiểm chứng qua eval suite kiểu CI.",
-   "whyItMattersByRole": {
-    "backend": "Cung cấp blueprint kiến trúc để sandbox việc sinh tool động của agent trong môi trường thực thi ngắn hạn (ephemeral).",
-    "staff": "Thiết lập các policy gate và guardrail tuân thủ cần thiết trước khi triển khai các agent tối ưu hóa tự trị lên production."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "claudeMd",
-     "language": "markdown",
-     "fileName": "CLAUDE.md",
-     "code": "## Self-Improving Harness Rules\n- Any automated modification to tool schemas or prompt templates must run against `/evals/regression_suite.py`.\n- Changes failing accuracy (> 0.95), latency budgets, or safety assertions must revert immediately.\n- Never allow runtime in-memory monkeypatching; all harness mutations must land via version-controlled PRs.",
-     "instructions": "Bắt buộc điều kiện eval khép kín trước khi cập nhật định nghĩa tool của agent trong repo rule."
-    },
-    {
-     "type": "quiz",
-     "question": "Yêu cầu kiến trúc tiên quyết nào đảm bảo việc đệ quy tự cải thiện an toàn trong workflow agent doanh nghiệp?",
-     "options": [
-      "Cấp quyền truy cập shell không giới hạn vào môi trường production",
-      "Các evaluation gate khép kín và môi trường staging ứng viên biệt lập",
-      "Retrain liên tục weight của base foundation model",
-      "End-user phải phê duyệt trực tiếp trên từng lệnh gọi tool riêng lẻ"
-     ],
-     "correctIndex": 1,
-     "explanation": "Evaluation harness khép kín tách rời các cập nhật thử nghiệm khỏi traffic production, kiểm thử prompt và tool đã biến đổi trong môi trường cô lập trước khi deploy."
-    }
-   ],
-   "share": {
-    "headline": "Xây Dựng Cơ Chế Quản Trị Khép Kín Cho Agent Tự Cải Thiện",
-    "tldr": "Kiến trúc agent đệ quy trong doanh nghiệp phải mô phỏng lại CI/CD pipeline với deterministic test suite thay vì chạy runtime không kiểm soát.",
-    "teamUses": [
-     "Bọc các tool Claude Code hoặc Cursor tùy biến trong unit test có tính deterministic trước khi cho phép cập nhật tự động.",
-     "Triển khai sandbox staging nơi meta-agent có thể benchmark prompt mới của agent dựa trên tập query lịch sử cố định."
-    ],
-    "callToAction": "Hãy phối hợp với platform engineering để xây dựng regression harness tự động cho các tool của agent."
-   },
-   "diagram": {
-    "title": "Vòng Lặp Dual Harness",
-    "caption": "Chu kỳ đánh giá liên tục phục vụ quá trình tiến hóa có kiểm soát của agent",
-    "rows": [
-     [
-      {
-       "label": "Production Agent",
-       "sub": "Xử lý task người dùng",
-       "tone": "neutral"
-      },
-      {
-       "label": "Execution Log",
-       "sub": "Trace & trạng thái lỗi",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Meta Analyzer",
-       "sub": "Tổng hợp diff của harness",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "Eval Gate Suite",
-       "sub": "Chạy regression test",
-       "tone": "violet"
-      },
-      {
-       "label": "Deploy Registry",
-       "sub": "Promote config hợp lệ",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/",
-   "sourceName": "developers.googleblog.com"
-  },
-  {
-   "id": "rl-thinking-reduction-gemma4",
-   "tag": "perf",
+   "id": "claude-5-6-release",
+   "tag": "modelRelease",
    "difficulty": "intermediate",
    "readMinutes": 3,
-   "title": "Nghĩ Ít Hơn, Phản Hồi Nhanh Hơn: Fine-Tuning RL Với GRPO",
-   "tldr": "Google đã áp dụng Group Relative Policy Optimization lên Gemma 4 31B, cắt giảm 44.4% lượng thinking token trung bình và 26.4% multi-turn latency. Model vẫn duy trì độ chính xác thực thi cao trên các tác vụ phân tích BigQuery trong khi lược bỏ đáng kể các bước reasoning dư thừa.",
-   "whyItMatters": "Chứng minh rằng reasoning model có thể được căn chỉnh một cách có hệ thống để tạo ra output ngắn gọn với throughput cao, giải quyết vấn đề overhead về latency và chi phí từ các chain-of-thought trace rườm rà.",
+   "title": "System Card của Claude Opus 5.6 và Claude Sonnet 5.6",
+   "tldr": "Các model 5.6 của Anthropic lập kỷ lục benchmark mới trên Artificial Analysis Intelligence Index, đồng thời giảm hơn một nửa chi phí trên mỗi task. Claude Opus 5.6 đạt 65 điểm intelligence index, vượt trội so với các model tiền nhiệm nhờ khả năng multi-step reasoning được cải thiện đáng kể.",
+   "whyItMatters": "Chi phí mỗi task thấp hơn kết hợp với độ chuẩn xác reasoning cao hơn giúp các vòng lặp agentic loop đa file tự động hoàn toàn trở nên khả thi về mặt chi phí cho các task production hàng ngày.",
    "whyItMattersByRole": {
-    "backend": "Giảm đáng kể lượng token tiêu thụ và response latency trên các API phân tích dữ liệu chuyên biệt.",
-    "fullstack": "Cải thiện độ phản hồi UI cảm nhận được cho chatbot khám phá dữ liệu mang tính tương tác."
+    "fullstack": "Xử lý việc điều chỉnh type giữa các service phức tạp và migrate API contract với tỷ lệ hallucination thấp hơn nhiều.",
+    "backend": "Tăng độ chính xác khi sinh các script SQL migration phức tạp và các distributed state machine."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "code",
-     "language": "python",
-     "fileName": "reward_fn.py",
-     "code": "def analytical_reward(generated_sql: str, ground_truth_sql: str, token_count: int) -> float:\n    # Verify semantic match or execution parity\n    is_valid = execute_dry_run(generated_sql) and match_results(generated_sql, ground_truth_sql)\n    if not is_valid:\n        return -1.0\n    # Length penalty to prune excessive chain-of-thought\n    length_penalty = 0.001 * max(0, token_count - 250)\n    return 1.0 - length_penalty",
-     "instructions": "Ví dụ tính toán reward: thưởng cho độ chính xác thực thi và phạt độ dài token."
+     "language": "typescript",
+     "fileName": "anthropic.config.ts",
+     "code": "import Anthropic from '@anthropic-ai/sdk';\n\nconst anthropic = new Anthropic();\n\nconst response = await anthropic.messages.create({\n  model: 'claude-opus-5.6',\n  max_tokens: 4096,\n  messages: [{ role: 'user', content: 'Refactor this monolith module into clean microservices.' }],\n});\n\nconsole.log(response.content);",
+     "instructions": "Cấu hình SDK client để trỏ tới thế hệ model 5.6."
     },
     {
      "type": "quiz",
-     "question": "Tại sao GRPO lại có lợi thế hơn PPO tiêu chuẩn khi fine-tune reasoning model?",
+     "question": "Theo các đánh giá benchmark, ưu điểm kiến trúc chính mà các model Claude 5.6 mang lại so với các thế hệ trước là gì?",
      "options": [
-      "Nó bỏ qua hoàn toàn sự cần thiết của reward model bên ngoài hoặc critic baseline",
-      "Nó loại bỏ hoàn toàn việc cần nhãn dữ liệu huấn luyện",
-      "Nó chỉ chạy được trên vi điều khiển edge đã lượng tử hóa (quantized)",
-      "Nó tăng thinking token lên tối đa context length"
+      "Context window lớn hơn, lên tới 10 triệu token",
+      "Điểm intelligence index cao hơn với chi phí trên mỗi task chưa bằng một nửa",
+      "Thực thi native các shell script tùy ý bên trong transformer layer",
+      "Inference độ trễ bằng 0 qua WebAssembly runtime trên trình duyệt local"
      ],
-     "correctIndex": 0,
-     "explanation": "GRPO chuẩn hóa reward qua một nhóm completion được lấy mẫu cho mỗi prompt, loại bỏ nhu cầu về mạng critic model riêng biệt và giảm bộ nhớ overhead."
+     "correctIndex": 1,
+     "explanation": "Claude Opus 5.6 chiếm vị trí quán quân trên Intelligence Index trong khi cắt giảm hơn một nửa chi phí trên mỗi task."
     }
    ],
    "share": {
-    "headline": "Lược Bớt Verbosity Trong Chain-of-Thought Bằng Reinforcement Learning",
-    "tldr": "Fine-tuning bằng GRPO giúp giảm hơn 40% thinking token trong khi vẫn bảo toàn độ chính xác khi phân tích.",
+    "headline": "Nâng cấp agent runtime của team lên Claude 5.6",
+    "tldr": "Claude 5.6 mang lại điểm reasoning cao hơn với chỉ một nửa chi phí mỗi task, cực kỳ phù hợp cho các pipeline multi-agent của chúng ta.",
     "teamUses": [
-     "Audit trace của agent nội bộ để xác định các workflow đang bị chậm do các bước reasoning thừa thãi.",
-     "Thử nghiệm GRPO hoặc preference tuning trên dataset domain nội bộ để nén response latency."
+     "Cập nhật config model mặc định trên Cursor và Claude Code sang dùng opus-5.6",
+     "Chạy benchmark test suite refactor tự động với model sonnet-5.6 mới",
+     "Review lại dự toán chi phí khi hiệu quả token đã tăng gấp đôi"
     ],
-    "callToAction": "Hãy benchmark latency prompt của agent text-to-SQL và test các ràng buộc reasoning ngắn gọn."
+    "callToAction": "Có ai muốn pair để chạy benchmark 5.6 với test harness hiện tại không?"
    },
    "diagram": {
-    "title": "Flow Tối Ưu Hóa GRPO",
-    "caption": "Chuẩn hóa reward theo nhóm giúp lược tỉa các token trace rườm rà",
+    "title": "Các phân cấp Model 5.6",
+    "caption": "So sánh throughput và chỉ số reasoning",
     "rows": [
      [
       {
-       "label": "Input Prompt",
-       "sub": "Mục tiêu & schema phân tích",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Sample N Output",
-       "sub": "Các độ dài trace khác nhau",
+       "label": "Sonnet 5.6",
+       "sub": "Nhanh & Tối ưu chi phí",
        "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Đánh Giá Độ Chính Xác",
-       "sub": "Xác thực thực thi",
-       "tone": "emerald"
       },
       {
-       "label": "Phạt Độ Dài",
-       "sub": "Phạt token dư thừa",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "Policy Gradient",
-       "sub": "Cập nhật weight của Gemma",
-       "tone": "violet"
+       "label": "Opus 5.6",
+       "sub": "Max Intelligence (65)",
+       "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
-   "sourceName": "developers.googleblog.com"
+   "sourceUrl": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+   "sourceName": "claude.com"
   },
   {
-   "id": "migrating-tflite-to-litert",
+   "id": "vercel-ci-oidc",
    "tag": "perf",
    "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "Nâng Cấp TensorFlow Lite Lên LiteRT Cho Edge AI Local",
-   "tldr": "Google đổi tên và tái cấu trúc TFLite thành LiteRT, giới thiệu CompiledModel API và LiteRT-LM cho generative model tại edge. Bản nâng cấp này mở khóa khả năng ủy quyền trực tiếp tới NPU và tăng tốc inference trên GPU qua ML Drift trong khi vẫn tương thích ngược với code dùng Interpreter cũ.",
-   "whyItMatters": "Cho phép các ứng dụng edge và agent runtime phía client thực thi model nhỏ ngay trên thiết bị local với memory overhead thấp hơn cùng latency được tăng tốc bằng phần cứng.",
+   "readMinutes": 2,
+   "title": "Vercel CI task giờ đây có thể truy cập AWS, Google Cloud và Azure qua OIDC",
+   "tldr": "Các task Vercel CI có thể xác thực trực tiếp với các cloud provider lớn bằng token OIDC ngắn hạn. Việc gắn tag cho task giúp loại bỏ hoàn toàn nhu cầu lưu access key tĩnh dưới dạng secret vĩnh viễn trên CI.",
+   "whyItMatters": "Xóa bỏ rủi ro bảo mật từ các credential dài hạn nằm trong biến môi trường của repo, tuân thủ chặt chẽ nguyên tắc zero-trust.",
    "whyItMattersByRole": {
-    "mobile": "Thay thế GPU delegate binding cũ bằng luồng NPU tối ưu và binary footprint nhỏ hơn.",
-    "fullstack": "Cho phép offload tác vụ validate dữ liệu đầu vào và các phân loại nhỏ từ cloud API call xuống thẳng thiết bị edge."
+    "backend": "Cho phép các deployment script tự động và database migration assume IAM role trên cloud một cách an toàn mà không cần hardcode secret."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "config",
+     "language": "json",
+     "fileName": "vercel.json",
+     "code": "{\n  \"ci\": {\n    \"tasks\": {\n      \"deploy-infra\": {\n        \"command\": \"terraform apply -auto-approve\",\n        \"tags\": [\"ci:oidc:aws\"]\n      }\n    }\n  }\n}",
+     "instructions": "Cấu hình một task Vercel CI sử dụng token OIDC để xác thực với AWS."
+    },
+    {
+     "type": "quiz",
+     "question": "Tích hợp OIDC trên Vercel CI mang lại lợi ích bảo mật nào so với secret truyền thống trong CI?",
+     "options": [
+      "Mã hóa lịch sử commit git bằng khóa lượng tử",
+      "Thay thế access key tĩnh tồn tại lâu dài bằng dynamic token ngắn hạn",
+      "Ngăn chặn developer chạy các lệnh shell trái phép",
+      "Tự động xoay vòng password database mỗi 10 giây"
+     ],
+     "correctIndex": 1,
+     "explanation": "OIDC loại bỏ các access key tĩnh bằng cách đổi identity token lấy credential ngắn hạn ngay trước khi task thực thi."
+    }
+   ],
+   "share": {
+    "headline": "Loại bỏ hoàn toàn AWS key tĩnh trong Vercel CI",
+    "tldr": "Chúng ta có thể dùng tag OIDC trong Vercel CI để assume cloud IAM role an toàn mà không cần lưu secret.",
+    "teamUses": [
+     "Audit lại environment secret hiện tại trên Vercel CI và xác định các key AWS/GCP cần xóa",
+     "Gắn tag ci:oidc:aws vào các task deploy infrastructure",
+     "Kiểm tra IAM trust policy trên AWS để chấp nhận OIDC issuer từ Vercel"
+    ],
+    "callToAction": "Chiều nay migrate pipeline deploy staging sang OIDC luôn nhé."
+   },
+   "diagram": {
+    "title": "Flow xác thực OIDC",
+    "caption": "Cơ chế exchange token",
+    "rows": [
+     [
+      {
+       "label": "Vercel CI Task",
+       "sub": "tag: ci:oidc:aws",
+       "tone": "neutral"
+      },
+      {
+       "label": "OIDC Exchange",
+       "sub": "Short-lived token",
+       "tone": "blue"
+      },
+      {
+       "label": "Cloud IAM",
+       "sub": "AWS / GCP / Azure",
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://vercel.com/changelog/vercel-ci-tasks-can-now-access-aws-google-cloud-and-azure-with-oidc",
+   "sourceName": "vercel.com"
+  },
+  {
+   "id": "git-2-98-highlights",
+   "tag": "perf",
+   "difficulty": "beginner",
+   "readMinutes": 2,
+   "title": "Điểm nhấn trên Git 2.98",
+   "tldr": "Git 2.98 mang đến các tối ưu giúp tăng tốc thao tác push vào repo lớn và cải thiện việc chia sẻ object qua alternates. Những cải tiến này nhằm chuẩn bị toolchain cốt lõi cho các tiêu chuẩn sắp tới của Git 3.0.",
+   "whyItMatters": "Các repo enterprise lớn thường bị nghẽn mạng chậm chạp khi push; bản release này giải quyết trực tiếp các bottleneck về write performance.",
+   "whyItMattersByRole": {
+    "fullstack": "Tăng tốc chu kỳ git push hàng ngày khi làm việc trên các monorepo lớn chứa cả service frontend và backend."
    },
    "sandbox": [
     {
@@ -233,143 +198,121 @@
      "kind": "cli",
      "language": "bash",
      "fileName": "terminal",
-     "code": "pip install litert\npython -c \"import litert; print(litert.__version__)\"",
-     "instructions": "Cài đặt LiteRT Python runtime hiện đại và kiểm tra cài đặt."
+     "code": "git --version\ngit config --global pack.windowMemory 100m\ngit config --global pack.packSizeLimit 2g",
+     "instructions": "Kiểm tra phiên bản git và cấu hình pack window memory để tối ưu hiệu năng cho repo lớn."
     },
     {
      "type": "quiz",
-     "question": "Lợi ích chính của việc di trú từ TFLite Interpreter cũ sang CompiledModel API của LiteRT là gì?",
+     "question": "Git 2.98 tập trung cải thiện hiệu năng cho workflow cụ thể nào?",
      "options": [
-      "Bỏ hỗ trợ cross-platform để chỉ ưu tiên chạy trên server",
-      "Biên dịch subgraph thực thi được may đo trực tiếp để tăng tốc trên NPU và GPU",
-      "Bắt buộc phải train lại model hoàn toàn bằng Jax",
-      "Bắt buộc xác thực cloud cho mỗi forward pass của model"
+      "Tốc độ tạo và xóa branch ở local",
+      "Thao tác push vào repo lớn và chia sẻ object qua alternates",
+      "Tự động giải quyết conflict khi merge bằng LLM chạy local",
+      "Tốc độ tạo SSH key cho các thuật toán hậu lượng tử (post-quantum)"
      ],
      "correctIndex": 1,
-     "explanation": "CompiledModel API pre-compile và tối ưu hóa graph tính toán riêng cho accelerator của thiết bị đích (NPU/GPU) thay vì thông dịch các toán tử chung trên CPU."
+     "explanation": "Git 2.98 tập trung chủ yếu vào việc tăng tốc push vào repo lớn và tối ưu hóa chia sẻ object qua alternates."
     }
    ],
    "share": {
-    "headline": "Nâng Cấp Edge AI Từ TFLite Lên LiteRT",
-    "tldr": "LiteRT tăng tốc inference local nhờ biên dịch trực tiếp cho NPU và hỗ trợ tối ưu các model GenAI.",
+    "headline": "Nâng cấp lên Git 2.98 để tăng tốc push trong monorepo",
+    "tldr": "Git 2.98 cải thiện vượt bậc hiệu năng push vào các repo lớn.",
     "teamUses": [
-     "Đánh giá các SLM chạy on-device local để lọc dữ liệu riêng tư phía client trước khi gửi lên cloud LLM.",
-     "Audit các app mobile đang dùng TFLite delegate cũ và di trú sang CompiledModel của LiteRT."
+     "Nâng cấp máy dev và CI runner lên Git 2.98",
+     "Tinh chỉnh cấu hình pack global để tận dụng các cải tiến hiệu năng mới",
+     "Đo đạc delta thời gian push trên repository chính"
     ],
-    "callToAction": "Hãy benchmark LiteRT trên nguyên mẫu mobile client so với roundtrip API hiện tại."
+    "callToAction": null
    },
    "diagram": {
-    "title": "LiteRT Runtime Stack",
-    "caption": "Đường dẫn ủy quyền phần cứng trong LiteRT",
+    "title": "Cải tiến trên Git 2.98",
+    "caption": "Các cải tiến hiệu năng cốt lõi",
     "rows": [
      [
       {
-       "label": "Client Application",
-       "sub": "LiteRT-LM / CompiledModel",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "LiteRT Core",
-       "sub": "Phân vùng graph & cache",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "NPU Accelerator",
-       "sub": "Toán tử native trên phần cứng",
+       "label": "Large Repos",
+       "sub": "Thời gian push nhanh hơn",
        "tone": "emerald"
       },
       {
-       "label": "ML Drift GPU",
-       "sub": "Shader tối ưu hóa",
-       "tone": "violet"
+       "label": "Alternates",
+       "sub": "Tối ưu chia sẻ object",
+       "tone": "blue"
       }
      ]
     ]
    },
-   "sourceUrl": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/",
-   "sourceName": "developers.googleblog.com"
+   "sourceUrl": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+   "sourceName": "blog.github.com"
   },
   {
-   "id": "muse-glimmer-15-ai-gateway",
-   "tag": "modelRelease",
-   "difficulty": "intermediate",
+   "id": "bedrock-agentcore-evaluation",
+   "tag": "evals",
+   "difficulty": "advanced",
    "readMinutes": 3,
-   "title": "Muse Glimmer 1.5 Ra Mắt Với Context Window 1M",
-   "tldr": "Meta phát hành Muse Glimmer 1.5, model dense 30B được tối ưu cho các tác vụ agent nhiều bước với reasoning trace ngắn hơn và ít tool call hơn. Context length mở rộng lên tới 1M token, đi kèm hỗ trợ native video input và độ khả dụng trên các gateway.",
-   "whyItMatters": "Mang đến một model phân khúc open-weight 30B hiệu năng cao, đủ sức xử lý lịch sử agent multi-turn dài mà không làm bùng nổ token latency hay chi phí API.",
+   "title": "Calibrate LLM judge với chuyên gia thông qua tính năng sinh dataset trong Amazon Bedrock AgentCore evaluation",
+   "tldr": "Amazon Bedrock AgentCore hiện cho phép sinh dataset để căn chỉnh (align) các bộ evaluator LLM-as-a-judge theo đánh giá của chuyên gia con người. Các team có thể xây dựng calibration set từ session đã lưu và quản lý version evaluator dựa trên bộ tiêu chuẩn ground truth.",
+   "whyItMatters": "Các LLM judge chưa được calibrate sẽ bị drift và cho ra điểm eval nhiễu, khiến việc tự động hóa thay đổi prompt và agent harness trở nên rủi ro nếu thiếu baseline đã được con người kiểm chứng.",
    "whyItMattersByRole": {
-    "fullstack": "Giúp định tuyến các agent tool-calling phức tạp qua gateway hợp nhất một cách tiết kiệm chi phí.",
-    "backend": "Rút ngắn thời gian chạy vòng lặp agent nhiều bước bằng cách giảm bớt các tool call thăm dò không cần thiết."
+    "backend": "Cung cấp pipeline evaluation có tính tái lập (reproducible), tích hợp mượt mà vào các CI/CD gate backend cho hệ thống agentic."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "code",
-     "language": "typescript",
-     "fileName": "gateway-client.ts",
-     "code": "import OpenAI from 'openai';\n\nconst client = new OpenAI({\n  apiKey: process.env.AI_GATEWAY_TOKEN,\n  baseURL: 'https://gateway.ai.cloudflare.com/v1/ACCOUNT/GATEWAY/openai',\n});\n\nconst response = await client.chat.completions.create({\n  model: 'meta/muse-glimmer-1.5',\n  messages: [{ role: 'user', content: 'Analyze this trace for memory leaks.' }],\n  max_tokens: 1024,\n});\n\nconsole.log(response.choices[0].message.content);",
-     "instructions": "Gọi Muse Glimmer 1.5 thông qua endpoint gateway chuẩn tương thích với OpenAI."
+     "language": "python",
+     "fileName": "evaluate_agent.py",
+     "code": "import boto3\n\nclient = boto3.client('bedrock-agentcore')\n\nresponse = client.create_evaluation_calibration_job(\n    EvaluatorModelId='anthropic.claude-opus-5.6',\n    DatasetSource='s3://my-agent-logs/calibration-set-v1.json',\n    HumanExpertAlignmentWeight=0.85\n)\n\nprint(f\"Calibration Job ID: {response['JobId']}\");",
+     "instructions": "Khởi tạo job calibration evaluation bằng Bedrock AgentCore SDK."
     },
     {
      "type": "quiz",
-     "question": "Đặc tính vận hành nổi bật của Muse Glimmer 1.5 đối với các hệ thống agent là gì?",
+     "question": "Tại sao việc calibration các evaluator LLM-as-a-judge lại tối quan trọng đối với các hệ thống agent trên production?",
      "options": [
-      "Nó sinh ra reasoning trace dài dòng không giới hạn cho các prompt đơn giản",
-      "Nó giảm số lượng lệnh gọi tool và tạo ra reasoning trace ngắn hơn",
-      "Nó loại bỏ hoàn toàn khả năng xử lý vision và multimodal",
-      "Nó giới hạn context window tối đa ở mức 8k token"
+      "Giảm chi phí AWS billing bằng cách cache HTTP header",
+      "Ngăn ngừa drift evaluator và align điểm tự động khớp với ground truth của chuyên gia",
+      "Tự động sinh unit test bằng Rust và TypeScript",
+      "Bypass rate limit của API trong khung giờ cao điểm"
      ],
      "correctIndex": 1,
-     "explanation": "Muse Glimmer 1.5 được tinh chỉnh đặc biệt để hoàn thành tác vụ với ít tool call hơn, quyết đoán hơn và reasoning trace cô đọng hơn, giúp giảm latency."
+     "explanation": "Calibration đảm bảo LLM judge khớp một cách đáng tin cậy với đánh giá của chuyên gia, giữ vững độ tin cậy trong quá trình regression test tự động cho agent."
     }
    ],
    "share": {
-    "headline": "Đánh Giá Muse Glimmer 1.5 Cho Workflow Của Agent",
-    "tldr": "Model 30B của Meta kết hợp context window 1M token cùng reasoning trace tinh gọn và khả năng hỗ trợ video native.",
+    "headline": "Calibrate bộ judge đánh giá agent của team",
+    "tldr": "Chúng ta có thể dùng Bedrock AgentCore để align bộ judge đánh giá LLM theo rating của chuyên gia (SME).",
     "teamUses": [
-     "Thử nghiệm làm reasoning layer trung gian trong agent orchestrator để giảm chi phí Claude 3.5 Sonnet.",
-     "Tận dụng window 1M token để đọc hiểu kiến trúc codebase lớn trong quá trình review PR."
+     "Export log session agent lịch sử từ S3 sang Bedrock calibration dataset",
+     "Xác định điểm ground truth từ SME cho các task agent cốt lõi",
+     "Đưa metric từ judge đã calibrate vào deployment gate của agent"
     ],
-    "callToAction": "Chạy test suite so sánh Glimmer 1.5 với routing tier hiện tại trên các eval tool-call tiêu chuẩn."
+    "callToAction": "Có ai muốn cùng dựng dataset evaluation calibrate theo chuyên gia đầu tiên không?"
    },
    "diagram": {
-    "title": "Agent Routing Layer",
-    "caption": "Ủy quyền gateway sử dụng Glimmer 1.5",
+    "title": "Judge Calibration",
+    "caption": "Căn chỉnh dạng human-in-the-loop",
     "rows": [
      [
       {
-       "label": "Task Đến",
-       "sub": "Audit codebase / Vòng lặp tool",
+       "label": "Stored Sessions",
+       "sub": null,
        "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "AI Gateway",
-       "sub": "Đánh giá độ phức tạp task",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Muse Glimmer 1.5",
-       "sub": "Dense 30B / 1M Context",
-       "tone": "emerald"
       },
       {
-       "label": "Frontier Model",
-       "sub": "Tác vụ độ phức tạp cao",
-       "tone": "violet"
+       "label": "SME Ground Truth",
+       "sub": null,
+       "tone": "amber"
+      },
+      {
+       "label": "Calibrated Judge",
+       "sub": null,
+       "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://vercel.com/changelog/muse-glimmer-1-5-now-available-on-ai-gateway",
-   "sourceName": "vercel.com"
+   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/",
+   "sourceName": "aws.amazon.com"
   }
  ]
 }
