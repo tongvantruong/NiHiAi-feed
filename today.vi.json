@@ -1,183 +1,63 @@
 {
- "id": "briefing-2026-12-23-vi",
- "date": "2026-12-23T00:00:00.000",
- "headline": "Fine-tuning Gemma với RL, Serving MoE Phân tách và Nền tảng MCP Chuỗi cung ứng",
+ "id": "briefing-2026-12-24-vi",
+ "date": "2026-12-24T00:00:00.000",
+ "headline": "Bản tin NiHi A.I.: MCP Observability, TPU Scaling & Tối ưu hóa Agent",
  "audioUri": "today.vi.mp3",
- "durationMs": 125380,
+ "durationMs": 126310,
  "keyTakeaways": [
-  "Fine-tuning các open model bằng RL như GRPO giúp cắt giảm thinking token và giảm latency API multi-turn.",
-  "Serving phân tách tách biệt các tác vụ prefill và decode trên TPU để tối ưu hóa throughput của chip.",
-  "Các nền tảng Model Context Protocol đồng nhất giúp đơn giản hóa việc quản trị trên các nguồn dữ liệu doanh nghiệp lớn."
+  "Theo dõi dung lượng payload của Model Context Protocol để tránh tình trạng phình to context window ngầm trong các autonomous coding agent.",
+  "Tận dụng kiến trúc serving phân tán (disaggregated) để tối đa hóa throughput phần cứng cho các mô hình mixture-of-experts.",
+  "Khép kín vòng lặp tối ưu hóa agent bằng cách fine-tune các mô hình open-weight trực tiếp trên trace thực thi từ production."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Giới thiệu",
-   "text": "Chào mừng bạn quay trở lại với NiHi A.I., bản tin hàng ngày dành cho các kỹ sư cấp cao xây dựng ứng dụng với modern coding assistant và agentic workflow. Hôm nay chúng ta cùng xem xét ba đột phá kỹ thuật: RL fine-tuning cho phân tích độ trễ thấp, serving MoE phân tách trên TPU, và các nền tảng Model Context Protocol doanh nghiệp."
+   "text": "Chào mừng bạn quay trở lại với bản tin kỹ thuật hàng ngày NiHi A.I. dành cho các senior software engineer đang xây dựng ứng dụng với Claude Code, Cursor và các hệ thống multi-agent. Hôm nay chúng ta sẽ phân tích bốn cập nhật kỹ thuật quan trọng từ các mảng model serving, protocol observability và reinforcement learning cho agent."
   },
   {
-   "startMs": 18310,
-   "title": "Suy nghĩ ít hơn, Phản hồi nhanh hơn: RL Fine-Tuning Gemma 4 cho Phân tích Hội thoại BigQuery với Tunix trên TPU",
-   "text": "Câu chuyện đầu tiên khám phá cách Google sử dụng reinforcement learning với Group Relative Policy Optimization để fine-tune Gemma 4 31B cho BigQuery Conversational Analytics. Chạy trên Cloud TPU v6e với Tunix, đội ngũ đã đạt mức giảm 44,4% mean thinking token và giảm 26,4% latency multi-turn, đồng thời cải thiện độ chính xác thực thi tổng thể. Điều này chứng minh cách RL có mục tiêu có thể loại bỏ phần lý luận dư thừa khỏi open weight cho các analytical workload trong production."
+   "startMs": 18070,
+   "title": "MCP Observability giờ đây hiển thị kích thước response",
+   "text": "Đầu tiên, Vercel đã bổ sung tính năng theo dõi kích thước response vào MCP observability. Vì các coding agent đọc từng byte do tool của bạn trả về, các database dump không được tối ưu hoặc log dài dòng có thể ngốn sạch context window của chúng một cách âm thầm. Việc theo dõi dung lượng payload này hiện rất thiết yếu để giữ cho các phiên multi-agent ổn định và tiết kiệm chi phí."
   },
   {
-   "startMs": 48620,
-   "title": "Serving Phân tách cho Mô hình MoE Lai: Mở rộng quy mô GLM-5.3-Flash trên Ironwood TPU với SGLang-TorchTPU",
-   "text": "Tiếp theo, Google Developers đã chia sẻ một bài phân tích sâu về việc serve GLM-5.3-Flash trên Ironwood TPU sử dụng SGLang-TorchTPU. Bằng cách phân tách giai đoạn prefill và decode, runtime sử dụng các XLA fusion có mục tiêu và cấu trúc single-host để đạt tới 45 nghìn token mỗi giây trên mỗi chip. Cách tiếp cận này vượt trội hơn các cấu hình colocated từ 15 đến 62% về throughput, rất quan trọng cho các cấu hình multi-agent có độ đồng thời cao."
+   "startMs": 38140,
+   "title": "Serving phân tán cho các mô hình Hybrid MoE",
+   "text": "Tiếp theo, Google đã chia sẻ một bài phân tích chuyên sâu về cách serve các mô hình mixture of experts lai trên TPU sử dụng SGLang và Torch TPU. Bằng cách tách biệt giai đoạn prefill và decode, các runtime kernel heuristic và XLA fusion đã đạt tới 45 nghìn token mỗi giây cho mỗi chip, vượt trội hơn các thiết lập đặt chung (colocated) lên tới 62 phần trăm."
   },
   {
-   "startMs": 75730,
-   "title": "Cách Google Xây dựng Nền tảng AI Chuỗi Cung ứng Trung tâm Dữ liệu với ADK và MCP",
-   "text": "Chủ đề thứ ba làm nổi bật cách Google hợp nhất hơn 100 nguồn dữ liệu trong các hoạt động chuỗi cung ứng bằng cách sử dụng một Agent Development Kit đồng nhất và nền tảng remote Model Context Protocol. Được xây dựng trên Spanner và BigQuery, hệ thống định tuyến các truy vấn thông qua một IAM guardrail và semantic router duy nhất, phục vụ các human operator và IDE coding agent thông qua một ranh giới bảo mật."
+   "startMs": 58770,
+   "title": "Zuora khép kín vòng lặp tối ưu hóa agent",
+   "text": "Trong tin tức về tối ưu hóa agent, Zuora đã chuyển dịch agent xử lý sự cố (incident-triage) từ các mô hình độc quyền sang mô hình Qwen open-weight bằng cách sử dụng Amazon Bedrock AgentCore và SageMaker A I. Bằng cách chạy multi-turn reinforcement learning trực tiếp trên các trace từ production mà không cần gán nhãn thủ công, họ đã nâng độ recall của sự cố P2 từ 45 lên 93 phần trăm trên môi trường shadow traffic thực tế."
   },
   {
-   "startMs": 98120,
-   "title": "Điểm chính",
-   "text": "Các điểm chính cho đội ngũ kỹ thuật của bạn hôm nay: thứ nhất, áp dụng các chính sách reinforcement learning để cắt giảm reasoning token không cần thiết trong các model nhỏ hơn; thứ hai, đánh giá kiến trúc serving phân tách để mở rộng throughput của mixture of experts; và thứ ba, áp dụng các remote Model Context Protocol server để đồng nhất việc quản trị dữ liệu doanh nghiệp."
+   "startMs": 83000,
+   "title": "Vercel Drives giờ đã có thể truy cập mà không cần Sandbox",
+   "text": "Cuối cùng, Vercel thông báo rằng Vercel Drives giờ có thể được truy cập trực tiếp mà không cần khởi chạy sandbox. Sử dụng JavaScript SDK, Python SDK hoặc Vercel CLI, bạn có thể upload file trước khi agent chạy, download kết quả theo chương trình (programmatically) hoặc backup trạng thái drive mà không tốn chi phí quản lý hạ tầng."
   },
   {
-   "startMs": 117390,
+   "startMs": 101870,
    "title": "Tổng kết",
-   "text": "Đó là nội dung của bản tin hôm nay. Hãy giữ cho prompt sắc bén, context window sạch sẽ, và hẹn gặp lại các bạn vào ngày mai trên NiHi A.I."
+   "text": "Khép lại bản tin hôm nay, hãy lưu ý các payload Model Context Protocol lớn làm phình to context của agent, tìm hiểu về serving phân tán nếu bạn đang quản lý các cụm inference throughput cao, và cân nhắc chuyển đổi các trace production thành dataset reinforcement learning cho các custom agent của bạn."
+  },
+  {
+   "startMs": 118560,
+   "title": "Lời kết",
+   "text": "Đó là toàn bộ nội dung trong bản tin NiHi A.I. hôm nay. Tiếp tục đẩy code, kiểm soát chặt token budget của bạn và hẹn gặp lại bạn vào ngày mai."
   }
  ],
  "items": [
   {
-   "id": "gemma-rl-fine-tuning-bigquery",
-   "tag": "evals",
-   "difficulty": "advanced",
-   "readMinutes": 4,
-   "title": "Suy nghĩ ít hơn, Phản hồi nhanh hơn: RL Fine-Tuning Gemma 4 cho Phân tích Hội thoại BigQuery với Tunix trên TPU",
-   "tldr": "Google đã sử dụng end-to-end reinforcement learning với Group Relative Policy Optimization để fine-tune Gemma 4 31B. Cách tiếp cận này mang lại mức giảm 44,4% thinking token và giảm 26,4% latency multi-turn.",
-   "whyItMatters": "Giảm thiểu chi phí reasoning mà không làm giảm độ chính xác là điều cốt lõi để hạ thấp chi phí inference và cải thiện tốc độ phản hồi của interactive coding assistant.",
-   "whyItMattersByRole": {
-    "backend": "Giảm token overhead chuyển đổi trực tiếp thành throughput cao hơn và giảm tail latency trong các dịch vụ sinh dữ liệu cơ sở dữ liệu."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "code",
-     "language": "python",
-     "fileName": "train_grpo.py",
-     "code": "from tunix.rl import GRPOTrainer, RewardConfig\n\nconfig = RewardConfig(\n    group_size=4,\n    kl_penalty_coef=0.02,\n    max_thinking_tokens=512\n)\n\ntrainer = GRPOTrainer(\n    model=\"gemma-4-31b\",\n    reward_fn=sql_execution_reward,\n    config=config\n)",
-     "instructions": "Cấu hình các tham số phần thưởng Group Relative Policy Optimization trong Tunix."
-    },
-    {
-     "type": "quiz",
-     "question": "Ưu điểm chính của GRPO so với PPO tiêu chuẩn trong pipeline tuning này là gì?",
-     "options": [
-      "Nó loại bỏ nhu cầu về một network giá trị riêng biệt, tiết kiệm bộ nhớ trong quá trình training TPU.",
-      "Nó buộc các model phải nhân đôi các bước lý luận của chúng.",
-      "Nó thay thế gradient descent bằng tìm kiếm ngẫu nhiên.",
-      "Nó yêu cầu không có cặp training được gán nhãn nào."
-     ],
-     "correctIndex": 0,
-     "explanation": "GRPO ước tính baseline từ chính điểm số của nhóm, bỏ qua mô hình critic nặng tài nguyên."
-    }
-   ],
-   "share": {
-    "headline": "Cắt giảm reasoning overhead của model với RL",
-    "tldr": "Group Relative Policy Optimization cắt giảm các thinking token lãng phí đồng thời duy trì độ chính xác thực thi tác vụ.",
-    "teamUses": [
-     "Audit các model coding nội bộ để tìm độ trễ lý luận quá mức.",
-     "Triển khai các hàm phần thưởng GRPO cho các pipeline sinh SQL nội bộ."
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Pipeline GRPO",
-    "caption": "So sánh giữa việc sinh tiêu chuẩn và đường dẫn được tối ưu hóa bằng GRPO",
-    "rows": [
-     [
-      {
-       "label": "Standard LLM",
-       "sub": "1024 thinking token",
-       "tone": "amber"
-      },
-      {
-       "label": "Gemma 4 + GRPO",
-       "sub": "568 thinking token",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
-   "sourceName": "Google Developers Blog"
-  },
-  {
-   "id": "disaggregated-serving-moe-sglang",
-   "tag": "perf",
-   "difficulty": "advanced",
-   "readMinutes": 4,
-   "title": "Serving Phân tách cho Mô hình MoE Lai: Mở rộng quy mô GLM-5.3-Flash trên Ironwood TPU",
-   "tldr": "Phân tách giai đoạn prefill và decode trên TPU bằng SGLang-TorchTPU đạt tới 45k token mỗi giây trên mỗi chip. Thiết kế này vượt trội hơn các cấu hình colocated truyền thống lên tới 62% về throughput.",
-   "whyItMatters": "Khi các model lớn hơn và các hệ thống multi-agent làm bùng nổ các request đồng thời, sự tranh chấp tài nguyên giữa việc tiếp nhận prompt và sinh token trở thành nút cổ chai chính của throughput.",
-   "whyItMattersByRole": {
-    "backend": "Cho phép cấp phát cụm mật độ cao cho các LLM gateway nội bộ mà không làm tăng chi phí theo tuyến tính."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "cli",
-     "language": "bash",
-     "fileName": "terminal",
-     "code": "python3 -m sglang.launch_server \\\n  --model-path GLM-5.3-Flash \\\n  --tp-size 8 \\\n  --disaggregated-serving \\\n  --node-role prefill",
-     "instructions": "Khởi Chạy SGLang với các instance prefill và decode phân tách trên TPU."
-    },
-    {
-     "type": "quiz",
-     "question": "Tại sao việc phân tách pha prefill và decode lại cải thiện throughput của Mixture of Experts?",
-     "options": [
-      "Nó cho phép mở rộng quy mô độc lập đối với các decoder nặng về memory bandwidth và các prefill node nặng về compute.",
-      "Nó loại bỏ nhu cầu lượng tử hóa trọng số (weight quantization).",
-      "Nó chạy tất cả các phép tính thuần túy trên CPU cache.",
-      "Nó bỏ qua hoàn toàn tầng mạng."
-     ],
-     "correctIndex": 0,
-     "explanation": "Prefill bị giới hạn bởi compute trong khi decode bị giới hạn bởi memory bandwidth; việc tách biệt chúng giúp ngăn ngừa xung đột và tối ưu hóa việc tận dụng phần cứng."
-    }
-   ],
-   "share": {
-    "headline": "Mở rộng quy mô MoE inference vượt giới hạn colocated",
-    "tldr": "Tách biệt các worker prefill và decode để loại bỏ sự tranh chấp tính toán trên các cụm TPU.",
-    "teamUses": [
-     "Profile cụm staging inference để tìm nút cổ chai prefill so với decode.",
-     "Thử nghiệm các topology triển khai phân tách của SGLang."
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Topology Phân tách",
-    "caption": "Tách biệt các workflow tính toán và bộ nhớ",
-    "rows": [
-     [
-      {
-       "label": "Prefill Node",
-       "sub": "TPU Nặng Tính Toán",
-       "tone": "blue"
-      },
-      {
-       "label": "Decode Node",
-       "sub": "TPU Nặng Băng Thông",
-       "tone": "violet"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
-   "sourceName": "Google Developers Blog"
-  },
-  {
-   "id": "supply-chain-mcp-platform",
+   "id": "mcp-observability-response-sizes",
    "tag": "mcp",
    "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "Cách Google Xây dựng Nền tảng AI Chuỗi Cung ứng Trung tâm Dữ liệu với ADK và MCP",
-   "tldr": "Google đã đồng nhất hơn 100 nguồn dữ liệu bằng cách sử dụng nền tảng remote Model Context Protocol và Agent Development Kit. Một ranh giới đầu vào duy nhất thực thi các IAM guardrail trên cả human operator và IDE coding agent.",
-   "whyItMatters": "Mở rộng quy mô công cụ agentic trong toàn doanh nghiệp đòi hỏi các ranh giới bảo mật tập trung và semantic router thay vì các tích hợp công cụ rời rạc.",
+   "readMinutes": 2,
+   "title": "MCP Observability Giờ Đã Theo Dõi Kích Thước Response",
+   "tldr": "Tab MCP Observability của Vercel giờ đây hiển thị kích thước tính bằng byte của response cho mọi lần gọi tool. Khả năng hiển thị này giúp kỹ sư ngăn chặn tình trạng autonomous coding agent bị nghẽn do output từ tool quá lớn và không phân trang.",
+   "whyItMatters": "Các response từ tool không giới hạn kích thước sẽ ngầm tiêu thụ context window của agent, làm giảm chất lượng suy luận đồng thời tăng độ trễ API và chi phí. Việc theo dõi kích thước payload giúp bạn bắt được các câu lệnh chạy lố (runaway query) trước khi chúng làm hỏng các workflow multi-agent.",
    "whyItMattersByRole": {
-    "fullstack": "Cung cấp một architectural pattern sạch sẽ để expose dữ liệu microservice nội bộ cho các AI coding assistant một cách an toàn."
+    "backend": "Bắt kịp các câu lệnh N+1 hoặc các JSON blob khổng lồ trả về từ các công cụ API nội bộ trước khi chúng làm phình bộ nhớ của agent.",
+    "fullstack": "Đảm bảo các công cụ debug frontend được expose qua MCP không đổ quá nhiều cây DOM vào context của mô hình."
    },
    "sandbox": [
     {
@@ -185,124 +65,248 @@
      "kind": "mcpConfig",
      "language": "json",
      "fileName": ".mcp.json",
-     "code": "{\n  \"mcpServers\": {\n    \"supply-chain\": {\n      \"url\": \"https://mcp.internal.corp/v1\",\n      \"authHeader\": \"Bearer ${CORP_IAM_TOKEN}\",\n      \"tools\": [\"query_inventory\", \"check_shipment\"]\n    }\n  }\n}",
-     "instructions": "Cấu hình một remote MCP server bảo mật với các liên kết IAM gateway."
+     "code": "{\n  \"mcpServers\": {\n    \"internal-docs\": {\n      \"command\": \"node\",\n      \"args\": [\"./dist/index.js\"],\n      \"env\": {\n        \"MAX_RESPONSE_BYTES\": \"1048576\"\n      }\n    }\n  }\n}",
+     "instructions": "Cấu hình logging cho MCP server của bạn hoặc kiểm tra các giới hạn output trong cấu hình client của bạn."
     },
     {
      "type": "quiz",
-     "question": "Lợi ích bảo mật chính của việc định tuyến tất cả các request của agent thông qua một ranh giới ngữ nghĩa MCP đồng nhất là gì?",
+     "question": "Tại sao việc giám sát kích thước payload response của MCP lại quan trọng đối với các autonomous coding agent?",
      "options": [
-      "Nó tập trung việc thực thi chính sách IAM và ghi nhật ký kiểm toán tại một điểm nghẽn duy nhất.",
-      "Nó làm tăng độ trễ mạng để ngăn chặn việc prompt injection diễn ra nhanh chóng.",
-      "Nó mã hóa mật khẩu cơ sở dữ liệu bên trong context prompt.",
-      "Nó loại bỏ nhu cầu về các API schema."
+      "Nó ngăn chặn payload lớn làm cạn kiệt context window của agent và làm giảm chất lượng suy luận.",
+      "Nó là yêu cầu bắt buộc bởi đặc tả HTTP/3 cho mọi khung JSON-RPC.",
+      "Nó ngăn không cho Model Context Protocol mã hóa traffic.",
+      "Nó tự động nén các truy vấn cơ sở dữ liệu thành mã bytecode SQL."
      ],
      "correctIndex": 0,
-     "explanation": "Một semantic router đồng nhất với các IAM guardrail ngăn chặn các agent rời rạc vượt qua các quyền kiểm soát truy cập của tổ chức."
+     "explanation": "Coding agent đọc mọi byte do tool trả về; payload lớn sẽ nhanh chóng ngốn hết các token context khả dụng, dẫn đến tình trạng tranh chấp context (context thrashing) và hiệu suất sinh kết quả kém."
     }
    ],
    "share": {
-    "headline": "Bảo mật công cụ của agent với các remote MCP gateway",
-    "tldr": "Đồng nhất quyền truy cập dữ liệu nội bộ cho các coding assistant và operational agent đằng sau một ranh giới IAM duy nhất.",
+    "headline": "Theo dõi kích thước payload MCP để bảo vệ context window của agent",
+    "tldr": "Các metric observability MCP mới của Vercel expose kích thước response để bạn có thể phát hiện và khắc phục các output tool dài dòng.",
     "teamUses": [
-     "Audit các cấu hình `.mcp.json` hiện tại của chúng tôi để tìm các script local được hardcode.",
-     "Đề xuất một remote MCP server tập trung cho các công cụ cơ sở dữ liệu."
+     "Kiểm tra (audit) tất cả các tool MCP server tùy chỉnh để đảm bảo việc phân trang hoặc lọc trường được thực thi.",
+     "Thiết lập cảnh báo cho bất kỳ response tool nào vượt quá 100 kilobyte trong các lượt debug agent cục bộ."
     ],
-    "callToAction": null
+    "callToAction": "Chiều nay chúng ta cùng pair audit các tool MCP nội bộ để xem có bị phình context không nhé."
    },
    "diagram": {
-    "title": "Gateway MCP Đồng Nhất",
-    "caption": "Ranh giới duy nhất cho các agent và operator",
+    "title": "Phình Context MCP",
+    "caption": "Cách output tool lớn tác động đến quá trình suy luận của agent",
     "rows": [
      [
       {
-       "label": "Claude Code / Agents",
-       "sub": "Client IDE",
+       "label": "Tool Call",
+       "sub": "Query database",
        "tone": "neutral"
       },
       {
-       "label": "Remote MCP Router",
-       "sub": "IAM & Guardrails",
-       "tone": "emerald"
+       "label": "Raw Output",
+       "sub": "500KB JSON dump",
+       "tone": "amber"
       },
       {
-       "label": "Spanner / BigQuery",
-       "sub": "Hơn 100 Nguồn Dữ Liệu",
-       "tone": "blue"
+       "label": "Agent Context",
+       "sub": "Window exhausted",
+       "tone": "violet"
       }
      ]
     ]
    },
-   "sourceUrl": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
-   "sourceName": "Google Developers Blog"
+   "sourceUrl": "https://vercel.com/changelog/mcp-observability-now-shows-response-sizes",
+   "sourceName": "vercel.com"
   },
   {
-   "id": "code-retrieval-benchmarks-negatives",
-   "tag": "evals",
-   "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "Điểm Tích Cực Tiềm Ẩn: Lý Do Các Benchmark Truy Vấn Mã Nguồn Đánh Giá Thấp Chất Lượng Model",
-   "tldr": "Các benchmark truy vấn mã nguồn thường xuyên coi các cách triển khai thay thế hợp lệ là kết quả âm tính, phân loại sai từ 58,9% đến 92,6% các cặp mẫu. Lỗi hệ thống này khiến việc so sánh giữa các model trở nên không ổn định và làm giảm hiệu năng được đo lường.",
-   "whyItMatters": "Đánh giá các mô hình retrieval-augmented generation và code embedding dựa trên ground truth bị lỗi dẫn đến việc các đội ngũ loại bỏ các kiến trúc vượt trội hơn.",
+   "id": "disaggregated-serving-moe-tpu",
+   "tag": "perf",
+   "difficulty": "advanced",
+   "readMinutes": 4,
+   "title": "Serving Phân Tán Cho Các Mô Hình Hybrid MoE Trên TPU",
+   "tldr": "Google đã chi tiết hóa các runtime kernel heuristic và XLA fusion để serve các mô hình MoE lai sử dụng SGLang và TorchTPU. Mô hình topology phân tán đạt tới 45k token mỗi giây cho mỗi chip, vượt trội hơn các thiết lập colocated lên tới 62 phần trăm.",
+   "whyItMatters": "Việc scale các mô hình mixture-of-experts lớn một cách hiệu quả đòi hỏi phải tách biệt giai đoạn prefill bị giới hạn về tính toán (compute-bound) ra khỏi giai đoạn decode bị giới hạn về băng thông bộ nhớ (memory-bound). Các kiến trúc serving phân tán giúp giảm đáng kể chi phí hạ tầng cho các nền tảng AI có throughput cao.",
    "whyItMattersByRole": {
-    "backend": "Làm nổi bật lý do tại sao các evaluation harness nội bộ phải tính đến sự tương đương về mặt ngữ nghĩa thay vì so khớp chuỗi nghiêm ngặt."
+    "backend": "Hiểu cách các topology phần cứng phân tán giảm thiểu độ trễ hàng đợi dưới tải trọng đồng thời lớn."
    },
    "sandbox": [
     {
      "type": "quiz",
-     "question": "Tại sao các benchmark truy vấn mã nguồn truyền thống lại phân loại sai các cách triển khai thay thế thành kết quả âm tính?",
+     "question": "Lợi ích chính của việc phân tách giai đoạn prefill và decode trong việc serve mô hình MoE là gì?",
      "options": [
-      "Chúng dựa vào việc so khớp token chính xác hoặc chuỗi AST thay vì sự tương đương về mặt ngữ nghĩa chức năng.",
-      "Chúng chỉ đánh giá các codebase Python 2.",
-      "Chúng thực thi tất cả mã nguồn bên trong một trình duyệt được sandbox.",
-      "Chúng giới hạn số chiều embedding ở mức 16 bit."
+      "Nó loại bỏ nhu cầu sử dụng tokenizer ở phía client.",
+      "Nó tối ưu hóa việc tận dụng tài nguyên phần cứng bằng cách cách ly các workload prefill compute-bound khỏi decode memory-bound.",
+      "Nó bắt buộc tất cả trọng số mô hình phải được lưu trữ trong bộ nhớ CPU thay vì bộ nhớ của accelerator.",
+      "Nó đảm bảo độ trễ mạng bằng không trên các triển khai đa vùng (multi-region)."
      ],
-     "correctIndex": 0,
-     "explanation": "Việc so khớp chuỗi nghiêm ngặt hoặc AST cứng nhắc phạt các biến thể phong cách hoặc thuật toán hợp lệ đạt được hành vi giống hệt nhau."
-    },
-    {
-     "type": "snippet",
-     "kind": "code",
-     "language": "python",
-     "fileName": "eval_equivalence.py",
-     "code": "from hypothesis import given, strategies as st\n\n@given(st.lists(st.integers()))\ndef test_alternative_implementations(xs):\n    assert bubble_sort(xs) == quick_sort(xs)\n",
-     "instructions": "Xác minh sự tương đương chức năng bằng kiểm thử dựa trên thuộc tính thay vì so sánh chuỗi."
+     "correctIndex": 1,
+     "explanation": "Prefill nặng về tính toán trong khi decode nặng về băng thông bộ nhớ; việc phân tán cho phép bạn scale và cấp phát tài nguyên phần cứng độc lập cho từng giai đoạn."
     }
    ],
    "share": {
-    "headline": "Sửa các evaluation harness RAG của bạn",
-    "tldr": "Các code benchmark truyền thống phạt các cách triển khai tương đương về mặt ngữ nghĩa thành false negative.",
+    "headline": "Scale inference throughput của MoE với serving phân tán",
+    "tldr": "Việc phân tách các giai đoạn prefill và decode trên hạ tầng TPU giúp tăng đáng kể throughput sinh token.",
     "teamUses": [
-     "Xem xét lại pipeline đánh giá truy vấn mã nguồn nội bộ để tìm các độ lệch so khớp chuỗi nghiêm ngặt.",
-     "Kết hợp kiểm thử dựa trên thuộc tính vào các quá trình validation đầu ra của model."
+     "Review lại topology cụm LLM serving hiện tại của chúng ta để tìm các điểm nghẽn prefill-decode tiềm năng.",
+     "Đánh giá các cấu hình SGLang cho các endpoint mô hình throughput cao nội bộ."
     ],
     "callToAction": null
    },
    "diagram": {
-    "title": "Độ Lệch Truy Vấn",
-    "caption": "Cách các benchmark phân loại sai mã nguồn hợp lệ",
+    "title": "Tách biệt Prefill-Decode",
+    "caption": "Pipeline serving phân tán",
     "rows": [
      [
       {
-       "label": "Query Code",
-       "sub": "Hàm A",
+       "label": "Client Request",
+       "sub": null,
        "tone": "neutral"
       },
       {
-       "label": "Bản Thay Thế Hợp Lệ",
-       "sub": "Đánh Dấu Là Âm Tính!",
-       "tone": "amber"
+       "label": "Prefill TPU",
+       "sub": "Compute bound",
+       "tone": "blue"
       },
       {
-       "label": "True Match",
-       "sub": "So Khớp Chuỗi Nghiêm Ngặt",
+       "label": "Decode TPU",
+       "sub": "Memory bound",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://huggingface.co/papers/2612.33656",
-   "sourceName": "HF Daily Papers"
+   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
+   "sourceName": "developers.googleblog.com"
+  },
+  {
+   "id": "zuora-agent-optimization-loop",
+   "tag": "agentic",
+   "difficulty": "advanced",
+   "readMinutes": 3,
+   "title": "Khép Kín Vòng Lặp Tối Ưu Hóa Agent Bằng Production Trace",
+   "tldr": "Zuora đã chuyển đổi agent xử lý sự cố của họ từ Claude Sonnet sang các mô hình Qwen open-weight sử dụng Amazon Bedrock AgentCore và SageMaker AI. Bằng cách áp dụng multi-turn reinforcement learning trực tiếp trên các trace từ production, họ đã nâng độ recall sự cố P2 từ 45.3% lên 93.3%.",
+   "whyItMatters": "Việc chỉ dựa vào các benchmark tổng hợp hoặc thủ thuật prompt engineering thủ công sẽ làm hạn chế độ tin cậy của agent trong production. Việc train các mô hình open-weight trên các trace thực thi thực tế tạo ra một vòng lặp phản hồi tự cải thiện mà không cần gán nhãn tốn kém từ con người.",
+   "whyItMattersByRole": {
+    "backend": "Học cách thu thập và cấu trúc telemetry từ production cũng như các trace của agent để fine-tune mô hình ở các bước tiếp theo.",
+    "staff": "Thiết lập các pipeline chuyển đổi các trường hợp lỗi thực tế thành các tập dữ liệu train reinforcement learning tự động."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "code",
+     "language": "python",
+     "fileName": "trace_filter.py",
+     "code": "def extract_successful_traces(production_logs):\n    dataset = []\n    for session in production_logs:\n        if session.get('resolved_without_human_intervention') and session.get('turns') > 1:\n            dataset.append({\n                \"prompt\": session['initial_alert'],\n                \"trajectory\": session['action_sequence'],\n                \"reward\": 1.0\n            })\n    return dataset",
+     "instructions": "Lọc các trace thực thi agent thành công để xây dựng một dataset train RL ngoại tuyến (offline)."
+    },
+    {
+     "type": "quiz",
+     "question": "Ưu điểm chính của việc sử dụng production trace cho agent reinforcement learning so với dataset tĩnh là gì?",
+     "options": [
+      "Production trace nắm bắt các edge case trong thế giới thực và tương tác nhiều lượt của người dùng mà các benchmark tĩnh bỏ sót.",
+      "Production trace loại bỏ hoàn toàn nhu cầu sử dụng hàm loss trong quá trình train.",
+      "Production trace ngăn không cho mô hình tạo ra lỗi cú pháp.",
+      "Production trace chạy hoàn toàn bên trong trình duyệt của client mà không cần tính toán ở server."
+     ],
+     "correctIndex": 0,
+     "explanation": "Các trace production thực tế phản ánh đúng ý định của người dùng, output từ tool lộn xộn và các trạng thái lỗi bất ngờ mà dataset tĩnh không thể tái tạo."
+    }
+   ],
+   "share": {
+    "headline": "Tối ưu hóa các on-call agent bằng reinforcement learning trên production trace",
+    "tldr": "Fine-tune các mô hình open-weight dựa trên các trace thực thi trực tiếp giúp cải thiện đáng kể độ recall và độ tin cậy trong production.",
+    "teamUses": [
+     "Log lại các quỹ đạo multi-turn của agent một cách có cấu trúc từ hệ thống tool nội bộ.",
+     "Xây dựng một eval pipeline đưa các trace xử lý sự cố thành công vào workflow train của chúng ta."
+    ],
+    "callToAction": "Bạn có muốn xem lại cách chúng ta thu thập agent trace trong middleware logging hiện tại không?"
+   },
+   "diagram": {
+    "title": "Vòng Lặp RL Trace",
+    "caption": "Từ production đến mô hình được fine-tune",
+    "rows": [
+     [
+      {
+       "label": "Production Traces",
+       "sub": null,
+       "tone": "neutral"
+      },
+      {
+       "label": "Bedrock / SageMaker",
+       "sub": "Multi-turn RL",
+       "tone": "blue"
+      },
+      {
+       "label": "Optimized Agent",
+       "sub": "93% recall",
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+   "sourceName": "aws.amazon.com"
+  },
+  {
+   "id": "vercel-drives-without-sandbox",
+   "tag": "agentic",
+   "difficulty": "beginner",
+   "readMinutes": 2,
+   "title": "Vercel Drives Có Thể Truy Cập Mà Không Cần Sandbox",
+   "tldr": "Vercel giờ đây cho phép đọc và ghi trực tiếp vào Vercel Drives thông qua REST API, JS/Python SDK và CLI mà không cần khởi động môi trường sandbox. Điều này giúp việc dàn dựng file (staging), trích xuất kết quả và backup trở nên mượt mà cho các workflow tự động.",
+   "whyItMatters": "Việc chạy agent hoặc background automation thường đòi hỏi phải dàn dựng file đầu vào hoặc lấy các artifact đã được tạo ra. Việc loại bỏ chi phí khởi động sandbox giúp đơn giản hóa việc tích hợp pipeline và đẩy nhanh các thao tác với file.",
+   "whyItMattersByRole": {
+    "fullstack": "Dễ dàng seed các test fixture hoặc kéo các tài sản do agent tạo ra trực tiếp từ deployment pipeline của bạn mà không cần container boilerplate."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "cli",
+     "language": "bash",
+     "fileName": "terminal",
+     "code": "vercel drive put ./test-fixtures/input.json drives://my-agent-drive/input.json",
+     "instructions": "Upload một file staging lên Vercel Drive qua CLI mà không cần sandbox."
+    },
+    {
+     "type": "quiz",
+     "question": "Lợi ích chính của việc truy cập Vercel Drives mà không cần sandbox là gì?",
+     "options": [
+      "Nó cho phép upload và retrieve file trực tiếp qua SDK hoặc CLI mà không mất chi phí khởi động container.",
+      "Nó biên dịch các file TypeScript thành WebAssembly tự động.",
+      "Nó thay thế nhu cầu sử dụng cơ sở dữ liệu trong ứng dụng của bạn.",
+      "Nó tăng giới hạn kích thước file tối đa lên một terabyte."
+     ],
+     "correctIndex": 0,
+     "explanation": "Việc truy cập trực tiếp qua API và CLI giúp lập trình viên dàn dựng file hoặc lấy kết quả ngay lập tức mà không phải chờ container sandbox khởi động."
+    }
+   ],
+   "share": {
+    "headline": "Tương tác với Vercel Drives ngay lập tức không cần chi phí sandboxing",
+    "tldr": "Sử dụng Vercel CLI hoặc SDK để đọc và ghi file trên drive trực tiếp trong các deployment và agent pipeline của bạn.",
+    "teamUses": [
+     "Tích hợp việc upload file drive vào các script test trước khi deploy của chúng ta.",
+     "Tự động hóa việc trích xuất kết quả từ các lượt chạy agent bằng Python SDK của Vercel."
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "Vercel Drives",
+    "caption": "Đường dẫn truy cập SDK/CLI trực tiếp",
+    "rows": [
+     [
+      {
+       "label": "SDK / CLI",
+       "sub": null,
+       "tone": "neutral"
+      },
+      {
+       "label": "Vercel Drives",
+       "sub": "No sandbox needed",
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox",
+   "sourceName": "vercel.com"
   }
  ]
 }
