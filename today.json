@@ -1,260 +1,58 @@
 {
- "id": "briefing-2026-12-24",
- "date": "2026-12-24T00:00:00.000",
- "headline": "NiHi A.I. Briefing: MCP Observability, TPU Scaling, & Agent Optimization",
+ "id": "briefing-2026-12-25",
+ "date": "2026-12-25T00:00:00.000",
+ "headline": "WebsiteBench, Third-Party Agent Guardrails & SQLite OTel Traces",
  "audioUri": "today.mp3",
- "durationMs": 124464,
+ "durationMs": 120384,
  "keyTakeaways": [
-  "Monitor Model Context Protocol payload sizes to prevent silent context window bloat in autonomous coding agents.",
-  "Leverage disaggregated serving architectures to maximize hardware throughput for mixture-of-experts models.",
-  "Close the agent optimization loop by fine-tuning open-weight models directly on production execution traces."
+  "WebsiteBench evaluates AI agents on rebuilding full-stack reference sites via browser exploration over 16 hours.",
+  "Amazon Bedrock AgentCore now delegates safety decisions to third-party guardrails operating outside agent code.",
+  "Datasette integrates OpenTelemetry traces to help diagnose and fix slow SQL queries directly from production telemetry."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Intro",
-   "text": "Welcome back to NiHi A.I., your daily technical briefing for senior software engineers building with Claude Code, Cursor, and multi-agent systems. Today we are breaking down four critical engineering updates from the trenches of model serving, protocol observability, and agentic reinforcement learning."
+   "text": "Welcome back to NiHi A.I., your daily briefing for senior software engineers building with advanced coding agents and multi-agent workflows. Today we cover WebsiteBench evaluating full-stack site generation, third-party guardrails in Amazon Bedrock AgentCore, and OpenTelemetry tracing inside Datasette. Let us dive straight in."
   },
   {
-   "startMs": 17592,
-   "title": "MCP Observability now shows response sizes",
-   "text": "First up, Vercel added response size tracking to Model Context Protocol observability. Since coding agents read every byte returned by your tools, unoptimized database dumps or verbose logs can silently devour their context window. Monitoring these payload sizes is now essential for keeping multi-agent sessions stable and cost-effective."
+   "startMs": 19872,
+   "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+   "text": "Our first story explores WebsiteBench, a new benchmark testing whether AI agents can recreate complex full-stack websites purely through browser exploration. Agents are given sixteen hours to inspect a reference site, explore its behavior, and build a functional replica without source code access. This stress-tests autonomous agents on long-horizon visual and behavioral fidelity, pushing past unit-test domains into real-world product engineering."
   },
   {
-   "startMs": 38496,
-   "title": "Disaggregated Serving for Hybrid MoE Models",
-   "text": "Next, Google shared a deep dive into serving hybrid mixture of experts models on TPUs using SGLang and Torch T P U. By disaggregating prefill and decode stages, runtime kernel heuristics and XLA fusions achieved up to 45 thousand tokens per second per chip, outperforming colocated setups by up to 62 percent."
+   "startMs": 47136,
+   "title": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
+   "text": "Next up, Amazon Bedrock AgentCore has introduced native support for third-party guardrails. Instead of relying solely on internal agent logic for safety, you can now route prompts, model responses, and tool interactions through external security providers. The AgentCore policy engine makes the final allow or deny decision completely outside the agent code, establishing a robust perimeter for enterprise compliance."
   },
   {
-   "startMs": 59568,
-   "title": "Zuora closes the agent optimization loop",
-   "text": "In agent optimization news, Zuora migrated their incident-triage agent from proprietary models to an open-weight Qwen model using Amazon Bedrock AgentCore and SageMaker A I. By running multi-turn reinforcement learning directly on production traces without human labeling, they boosted P2 incident recall from 45 to 93 percent on live shadow traffic."
+   "startMs": 72168,
+   "title": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)",
+   "text": "In our third story, Simon Willison highlights how Alex Garcia added OpenTelemetry support to Datasette. By exporting standard traces, engineers can isolate slow SQL queries and database bottlenecks within their existing observability pipelines, making performance tuning much faster in lightweight SQLite environments."
   },
   {
-   "startMs": 81528,
-   "title": "Vercel Drives are now accessible without a Sandbox",
-   "text": "Finally, Vercel announced that Vercel Drives can now be accessed directly without spinning up a sandbox. Using the JavaScript and Python SDKs or the Vercel C L I, you can upload files before an agent runs, download results programmatically, or back up drive states with zero infrastructure overhead."
-  },
-  {
-   "startMs": 100368,
+   "startMs": 91560,
    "title": "Takeaways",
-   "text": "To wrap things up for today, watch out for large Model Context Protocol payloads that bloat your agent context, look into disaggregated serving if you are managing high-throughput inference clusters, and consider turning production traces into reinforcement learning datasets for your custom agents."
+   "text": "To wrap up today's technical briefing, remember three key points. First, benchmark agents against end-to-end user experiences, not just isolated functions. Second, decouple safety checks from agent prompt execution using external policy layers. Third, leverage OpenTelemetry to debug database bottlenecks instantly."
   },
   {
-   "startMs": 117096,
+   "startMs": 111984,
    "title": "Outro",
-   "text": "That is all for today's NiHi A.I. briefing. Keep shipping, stay critical of your token budgets, and we will see you tomorrow."
+   "text": "Thank you for listening to NiHi A.I. Tune in tomorrow for more deep dives into agentic engineering, model releases, and multi-agent workflows."
   }
  ],
  "items": [
   {
-   "id": "mcp-observability-response-sizes",
-   "tag": "mcp",
-   "difficulty": "intermediate",
-   "readMinutes": 2,
-   "title": "MCP Observability Now Tracks Response Sizes",
-   "tldr": "Vercel's MCP Observability tab now displays response byte sizes for every tool call. This visibility helps engineers prevent autonomous coding agents from choking on massive, unpaginated tool outputs.",
-   "whyItMatters": "Unbounded tool responses silently consume the agent's context window, degrading reasoning quality and increasing API latency and costs. Tracking payload sizes lets you catch runaway queries before they derail multi-agent workflows.",
-   "whyItMattersByRole": {
-    "backend": "Catch N+1 queries or massive JSON blobs returned by internal API tools before they bloat agent memory.",
-    "fullstack": "Ensure frontend debugging tools exposed via MCP do not dump excessive DOM trees into the model context."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "mcpConfig",
-     "language": "json",
-     "fileName": ".mcp.json",
-     "code": "{\n  \"mcpServers\": {\n    \"internal-docs\": {\n      \"command\": \"node\",\n      \"args\": [\"./dist/index.js\"],\n      \"env\": {\n        \"MAX_RESPONSE_BYTES\": \"1048576\"\n      }\n    }\n  }\n}",
-     "instructions": "Configure your MCP server logging or inspect output limits in your client config."
-    },
-    {
-     "type": "quiz",
-     "question": "Why is monitoring MCP response payload size critical for autonomous coding agents?",
-     "options": [
-      "It prevents large payloads from exhausting the agent's context window and degrading reasoning quality.",
-      "It is required by the HTTP/3 specification for all JSON-RPC framing.",
-      "It stops the Model Context Protocol from encrypting traffic.",
-      "It automatically compresses database queries into SQL bytecode."
-     ],
-     "correctIndex": 0,
-     "explanation": "Coding agents read every byte returned by tools; large payloads quickly consume available context tokens, leading to context thrashing and poor generation performance."
-    }
-   ],
-   "share": {
-    "headline": "Track MCP payload sizes to protect agent context windows",
-    "tldr": "Vercel's new MCP observability metrics expose response sizes so you can spot and fix verbose tool outputs.",
-    "teamUses": [
-     "Audit all custom MCP server tools to ensure pagination or field filtering is enforced.",
-     "Set up alerts for any tool response exceeding 100 kilobytes in local agent debugging runs."
-    ],
-    "callToAction": "Let's pair on auditing our internal MCP tools for context bloat this afternoon."
-   },
-   "diagram": {
-    "title": "MCP Context Bloat",
-    "caption": "How large tool outputs impact agent reasoning",
-    "rows": [
-     [
-      {
-       "label": "Tool Call",
-       "sub": "Query database",
-       "tone": "neutral"
-      },
-      {
-       "label": "Raw Output",
-       "sub": "500KB JSON dump",
-       "tone": "amber"
-      },
-      {
-       "label": "Agent Context",
-       "sub": "Window exhausted",
-       "tone": "violet"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://vercel.com/changelog/mcp-observability-now-shows-response-sizes",
-   "sourceName": "vercel.com"
-  },
-  {
-   "id": "disaggregated-serving-moe-tpu",
-   "tag": "perf",
-   "difficulty": "advanced",
-   "readMinutes": 4,
-   "title": "Disaggregated Serving for Hybrid MoE Models on TPUs",
-   "tldr": "Google detailed runtime kernel heuristics and XLA fusions for serving hybrid MoE models using SGLang and TorchTPU. The disaggregated topology achieves up to 45k tokens per second per chip, outperforming colocated setups by up to 62 percent.",
-   "whyItMatters": "Scaling large mixture-of-experts models efficiently requires separating compute-bound prefill phases from memory-bound decode phases. Disaggregated serving architectures dramatically lower infrastructure costs for high-throughput AI platforms.",
-   "whyItMattersByRole": {
-    "backend": "Understand how disaggregated hardware topologies minimize queue latency under heavy concurrent load."
-   },
-   "sandbox": [
-    {
-     "type": "quiz",
-     "question": "What is the primary benefit of disaggregating prefill and decode phases in MoE model serving?",
-     "options": [
-      "It eliminates the need for any tokenizer on the client side.",
-      "It optimizes hardware resource utilization by isolating compute-bound prefill from memory-bound decode workloads.",
-      "It forces all model weights to be stored in CPU memory rather than accelerator memory.",
-      "It guarantees zero network latency across multi-region deployments."
-     ],
-     "correctIndex": 1,
-     "explanation": "Prefill is compute-intensive while decode is memory-bandwidth-intensive; disaggregation lets you scale and allocate hardware resources independently for each phase."
-    }
-   ],
-   "share": {
-    "headline": "Scale MoE inference throughput with disaggregated serving",
-    "tldr": "Disaggregating prefill and decode stages on TPU infrastructure significantly boosts token generation throughput.",
-    "teamUses": [
-     "Review our current LLM serving cluster topology for potential prefill-decode bottlenecks.",
-     "Evaluate SGLang configurations for internal high-throughput model endpoints."
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Prefill-Decode Split",
-    "caption": "Disaggregated serving pipeline",
-    "rows": [
-     [
-      {
-       "label": "Client Request",
-       "sub": null,
-       "tone": "neutral"
-      },
-      {
-       "label": "Prefill TPU",
-       "sub": "Compute bound",
-       "tone": "blue"
-      },
-      {
-       "label": "Decode TPU",
-       "sub": "Memory bound",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
-   "sourceName": "developers.googleblog.com"
-  },
-  {
-   "id": "zuora-agent-optimization-loop",
-   "tag": "agentic",
+   "id": "website-bench",
+   "tag": "evals",
    "difficulty": "advanced",
    "readMinutes": 3,
-   "title": "Closing the Agent Optimization Loop with Production Traces",
-   "tldr": "Zuora transitioned their incident-triage agent from Claude Sonnet to open-weight Qwen models using Amazon Bedrock AgentCore and SageMaker AI. By applying multi-turn reinforcement learning directly to production traces, they raised P2 incident recall from 45.3% to 93.3%.",
-   "whyItMatters": "Relying solely on synthetic benchmarks or manual prompt engineering caps agent reliability in production. Training open-weight models on real execution traces creates a self-improving feedback loop without requiring costly human labeling.",
+   "title": "WebsiteBench: Evaluating End-to-End Agent Site Reconstruction",
+   "tldr": "WebsiteBench evaluates AI agents on rebuilding 70 full-stack reference websites through 16 hours of browser exploration. Agents must match both visual appearance and runtime behavior without accessing source code.",
+   "whyItMatters": "Highlights the horizon of autonomous agent capabilities, shifting evaluation from isolated coding benchmarks to long-running, multi-modal application development.",
    "whyItMattersByRole": {
-    "backend": "Learn how to capture and structure production telemetry and agent traces for downstream model fine-tuning.",
-    "staff": "Establish pipelines that convert real-world failure cases into automated reinforcement learning training sets."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "code",
-     "language": "python",
-     "fileName": "trace_filter.py",
-     "code": "def extract_successful_traces(production_logs):\n    dataset = []\n    for session in production_logs:\n        if session.get('resolved_without_human_intervention') and session.get('turns') > 1:\n            dataset.append({\n                \"prompt\": session['initial_alert'],\n                \"trajectory\": session['action_sequence'],\n                \"reward\": 1.0\n            })\n    return dataset",
-     "instructions": "Filter successful agent execution traces to build an offline RL training dataset."
-    },
-    {
-     "type": "quiz",
-     "question": "What is the key advantage of using production traces for agent reinforcement learning over static datasets?",
-     "options": [
-      "Production traces capture real-world edge cases and multi-turn user interactions that static benchmarks miss.",
-      "Production traces completely eliminate the need for any loss function during training.",
-      "Production traces prevent models from ever generating syntax errors.",
-      "Production traces run entirely inside the client browser without server compute."
-     ],
-     "correctIndex": 0,
-     "explanation": "Real production traces reflect actual user intent, messy tool outputs, and unexpected failure modes that static datasets cannot replicate."
-    }
-   ],
-   "share": {
-    "headline": "Optimize on-call agents using production trace reinforcement learning",
-    "tldr": "Fine-tuning open-weight models on live execution traces dramatically improves production recall and reliability.",
-    "teamUses": [
-     "Log structured multi-turn agent trajectories from our internal tooling.",
-     "Build an evaluation pipeline that feeds successful incident resolution traces into our training workflow."
-    ],
-    "callToAction": "Want to review how we capture agent traces in our current logging middleware?"
-   },
-   "diagram": {
-    "title": "RL Trace Loop",
-    "caption": "From production to fine-tuned model",
-    "rows": [
-     [
-      {
-       "label": "Production Traces",
-       "sub": null,
-       "tone": "neutral"
-      },
-      {
-       "label": "Bedrock / SageMaker",
-       "sub": "Multi-turn RL",
-       "tone": "blue"
-      },
-      {
-       "label": "Optimized Agent",
-       "sub": "93% recall",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
-   "sourceName": "aws.amazon.com"
-  },
-  {
-   "id": "vercel-drives-without-sandbox",
-   "tag": "agentic",
-   "difficulty": "beginner",
-   "readMinutes": 2,
-   "title": "Vercel Drives Accessible Without a Sandbox",
-   "tldr": "Vercel now allows direct read and write access to Vercel Drives via REST API, JS/Python SDKs, and CLI without starting a sandbox environment. This makes file staging, result extraction, and backups frictionless for automated workflows.",
-   "whyItMatters": "Running agents or background automation often requires staging input files or retrieving generated artifacts. Removing sandbox startup overhead simplifies pipeline integration and speeds up file operations.",
-   "whyItMattersByRole": {
-    "fullstack": "Easily seed test fixtures or pull agent-generated assets directly from your deployment pipeline without container boilerplate."
+    "frontend": "Tests how effectively agents handle complex styling, state management, and user interactions without source reference.",
+    "staff": "Provides a rigorous empirical baseline for assessing whether coding agents can handle multi-day architectural epics."
    },
    "sandbox": [
     {
@@ -262,50 +60,260 @@
      "kind": "cli",
      "language": "bash",
      "fileName": "terminal",
-     "code": "vercel drive put ./test-fixtures/input.json drives://my-agent-drive/input.json",
-     "instructions": "Upload a staging file to your Vercel Drive via the CLI without a sandbox."
+     "code": "npx playwright test --config=websitebench.config.ts",
+     "instructions": "Run headless browser assertions against your local agent build"
     },
     {
      "type": "quiz",
-     "question": "What is the primary benefit of accessing Vercel Drives without a sandbox?",
+     "question": "What primary constraint defines the WebsiteBench task setup for participating AI agents?",
      "options": [
-      "It allows direct file upload and retrieval via SDK or CLI without container startup overhead.",
-      "It compiles TypeScript files into WebAssembly automatically.",
-      "It replaces the need for any database in your application.",
-      "It increases the maximum file size limit to one terabyte."
+      "Agents have direct read access to the reference website's Git repository",
+      "Agents have 16 hours to explore a reference website via browser and build an offline replica",
+      "Agents are restricted to pure backend API mocks without visual feedback",
+      "Agents must complete the build in under 5 minutes using zero-shot generation"
      ],
-     "correctIndex": 0,
-     "explanation": "Direct API and CLI access lets developers stage files or pull results instantly without waiting for a sandbox container to spin up."
+     "correctIndex": 1,
+     "explanation": "WebsiteBench gives agents 16 hours to explore a reference website through a browser and construct a matching offline replica."
     }
    ],
    "share": {
-    "headline": "Interact with Vercel Drives instantly without sandboxing overhead",
-    "tldr": "Use the Vercel CLI or SDKs to read and write drive files directly in your deployment and agent pipelines.",
+    "headline": "WebsiteBench: Stress-Testing Long-Horizon Agent Capabilities",
+    "tldr": "New benchmark tests agent capability to rebuild full-stack sites via browser exploration alone.",
     "teamUses": [
-     "Incorporate drive file uploads into our pre-deployment test scripts.",
-     "Automate result extraction from agent runs using the Vercel Python SDK."
+     "Use browser-driven validation loops in our CI pipelines for generated UI components",
+     "Establish time-box limits for autonomous feature spike generation"
     ],
-    "callToAction": null
+    "callToAction": "Want to test an agentic spike on our staging frontend? Let us pair up."
    },
    "diagram": {
-    "title": "Vercel Drives",
-    "caption": "Direct SDK/CLI access path",
+    "title": "Evaluation Loop",
+    "caption": "WebsiteBench architecture",
     "rows": [
      [
       {
-       "label": "SDK / CLI",
-       "sub": null,
-       "tone": "neutral"
+       "label": "Reference Site",
+       "sub": "Live browser target",
+       "tone": "blue"
       },
       {
-       "label": "Vercel Drives",
-       "sub": "No sandbox needed",
+       "label": "Agent Explorer",
+       "sub": "16-hour run limit",
+       "tone": "violet"
+      },
+      {
+       "label": "Replica Build",
+       "sub": "Offline matching",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox",
+   "sourceUrl": "https://huggingface.co/papers/2612.39766",
+   "sourceName": "huggingface.co"
+  },
+  {
+   "id": "bedrock-guardrails",
+   "tag": "agentic",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Third-Party Guardrails in Amazon Bedrock AgentCore",
+   "tldr": "Amazon Bedrock AgentCore now supports external security guardrails. Security checks run outside the agent code to enforce strict allow or deny decisions on prompts and responses.",
+   "whyItMatters": "Decouples security governance from agent prompt logic, ensuring consistent enterprise compliance regardless of model updates.",
+   "whyItMattersByRole": {
+    "backend": "Simplifies integration with existing enterprise security perimeters and policy engines.",
+    "staff": "Eliminates prompt injection vulnerability vectors by placing enforcement at the infrastructure boundary."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "config",
+     "language": "json",
+     "fileName": "agentcore-policy.json",
+     "code": "{\n  \"guardrailConfig\": {\n    \"enforcementAction\": \"DENY\",\n    \"thirdPartyProvider\": \"enterprise-sec-proxy\",\n    \"timeoutMs\": 250\n  }\n}",
+     "instructions": "Configure an external guardrail hook in AgentCore"
+    },
+    {
+     "type": "quiz",
+     "question": "Where is the final allow or deny decision made when using third-party guardrails in AgentCore?",
+     "options": [
+      "Inside the LLM system prompt instructions",
+      "Directly within the agent's core Python application code",
+      "Outside the agent's code via the AgentCore policy engine",
+      "Manually by a human reviewer for every single token"
+     ],
+     "correctIndex": 2,
+     "explanation": "AgentCore policy makes the final allow or deny decision outside the agent's code."
+    }
+   ],
+   "share": {
+    "headline": "Securing Multi-Agent Systems with External Guardrails",
+    "tldr": "Bedrock AgentCore lets you offload safety and policy enforcement to third-party providers outside agent code.",
+    "teamUses": [
+     "Audit our MCP tool call payloads against external enterprise compliance rules",
+     "Implement fail-closed security proxies for all production coding agents"
+    ],
+    "callToAction": "Let us review our agent permission boundaries together this week."
+   },
+   "diagram": {
+    "title": "Guardrail Flow",
+    "caption": "Policy enforcement layer",
+    "rows": [
+     [
+      {
+       "label": "Agent Prompt",
+       "sub": null,
+       "tone": "neutral"
+      },
+      {
+       "label": "AgentCore Policy",
+       "sub": null,
+       "tone": "amber"
+      },
+      {
+       "label": "External Guardrail",
+       "sub": null,
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+   "sourceName": "aws.amazon.com"
+  },
+  {
+   "id": "datasette-opentelemetry",
+   "tag": "perf",
+   "difficulty": "intermediate",
+   "readMinutes": 2,
+   "title": "Using OpenTelemetry Traces in Datasette to Fix Slow SQL",
+   "tldr": "Datasette now supports native OpenTelemetry tracing added by Alex Garcia. Engineers can trace database query execution paths and diagnose slow SQL directly from production monitoring tools.",
+   "whyItMatters": "Bridges the observability gap in lightweight data tools, allowing teams to profile SQLite queries with enterprise-grade telemetry.",
+   "whyItMattersByRole": {
+    "backend": "Enables precise profiling of database connection pools and query duration percentiles without custom logging wrappers."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "cli",
+     "language": "bash",
+     "fileName": "terminal",
+     "code": "datasette data.db --setting otel_exporter_otlp_endpoint http://localhost:4317",
+     "instructions": "Start Datasette with OpenTelemetry exporter enabled"
+    },
+    {
+     "type": "quiz",
+     "question": "What tracing standard was recently added to Datasette by Alex Garcia?",
+     "options": [
+      "Jaeger Native Protocol",
+      "OpenTelemetry Traces",
+      "Datadog DogStatsD",
+      "Prometheus Metrics"
+     ],
+     "correctIndex": 1,
+     "explanation": "Alex Garcia added OpenTelemetry support to Datasette to help trace and fix slow SQL queries."
+    }
+   ],
+   "share": {
+    "headline": "Tracing SQLite Performance with OpenTelemetry in Datasette",
+    "tldr": "Datasette's new OpenTelemetry integration simplifies profiling and diagnosing slow SQL queries.",
+    "teamUses": [
+     "Instrument our local SQLite development databases for distributed trace collection",
+     "Analyze query latency bottlenecks in agent-generated database migrations"
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "OTel Tracing",
+    "caption": "Datasette telemetry pipeline",
+    "rows": [
+     [
+      {
+       "label": "Datasette Query",
+       "sub": null,
+       "tone": "blue"
+      },
+      {
+       "label": "OTel Exporter",
+       "sub": null,
+       "tone": "violet"
+      },
+      {
+       "label": "Trace Collector",
+       "sub": null,
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
+   "sourceName": "simonwillison.net"
+  },
+  {
+   "id": "glm-vercel-token-pass",
+   "tag": "modelRelease",
+   "difficulty": "beginner",
+   "readMinutes": 2,
+   "title": "GLM 5.4 Available on Vercel Token Pass",
+   "tldr": "Z.ai's GLM 5.4 is now available on Vercel Token Pass as zai/glm-5.4. Built on a Loop Transformer architecture, it supports a 1M token context window for multimodal coding agents.",
+   "whyItMatters": "Expands model choice for developers building agentic workflows on Vercel, offering large context capacity for repository-scale code generation.",
+   "whyItMattersByRole": {
+    "fullstack": "Leverage a 1M context window to feed entire frontend and backend modules into the model simultaneously."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "code",
+     "language": "typescript",
+     "fileName": "ai-route.ts",
+     "code": "import { createOpenAI } from '@ai-sdk/openai';\n\nconst zai = createOpenAI({\n  baseURL: 'https://api.vercel.ai/v1',\n  apiKey: process.env.VERCEL_TOKEN_PASS_KEY,\n});\n\nexport const model = zai('zai/glm-5.4');",
+     "instructions": "Initialize GLM 5.4 via Vercel AI SDK"
+    },
+    {
+     "type": "quiz",
+     "question": "What is the context window size of GLM 5.4 on Vercel Token Pass?",
+     "options": [
+      "128K tokens",
+      "512K tokens",
+      "1M tokens",
+      "2M tokens"
+     ],
+     "correctIndex": 2,
+     "explanation": "GLM 5.4 features a 1 million token context window."
+    }
+   ],
+   "share": {
+    "headline": "Integrating GLM 5.4 for Large-Context Coding Agents",
+    "tldr": "Z.ai's GLM 5.4 model is now accessible via Vercel Token Pass with a 1M token context window.",
+    "teamUses": [
+     "Test repository-wide refactoring using GLM 5.4's 1M token context window",
+     "Compare agent completion quality between GLM 5.4 and existing Claude models"
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "Model Access",
+    "caption": "Vercel integration path",
+    "rows": [
+     [
+      {
+       "label": "Vercel SDK",
+       "sub": null,
+       "tone": "neutral"
+      },
+      {
+       "label": "Token Pass",
+       "sub": null,
+       "tone": "blue"
+      },
+      {
+       "label": "GLM 5.4",
+       "sub": null,
+       "tone": "violet"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass",
    "sourceName": "vercel.com"
   }
  ]

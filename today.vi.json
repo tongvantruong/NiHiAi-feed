@@ -1,260 +1,58 @@
 {
- "id": "briefing-2026-12-24-vi",
- "date": "2026-12-24T00:00:00.000",
- "headline": "Bản tin NiHi A.I.: MCP Observability, TPU Scaling & Tối ưu hóa Agent",
+ "id": "briefing-2026-12-25-vi",
+ "date": "2026-12-25T00:00:00.000",
+ "headline": "WebsiteBench, Third-Party Agent Guardrails & SQLite OTel Traces",
  "audioUri": "today.vi.mp3",
- "durationMs": 126310,
+ "durationMs": 116900,
  "keyTakeaways": [
-  "Theo dõi dung lượng payload của Model Context Protocol để tránh tình trạng phình to context window ngầm trong các autonomous coding agent.",
-  "Tận dụng kiến trúc serving phân tán (disaggregated) để tối đa hóa throughput phần cứng cho các mô hình mixture-of-experts.",
-  "Khép kín vòng lặp tối ưu hóa agent bằng cách fine-tune các mô hình open-weight trực tiếp trên trace thực thi từ production."
+  "WebsiteBench eval các AI agent trong việc dựng lại toàn bộ full-stack reference site chỉ qua việc duyệt browser trong 16 giờ.",
+  "Amazon Bedrock AgentCore hiện đã ủy quyền các quyết định về safety cho guardrail của bên thứ ba hoạt động độc lập bên ngoài agent code.",
+  "Datasette tích hợp OpenTelemetry traces giúp chẩn đoán và xử lý các câu query SQL chậm trực tiếp từ production telemetry."
  ],
  "transcript": [
   {
    "startMs": 0,
-   "title": "Giới thiệu",
-   "text": "Chào mừng bạn quay trở lại với bản tin kỹ thuật hàng ngày NiHi A.I. dành cho các senior software engineer đang xây dựng ứng dụng với Claude Code, Cursor và các hệ thống multi-agent. Hôm nay chúng ta sẽ phân tích bốn cập nhật kỹ thuật quan trọng từ các mảng model serving, protocol observability và reinforcement learning cho agent."
+   "title": "Intro",
+   "text": "Chào mừng quay trở lại với NiHi A.I., bản tin tổng hợp hàng ngày dành cho senior software engineer đang phát triển ứng dụng với coding agent nâng cao và multi-agent workflow. Hôm nay chúng ta sẽ tìm hiểu về WebsiteBench dùng để eval khả năng dựng full-stack site, third-party guardrails trong Amazon Bedrock AgentCore, và OpenTelemetry tracing bên trong Datasette. Cùng bắt đầu ngay nhé."
   },
   {
-   "startMs": 18070,
-   "title": "MCP Observability giờ đây hiển thị kích thước response",
-   "text": "Đầu tiên, Vercel đã bổ sung tính năng theo dõi kích thước response vào MCP observability. Vì các coding agent đọc từng byte do tool của bạn trả về, các database dump không được tối ưu hoặc log dài dòng có thể ngốn sạch context window của chúng một cách âm thầm. Việc theo dõi dung lượng payload này hiện rất thiết yếu để giữ cho các phiên multi-agent ổn định và tiết kiệm chi phí."
+   "startMs": 20790,
+   "title": "WebsiteBench: Liệu AI Agent có thể dựng lại Website chỉ bằng cách duyệt Browser?",
+   "text": "Chủ đề đầu tiên xoay quanh WebsiteBench, một benchmark mới kiểm tra khả năng tái lập các website full-stack phức tạp của AI agent hoàn toàn qua việc khám phá trên browser. Các agent được cấp 16 tiếng để kiểm tra reference site, tìm hiểu hành vi và dựng lại một bản replica hoàn chỉnh mà không cần truy cập source code. Điều này giúp stress-test các autonomous agent về độ chính xác lâu dài cả về visual lẫn hành vi, vượt ra khỏi phạm vi unit-test thông thường để tiến vào kỹ thuật phát triển sản phẩm thực tế."
   },
   {
-   "startMs": 38140,
-   "title": "Serving phân tán cho các mô hình Hybrid MoE",
-   "text": "Tiếp theo, Google đã chia sẻ một bài phân tích chuyên sâu về cách serve các mô hình mixture of experts lai trên TPU sử dụng SGLang và Torch TPU. Bằng cách tách biệt giai đoạn prefill và decode, các runtime kernel heuristic và XLA fusion đã đạt tới 45 nghìn token mỗi giây cho mỗi chip, vượt trội hơn các thiết lập đặt chung (colocated) lên tới 62 phần trăm."
+   "startMs": 47420,
+   "title": "Đưa third-party guardrails vào AI agent trong Amazon Bedrock AgentCore",
+   "text": "Tiếp theo, Amazon Bedrock AgentCore đã bổ sung native support cho third-party guardrails. Thay vì chỉ dựa vào logic nội bộ của agent để đảm bảo safety, giờ đây bạn có thể định tuyến prompts, model responses và các tương tác tool qua các security provider bên ngoài. Policy engine của AgentCore sẽ đưa ra quyết định allow hoặc deny cuối cùng hoàn toàn độc lập với agent code, thiết lập một hàng rào bảo mật vững chắc đáp ứng enterprise compliance."
   },
   {
-   "startMs": 58770,
-   "title": "Zuora khép kín vòng lặp tối ưu hóa agent",
-   "text": "Trong tin tức về tối ưu hóa agent, Zuora đã chuyển dịch agent xử lý sự cố (incident-triage) từ các mô hình độc quyền sang mô hình Qwen open-weight bằng cách sử dụng Amazon Bedrock AgentCore và SageMaker A I. Bằng cách chạy multi-turn reinforcement learning trực tiếp trên các trace từ production mà không cần gán nhãn thủ công, họ đã nâng độ recall của sự cố P2 từ 45 lên 93 phần trăm trên môi trường shadow traffic thực tế."
+   "startMs": 71410,
+   "title": "Dùng OpenTelemetry Traces trong Datasette để tối ưu SQL chậm (Datasette Advent Day 22)",
+   "text": "Ở câu chuyện thứ ba, Simon Willison chia sẻ cách Alex Garcia bổ sung hỗ trợ OpenTelemetry vào Datasette. Bằng việc export standard traces, kỹ sư có thể cô lập các câu query SQL chậm và các điểm nghẽn database ngay trong observability pipeline hiện có, giúp tuning performance nhanh hơn nhiều trong các môi trường SQLite gọn nhẹ."
   },
   {
-   "startMs": 83000,
-   "title": "Vercel Drives giờ đã có thể truy cập mà không cần Sandbox",
-   "text": "Cuối cùng, Vercel thông báo rằng Vercel Drives giờ có thể được truy cập trực tiếp mà không cần khởi chạy sandbox. Sử dụng JavaScript SDK, Python SDK hoặc Vercel CLI, bạn có thể upload file trước khi agent chạy, download kết quả theo chương trình (programmatically) hoặc backup trạng thái drive mà không tốn chi phí quản lý hạ tầng."
+   "startMs": 89960,
+   "title": "Takeaways",
+   "text": "Tổng kết bản tin kỹ thuật hôm nay với ba điểm mấu chốt. Thứ nhất, hãy benchmark agent dựa trên trải nghiệm người dùng end-to-end chứ không chỉ các hàm riêng lẻ. Thứ hai, tách biệt các kiểm tra safety khỏi quá trình thực thi prompt của agent bằng các policy layer bên ngoài. Thứ ba, tận dụng OpenTelemetry để debug các điểm nghẽn database ngay tức thì."
   },
   {
-   "startMs": 101870,
-   "title": "Tổng kết",
-   "text": "Khép lại bản tin hôm nay, hãy lưu ý các payload Model Context Protocol lớn làm phình to context của agent, tìm hiểu về serving phân tán nếu bạn đang quản lý các cụm inference throughput cao, và cân nhắc chuyển đổi các trace production thành dataset reinforcement learning cho các custom agent của bạn."
-  },
-  {
-   "startMs": 118560,
-   "title": "Lời kết",
-   "text": "Đó là toàn bộ nội dung trong bản tin NiHi A.I. hôm nay. Tiếp tục đẩy code, kiểm soát chặt token budget của bạn và hẹn gặp lại bạn vào ngày mai."
+   "startMs": 107870,
+   "title": "Outro",
+   "text": "Cảm ơn bạn đã lắng nghe NiHi A.I. Hẹn gặp lại vào ngày mai để tiếp tục đào sâu về agentic engineering, các bản phát hành model mới và multi-agent workflows."
   }
  ],
  "items": [
   {
-   "id": "mcp-observability-response-sizes",
-   "tag": "mcp",
-   "difficulty": "intermediate",
-   "readMinutes": 2,
-   "title": "MCP Observability Giờ Đã Theo Dõi Kích Thước Response",
-   "tldr": "Tab MCP Observability của Vercel giờ đây hiển thị kích thước tính bằng byte của response cho mọi lần gọi tool. Khả năng hiển thị này giúp kỹ sư ngăn chặn tình trạng autonomous coding agent bị nghẽn do output từ tool quá lớn và không phân trang.",
-   "whyItMatters": "Các response từ tool không giới hạn kích thước sẽ ngầm tiêu thụ context window của agent, làm giảm chất lượng suy luận đồng thời tăng độ trễ API và chi phí. Việc theo dõi kích thước payload giúp bạn bắt được các câu lệnh chạy lố (runaway query) trước khi chúng làm hỏng các workflow multi-agent.",
-   "whyItMattersByRole": {
-    "backend": "Bắt kịp các câu lệnh N+1 hoặc các JSON blob khổng lồ trả về từ các công cụ API nội bộ trước khi chúng làm phình bộ nhớ của agent.",
-    "fullstack": "Đảm bảo các công cụ debug frontend được expose qua MCP không đổ quá nhiều cây DOM vào context của mô hình."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "mcpConfig",
-     "language": "json",
-     "fileName": ".mcp.json",
-     "code": "{\n  \"mcpServers\": {\n    \"internal-docs\": {\n      \"command\": \"node\",\n      \"args\": [\"./dist/index.js\"],\n      \"env\": {\n        \"MAX_RESPONSE_BYTES\": \"1048576\"\n      }\n    }\n  }\n}",
-     "instructions": "Cấu hình logging cho MCP server của bạn hoặc kiểm tra các giới hạn output trong cấu hình client của bạn."
-    },
-    {
-     "type": "quiz",
-     "question": "Tại sao việc giám sát kích thước payload response của MCP lại quan trọng đối với các autonomous coding agent?",
-     "options": [
-      "Nó ngăn chặn payload lớn làm cạn kiệt context window của agent và làm giảm chất lượng suy luận.",
-      "Nó là yêu cầu bắt buộc bởi đặc tả HTTP/3 cho mọi khung JSON-RPC.",
-      "Nó ngăn không cho Model Context Protocol mã hóa traffic.",
-      "Nó tự động nén các truy vấn cơ sở dữ liệu thành mã bytecode SQL."
-     ],
-     "correctIndex": 0,
-     "explanation": "Coding agent đọc mọi byte do tool trả về; payload lớn sẽ nhanh chóng ngốn hết các token context khả dụng, dẫn đến tình trạng tranh chấp context (context thrashing) và hiệu suất sinh kết quả kém."
-    }
-   ],
-   "share": {
-    "headline": "Theo dõi kích thước payload MCP để bảo vệ context window của agent",
-    "tldr": "Các metric observability MCP mới của Vercel expose kích thước response để bạn có thể phát hiện và khắc phục các output tool dài dòng.",
-    "teamUses": [
-     "Kiểm tra (audit) tất cả các tool MCP server tùy chỉnh để đảm bảo việc phân trang hoặc lọc trường được thực thi.",
-     "Thiết lập cảnh báo cho bất kỳ response tool nào vượt quá 100 kilobyte trong các lượt debug agent cục bộ."
-    ],
-    "callToAction": "Chiều nay chúng ta cùng pair audit các tool MCP nội bộ để xem có bị phình context không nhé."
-   },
-   "diagram": {
-    "title": "Phình Context MCP",
-    "caption": "Cách output tool lớn tác động đến quá trình suy luận của agent",
-    "rows": [
-     [
-      {
-       "label": "Tool Call",
-       "sub": "Query database",
-       "tone": "neutral"
-      },
-      {
-       "label": "Raw Output",
-       "sub": "500KB JSON dump",
-       "tone": "amber"
-      },
-      {
-       "label": "Agent Context",
-       "sub": "Window exhausted",
-       "tone": "violet"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://vercel.com/changelog/mcp-observability-now-shows-response-sizes",
-   "sourceName": "vercel.com"
-  },
-  {
-   "id": "disaggregated-serving-moe-tpu",
-   "tag": "perf",
-   "difficulty": "advanced",
-   "readMinutes": 4,
-   "title": "Serving Phân Tán Cho Các Mô Hình Hybrid MoE Trên TPU",
-   "tldr": "Google đã chi tiết hóa các runtime kernel heuristic và XLA fusion để serve các mô hình MoE lai sử dụng SGLang và TorchTPU. Mô hình topology phân tán đạt tới 45k token mỗi giây cho mỗi chip, vượt trội hơn các thiết lập colocated lên tới 62 phần trăm.",
-   "whyItMatters": "Việc scale các mô hình mixture-of-experts lớn một cách hiệu quả đòi hỏi phải tách biệt giai đoạn prefill bị giới hạn về tính toán (compute-bound) ra khỏi giai đoạn decode bị giới hạn về băng thông bộ nhớ (memory-bound). Các kiến trúc serving phân tán giúp giảm đáng kể chi phí hạ tầng cho các nền tảng AI có throughput cao.",
-   "whyItMattersByRole": {
-    "backend": "Hiểu cách các topology phần cứng phân tán giảm thiểu độ trễ hàng đợi dưới tải trọng đồng thời lớn."
-   },
-   "sandbox": [
-    {
-     "type": "quiz",
-     "question": "Lợi ích chính của việc phân tách giai đoạn prefill và decode trong việc serve mô hình MoE là gì?",
-     "options": [
-      "Nó loại bỏ nhu cầu sử dụng tokenizer ở phía client.",
-      "Nó tối ưu hóa việc tận dụng tài nguyên phần cứng bằng cách cách ly các workload prefill compute-bound khỏi decode memory-bound.",
-      "Nó bắt buộc tất cả trọng số mô hình phải được lưu trữ trong bộ nhớ CPU thay vì bộ nhớ của accelerator.",
-      "Nó đảm bảo độ trễ mạng bằng không trên các triển khai đa vùng (multi-region)."
-     ],
-     "correctIndex": 1,
-     "explanation": "Prefill nặng về tính toán trong khi decode nặng về băng thông bộ nhớ; việc phân tán cho phép bạn scale và cấp phát tài nguyên phần cứng độc lập cho từng giai đoạn."
-    }
-   ],
-   "share": {
-    "headline": "Scale inference throughput của MoE với serving phân tán",
-    "tldr": "Việc phân tách các giai đoạn prefill và decode trên hạ tầng TPU giúp tăng đáng kể throughput sinh token.",
-    "teamUses": [
-     "Review lại topology cụm LLM serving hiện tại của chúng ta để tìm các điểm nghẽn prefill-decode tiềm năng.",
-     "Đánh giá các cấu hình SGLang cho các endpoint mô hình throughput cao nội bộ."
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Tách biệt Prefill-Decode",
-    "caption": "Pipeline serving phân tán",
-    "rows": [
-     [
-      {
-       "label": "Client Request",
-       "sub": null,
-       "tone": "neutral"
-      },
-      {
-       "label": "Prefill TPU",
-       "sub": "Compute bound",
-       "tone": "blue"
-      },
-      {
-       "label": "Decode TPU",
-       "sub": "Memory bound",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
-   "sourceName": "developers.googleblog.com"
-  },
-  {
-   "id": "zuora-agent-optimization-loop",
-   "tag": "agentic",
+   "id": "website-bench",
+   "tag": "evals",
    "difficulty": "advanced",
    "readMinutes": 3,
-   "title": "Khép Kín Vòng Lặp Tối Ưu Hóa Agent Bằng Production Trace",
-   "tldr": "Zuora đã chuyển đổi agent xử lý sự cố của họ từ Claude Sonnet sang các mô hình Qwen open-weight sử dụng Amazon Bedrock AgentCore và SageMaker AI. Bằng cách áp dụng multi-turn reinforcement learning trực tiếp trên các trace từ production, họ đã nâng độ recall sự cố P2 từ 45.3% lên 93.3%.",
-   "whyItMatters": "Việc chỉ dựa vào các benchmark tổng hợp hoặc thủ thuật prompt engineering thủ công sẽ làm hạn chế độ tin cậy của agent trong production. Việc train các mô hình open-weight trên các trace thực thi thực tế tạo ra một vòng lặp phản hồi tự cải thiện mà không cần gán nhãn tốn kém từ con người.",
+   "title": "WebsiteBench: Đánh giá khả năng tái dựng website End-to-End của Agent",
+   "tldr": "WebsiteBench eval các AI agent trong việc dựng lại 70 website full-stack tham chiếu sau 16 giờ tự tìm hiểu qua browser. Agent phải khớp cả giao diện lẫn runtime behavior mà không được truy cập source code.",
+   "whyItMatters": "Mở ra tầm nhìn mới về năng lực của autonomous agent, chuyển dịch việc eval từ các coding benchmark đơn lẻ sang việc phát triển ứng dụng multi-modal, chạy dài hạn.",
    "whyItMattersByRole": {
-    "backend": "Học cách thu thập và cấu trúc telemetry từ production cũng như các trace của agent để fine-tune mô hình ở các bước tiếp theo.",
-    "staff": "Thiết lập các pipeline chuyển đổi các trường hợp lỗi thực tế thành các tập dữ liệu train reinforcement learning tự động."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "code",
-     "language": "python",
-     "fileName": "trace_filter.py",
-     "code": "def extract_successful_traces(production_logs):\n    dataset = []\n    for session in production_logs:\n        if session.get('resolved_without_human_intervention') and session.get('turns') > 1:\n            dataset.append({\n                \"prompt\": session['initial_alert'],\n                \"trajectory\": session['action_sequence'],\n                \"reward\": 1.0\n            })\n    return dataset",
-     "instructions": "Lọc các trace thực thi agent thành công để xây dựng một dataset train RL ngoại tuyến (offline)."
-    },
-    {
-     "type": "quiz",
-     "question": "Ưu điểm chính của việc sử dụng production trace cho agent reinforcement learning so với dataset tĩnh là gì?",
-     "options": [
-      "Production trace nắm bắt các edge case trong thế giới thực và tương tác nhiều lượt của người dùng mà các benchmark tĩnh bỏ sót.",
-      "Production trace loại bỏ hoàn toàn nhu cầu sử dụng hàm loss trong quá trình train.",
-      "Production trace ngăn không cho mô hình tạo ra lỗi cú pháp.",
-      "Production trace chạy hoàn toàn bên trong trình duyệt của client mà không cần tính toán ở server."
-     ],
-     "correctIndex": 0,
-     "explanation": "Các trace production thực tế phản ánh đúng ý định của người dùng, output từ tool lộn xộn và các trạng thái lỗi bất ngờ mà dataset tĩnh không thể tái tạo."
-    }
-   ],
-   "share": {
-    "headline": "Tối ưu hóa các on-call agent bằng reinforcement learning trên production trace",
-    "tldr": "Fine-tune các mô hình open-weight dựa trên các trace thực thi trực tiếp giúp cải thiện đáng kể độ recall và độ tin cậy trong production.",
-    "teamUses": [
-     "Log lại các quỹ đạo multi-turn của agent một cách có cấu trúc từ hệ thống tool nội bộ.",
-     "Xây dựng một eval pipeline đưa các trace xử lý sự cố thành công vào workflow train của chúng ta."
-    ],
-    "callToAction": "Bạn có muốn xem lại cách chúng ta thu thập agent trace trong middleware logging hiện tại không?"
-   },
-   "diagram": {
-    "title": "Vòng Lặp RL Trace",
-    "caption": "Từ production đến mô hình được fine-tune",
-    "rows": [
-     [
-      {
-       "label": "Production Traces",
-       "sub": null,
-       "tone": "neutral"
-      },
-      {
-       "label": "Bedrock / SageMaker",
-       "sub": "Multi-turn RL",
-       "tone": "blue"
-      },
-      {
-       "label": "Optimized Agent",
-       "sub": "93% recall",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
-   "sourceName": "aws.amazon.com"
-  },
-  {
-   "id": "vercel-drives-without-sandbox",
-   "tag": "agentic",
-   "difficulty": "beginner",
-   "readMinutes": 2,
-   "title": "Vercel Drives Có Thể Truy Cập Mà Không Cần Sandbox",
-   "tldr": "Vercel giờ đây cho phép đọc và ghi trực tiếp vào Vercel Drives thông qua REST API, JS/Python SDK và CLI mà không cần khởi động môi trường sandbox. Điều này giúp việc dàn dựng file (staging), trích xuất kết quả và backup trở nên mượt mà cho các workflow tự động.",
-   "whyItMatters": "Việc chạy agent hoặc background automation thường đòi hỏi phải dàn dựng file đầu vào hoặc lấy các artifact đã được tạo ra. Việc loại bỏ chi phí khởi động sandbox giúp đơn giản hóa việc tích hợp pipeline và đẩy nhanh các thao tác với file.",
-   "whyItMattersByRole": {
-    "fullstack": "Dễ dàng seed các test fixture hoặc kéo các tài sản do agent tạo ra trực tiếp từ deployment pipeline của bạn mà không cần container boilerplate."
+    "frontend": "Đánh giá mức độ hiệu quả của agent khi xử lý styling phức tạp, state management và user interaction mà không có source code tham khảo.",
+    "staff": "Cung cấp một baseline thực nghiệm chuẩn xác để đánh giá xem coding agent liệu có thể đảm đương các epic kiến trúc kéo dài nhiều ngày hay không."
    },
    "sandbox": [
     {
@@ -262,50 +60,260 @@
      "kind": "cli",
      "language": "bash",
      "fileName": "terminal",
-     "code": "vercel drive put ./test-fixtures/input.json drives://my-agent-drive/input.json",
-     "instructions": "Upload một file staging lên Vercel Drive qua CLI mà không cần sandbox."
+     "code": "npx playwright test --config=websitebench.config.ts",
+     "instructions": "Chạy các headless browser assertion đối với bản build agent ở local"
     },
     {
      "type": "quiz",
-     "question": "Lợi ích chính của việc truy cập Vercel Drives mà không cần sandbox là gì?",
+     "question": "Ràng buộc chính nào định hình thiết lập bài toán WebsiteBench cho các AI agent tham gia?",
      "options": [
-      "Nó cho phép upload và retrieve file trực tiếp qua SDK hoặc CLI mà không mất chi phí khởi động container.",
-      "Nó biên dịch các file TypeScript thành WebAssembly tự động.",
-      "Nó thay thế nhu cầu sử dụng cơ sở dữ liệu trong ứng dụng của bạn.",
-      "Nó tăng giới hạn kích thước file tối đa lên một terabyte."
+      "Agent có quyền đọc trực tiếp vào Git repository của website tham chiếu",
+      "Agent có 16 giờ để tìm hiểu website tham chiếu qua browser và dựng một bản replica offline",
+      "Agent bị giới hạn chỉ được mock API backend thuần túy mà không có visual feedback",
+      "Agent phải hoàn thành bản build trong dưới 5 phút bằng zero-shot generation"
      ],
-     "correctIndex": 0,
-     "explanation": "Việc truy cập trực tiếp qua API và CLI giúp lập trình viên dàn dựng file hoặc lấy kết quả ngay lập tức mà không phải chờ container sandbox khởi động."
+     "correctIndex": 1,
+     "explanation": "WebsiteBench cấp cho agent 16 giờ để tự khám phá website tham chiếu qua browser và dựng lại bản replica offline tương ứng."
     }
    ],
    "share": {
-    "headline": "Tương tác với Vercel Drives ngay lập tức không cần chi phí sandboxing",
-    "tldr": "Sử dụng Vercel CLI hoặc SDK để đọc và ghi file trên drive trực tiếp trong các deployment và agent pipeline của bạn.",
+    "headline": "WebsiteBench: Stress-Test Năng Lực Dài Hạn (Long-Horizon) của Agent",
+    "tldr": "Benchmark mới kiểm tra năng lực dựng lại full-stack site của agent chỉ bằng việc tự khám phá qua browser.",
     "teamUses": [
-     "Tích hợp việc upload file drive vào các script test trước khi deploy của chúng ta.",
-     "Tự động hóa việc trích xuất kết quả từ các lượt chạy agent bằng Python SDK của Vercel."
+     "Áp dụng browser-driven validation loop vào CI pipeline để kiểm thử các UI component được sinh tự động",
+     "Thiết lập giới hạn time-box cho việc tạo feature spike tự động"
     ],
-    "callToAction": null
+    "callToAction": "Bạn muốn thử nghiệm một agentic spike trên staging frontend không? Cùng pair up nhé."
    },
    "diagram": {
-    "title": "Vercel Drives",
-    "caption": "Đường dẫn truy cập SDK/CLI trực tiếp",
+    "title": "Evaluation Loop",
+    "caption": "Kiến trúc WebsiteBench",
     "rows": [
      [
       {
-       "label": "SDK / CLI",
-       "sub": null,
-       "tone": "neutral"
+       "label": "Reference Site",
+       "sub": "Live browser target",
+       "tone": "blue"
       },
       {
-       "label": "Vercel Drives",
-       "sub": "No sandbox needed",
+       "label": "Agent Explorer",
+       "sub": "Giới hạn chạy 16 giờ",
+       "tone": "violet"
+      },
+      {
+       "label": "Bản build Replica",
+       "sub": "Đối chiếu offline",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox",
+   "sourceUrl": "https://huggingface.co/papers/2612.39766",
+   "sourceName": "huggingface.co"
+  },
+  {
+   "id": "bedrock-guardrails",
+   "tag": "agentic",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Third-Party Guardrails trong Amazon Bedrock AgentCore",
+   "tldr": "Amazon Bedrock AgentCore hiện đã hỗ trợ external security guardrails. Các kiểm tra bảo mật chạy bên ngoài agent code nhằm thực thi nghiêm ngặt các quyết định allow hoặc deny đối với prompt và response.",
+   "whyItMatters": "Tách biệt khâu quản trị bảo mật khỏi prompt logic của agent, đảm bảo tuân thủ enterprise compliance nhất quán kể cả khi cập nhật model.",
+   "whyItMattersByRole": {
+    "backend": "Đơn giản hóa việc tích hợp với các perimeter bảo mật và policy engine sẵn có của doanh nghiệp.",
+    "staff": "Loại bỏ các vector lỗ hổng prompt injection bằng cách đặt khâu thực thi kiểm soát ngay tại ranh giới hạ tầng."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "config",
+     "language": "json",
+     "fileName": "agentcore-policy.json",
+     "code": "{\n  \"guardrailConfig\": {\n    \"enforcementAction\": \"DENY\",\n    \"thirdPartyProvider\": \"enterprise-sec-proxy\",\n    \"timeoutMs\": 250\n  }\n}",
+     "instructions": "Cấu hình external guardrail hook trong AgentCore"
+    },
+    {
+     "type": "quiz",
+     "question": "Quyết định allow hoặc deny cuối cùng được thực hiện ở đâu khi sử dụng third-party guardrails trong AgentCore?",
+     "options": [
+      "Bên trong hướng dẫn system prompt của LLM",
+      "Trực tiếp bên trong code ứng dụng Python của agent",
+      "Bên ngoài code của agent thông qua AgentCore policy engine",
+      "Thủ công bởi con người duyệt cho từng token"
+     ],
+     "correctIndex": 2,
+     "explanation": "AgentCore policy đưa ra quyết định allow hoặc deny cuối cùng hoàn toàn độc lập bên ngoài code của agent."
+    }
+   ],
+   "share": {
+    "headline": "Bảo mật hệ thống Multi-Agent với External Guardrails",
+    "tldr": "Bedrock AgentCore cho phép bạn chuyển giao việc thực thi safety và policy cho các bên thứ ba bên ngoài agent code.",
+    "teamUses": [
+     "Audit các payload MCP tool call đối chiếu với rule compliance của doanh nghiệp",
+     "Triển khai security proxy dạng fail-closed cho toàn bộ coding agent trên production"
+    ],
+    "callToAction": "Tuần này chúng ta cùng review lại ranh giới phân quyền của agent nhé."
+   },
+   "diagram": {
+    "title": "Luồng Guardrail",
+    "caption": "Tầng thực thi policy",
+    "rows": [
+     [
+      {
+       "label": "Agent Prompt",
+       "sub": null,
+       "tone": "neutral"
+      },
+      {
+       "label": "AgentCore Policy",
+       "sub": null,
+       "tone": "amber"
+      },
+      {
+       "label": "External Guardrail",
+       "sub": null,
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+   "sourceName": "aws.amazon.com"
+  },
+  {
+   "id": "datasette-opentelemetry",
+   "tag": "perf",
+   "difficulty": "intermediate",
+   "readMinutes": 2,
+   "title": "Dùng OpenTelemetry Traces trong Datasette để Khắc phục SQL Chậm",
+   "tldr": "Datasette hiện hỗ trợ native OpenTelemetry tracing được đóng góp bởi Alex Garcia. Kỹ sư có thể trace đường dẫn thực thi database query và chẩn đoán SQL chậm trực tiếp từ các công cụ giám sát production.",
+   "whyItMatters": "Thu hẹp khoảng cách observability trong các công cụ data gọn nhẹ, cho phép profiling các câu query SQLite với chuẩn telemetry cấp enterprise.",
+   "whyItMattersByRole": {
+    "backend": "Cho phép profile chính xác database connection pool và percentile thời lượng query mà không cần viết custom logging wrapper."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "cli",
+     "language": "bash",
+     "fileName": "terminal",
+     "code": "datasette data.db --setting otel_exporter_otlp_endpoint http://localhost:4317",
+     "instructions": "Khởi động Datasette với OpenTelemetry exporter được bật"
+    },
+    {
+     "type": "quiz",
+     "question": "Tiêu chuẩn tracing nào gần đây đã được Alex Garcia tích hợp vào Datasette?",
+     "options": [
+      "Jaeger Native Protocol",
+      "OpenTelemetry Traces",
+      "Datadog DogStatsD",
+      "Prometheus Metrics"
+     ],
+     "correctIndex": 1,
+     "explanation": "Alex Garcia đã bổ sung hỗ trợ OpenTelemetry vào Datasette để giúp trace và khắc phục các câu query SQL chậm."
+    }
+   ],
+   "share": {
+    "headline": "Trace hiệu năng SQLite bằng OpenTelemetry trong Datasette",
+    "tldr": "Tích hợp OpenTelemetry mới của Datasette giúp đơn giản hóa việc profiling và chẩn đoán các câu query SQL chậm.",
+    "teamUses": [
+     "Instrument database SQLite ở local dev để thu thập distributed trace",
+     "Phân tích điểm nghẽn query latency trong các file database migration do agent sinh ra"
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "OTel Tracing",
+    "caption": "Telemetry pipeline của Datasette",
+    "rows": [
+     [
+      {
+       "label": "Datasette Query",
+       "sub": null,
+       "tone": "blue"
+      },
+      {
+       "label": "OTel Exporter",
+       "sub": null,
+       "tone": "violet"
+      },
+      {
+       "label": "Trace Collector",
+       "sub": null,
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
+   "sourceName": "simonwillison.net"
+  },
+  {
+   "id": "glm-vercel-token-pass",
+   "tag": "modelRelease",
+   "difficulty": "beginner",
+   "readMinutes": 2,
+   "title": "GLM 5.4 đã có mặt trên Vercel Token Pass",
+   "tldr": "GLM 5.4 của Z.ai hiện đã có mặt trên Vercel Token Pass với định danh zai/glm-5.4. Được xây dựng trên kiến trúc Loop Transformer, model này hỗ trợ context window 1M token cho các multimodal coding agent.",
+   "whyItMatters": "Mở rộng lựa chọn model cho các dev đang xây dựng agentic workflow trên Vercel, mang lại dung lượng context lớn cho việc sinh code ở quy mô toàn bộ repository.",
+   "whyItMattersByRole": {
+    "fullstack": "Tận dụng context window 1M để nạp đồng thời toàn bộ module frontend và backend vào model."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "code",
+     "language": "typescript",
+     "fileName": "ai-route.ts",
+     "code": "import { createOpenAI } from '@ai-sdk/openai';\n\nconst zai = createOpenAI({\n  baseURL: 'https://api.vercel.ai/v1',\n  apiKey: process.env.VERCEL_TOKEN_PASS_KEY,\n});\n\nexport const model = zai('zai/glm-5.4');",
+     "instructions": "Khởi tạo GLM 5.4 thông qua Vercel AI SDK"
+    },
+    {
+     "type": "quiz",
+     "question": "Kích thước context window của GLM 5.4 trên Vercel Token Pass là bao nhiêu?",
+     "options": [
+      "128K tokens",
+      "512K tokens",
+      "1M tokens",
+      "2M tokens"
+     ],
+     "correctIndex": 2,
+     "explanation": "GLM 5.4 sở hữu context window lên tới 1 triệu token."
+    }
+   ],
+   "share": {
+    "headline": "Tích hợp GLM 5.4 cho Coding Agent Cần Context Lớn",
+    "tldr": "Model GLM 5.4 của Z.ai hiện đã có thể truy cập qua Vercel Token Pass với context window 1M token.",
+    "teamUses": [
+     "Thử nghiệm refactor toàn bộ repository với context window 1M token của GLM 5.4",
+     "So sánh chất lượng completion của agent giữa GLM 5.4 và các model Claude hiện có"
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "Model Access",
+    "caption": "Đường dẫn tích hợp Vercel",
+    "rows": [
+     [
+      {
+       "label": "Vercel SDK",
+       "sub": null,
+       "tone": "neutral"
+      },
+      {
+       "label": "Token Pass",
+       "sub": null,
+       "tone": "blue"
+      },
+      {
+       "label": "GLM 5.4",
+       "sub": null,
+       "tone": "violet"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass",
    "sourceName": "vercel.com"
   }
  ]
