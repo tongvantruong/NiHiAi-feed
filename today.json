@@ -1,195 +1,255 @@
 {
- "id": "briefing-2026-12-25",
- "date": "2026-12-25T00:00:00.000",
- "headline": "WebsiteBench, Third-Party Agent Guardrails & SQLite OTel Traces",
+ "id": "briefing-2026-12-26",
+ "date": "2026-12-26T00:00:00.000",
+ "headline": "NiHi A.I. Briefing: RSIBench, Google ADK and MCP, Bedrock Guardrails, Ollama MLX Caching",
  "audioUri": "today.mp3",
- "durationMs": 120384,
+ "durationMs": 163248,
  "keyTakeaways": [
-  "WebsiteBench evaluates AI agents on rebuilding full-stack reference sites via browser exploration over 16 hours.",
-  "Amazon Bedrock AgentCore now delegates safety decisions to third-party guardrails operating outside agent code.",
-  "Datasette integrates OpenTelemetry traces to help diagnose and fix slow SQL queries directly from production telemetry."
+  "Recursive self-improvement research reveals how AI agents can systematically evaluate and evolve their own harnesses.",
+  "Google's ADK and MCP integration standardizes IAM guardrails and semantic routing across distributed internal data sources.",
+  "Ollama v0.40.26 preserves prompt caches during client file edits when running Claude Code on the MLX runner."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Intro",
-   "text": "Welcome back to NiHi A.I., your daily briefing for senior software engineers building with advanced coding agents and multi-agent workflows. Today we cover WebsiteBench evaluating full-stack site generation, third-party guardrails in Amazon Bedrock AgentCore, and OpenTelemetry tracing inside Datasette. Let us dive straight in."
+   "text": "Welcome back to NiHi A.I., your daily briefing for senior software engineers building with advanced coding agents and multi agent workflows. Today we cover four essential technical developments: recursive harness improvement, enterprise MCP routing, third party agent guardrails, and local runner caching optimization. Let us dive straight into the code."
   },
   {
-   "startMs": 19872,
-   "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
-   "text": "Our first story explores WebsiteBench, a new benchmark testing whether AI agents can recreate complex full-stack websites purely through browser exploration. Agents are given sixteen hours to inspect a reference site, explore its behavior, and build a functional replica without source code access. This stress-tests autonomous agents on long-horizon visual and behavioral fidelity, pushing past unit-test domains into real-world product engineering."
+   "startMs": 21384,
+   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+   "text": "Our first story explores RSIBench, a new paper investigating recursive self improvement for AI agent harnesses. As agents increasingly rely on custom tooling and context architectures, the ability of an agent to safely modify and improve its own runner harness becomes critical. The core challenge is ensuring that performance gains generalize across unseen coding tasks without introducing regressions. Teams experimenting with autonomous self modification loops should establish rigorous validation benchmarks before letting models alter their execution harnesses."
   },
   {
-   "startMs": 47136,
+   "startMs": 56544,
+   "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+   "text": "Our second story examines Google's architecture for reconciling over one hundred data sources using a unified Agent Development Kit and Remote Model Context Protocol platform. By routing requests through a single entry boundary with strict Identity and Access Management guardrails, Google bridges operations teams and IDE coding agents seamlessly. This pattern demonstrates how large engineering organizations can expose disparate backend stores like Spanner and BigQuery securely to LLMs."
+  },
+  {
+   "startMs": 86280,
    "title": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
-   "text": "Next up, Amazon Bedrock AgentCore has introduced native support for third-party guardrails. Instead of relying solely on internal agent logic for safety, you can now route prompts, model responses, and tool interactions through external security providers. The AgentCore policy engine makes the final allow or deny decision completely outside the agent code, establishing a robust perimeter for enterprise compliance."
+   "text": "Our third story covers Amazon Bedrock AgentCore adding native support for third party security guardrails. You can now enforce validation policies on agent prompts, model outputs, and tool interactions using external security providers. Crucially, the policy engine makes the final allow or deny decision outside the agent's application code, reducing prompt injection vulnerabilities in production multi agent systems."
   },
   {
-   "startMs": 72168,
-   "title": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)",
-   "text": "In our third story, Simon Willison highlights how Alex Garcia added OpenTelemetry support to Datasette. By exporting standard traces, engineers can isolate slow SQL queries and database bottlenecks within their existing observability pipelines, making performance tuning much faster in lightweight SQLite environments."
+   "startMs": 112104,
+   "title": "v0.40.26",
+   "text": "Our fourth story highlights Ollama version zero point forty point twenty six, which brings a significant performance improvement for local development. When running Claude Code on the machine learning expansion runner, the prompt cache is now preserved even when a client edits a file. This prevents costly cache invalidation cycles and speeds up iterative local feedback loops."
   },
   {
-   "startMs": 91560,
+   "startMs": 133584,
    "title": "Takeaways",
-   "text": "To wrap up today's technical briefing, remember three key points. First, benchmark agents against end-to-end user experiences, not just isolated functions. Second, decouple safety checks from agent prompt execution using external policy layers. Third, leverage OpenTelemetry to debug database bottlenecks instantly."
+   "text": "To wrap up today's technical briefing: first, evaluate recursive agent improvements with strict evaluation suites; second, centralize enterprise agent tooling behind secure Remote Model Context Protocol gateways; third, decouple security decisions from agent execution logic using external guardrails."
   },
   {
-   "startMs": 111984,
+   "startMs": 153000,
    "title": "Outro",
-   "text": "Thank you for listening to NiHi A.I. Tune in tomorrow for more deep dives into agentic engineering, model releases, and multi-agent workflows."
+   "text": "That is all for today's NiHi A.I. briefing. Review the code snippets and configuration examples in your dashboard, and keep your agents securely routed. We will see you tomorrow."
   }
  ],
  "items": [
   {
-   "id": "website-bench",
+   "id": "rsibench-harness-evolution",
    "tag": "evals",
    "difficulty": "advanced",
    "readMinutes": 3,
-   "title": "WebsiteBench: Evaluating End-to-End Agent Site Reconstruction",
-   "tldr": "WebsiteBench evaluates AI agents on rebuilding 70 full-stack reference websites through 16 hours of browser exploration. Agents must match both visual appearance and runtime behavior without accessing source code.",
-   "whyItMatters": "Highlights the horizon of autonomous agent capabilities, shifting evaluation from isolated coding benchmarks to long-running, multi-modal application development.",
+   "title": "RSIBench: Evaluating Recursive Self-Improvement in Agent Harnesses",
+   "tldr": "Recursive self-improvement explores whether AI agents can systematically refine their own execution harnesses. The key research question is ensuring that harness modifications generalize to unseen tasks rather than overfitting.",
+   "whyItMatters": "As teams build autonomous agent loops that modify their own tooling, lacking a robust harness evaluation framework risks silent performance degradation.",
    "whyItMattersByRole": {
-    "frontend": "Tests how effectively agents handle complex styling, state management, and user interactions without source reference.",
-    "staff": "Provides a rigorous empirical baseline for assessing whether coding agents can handle multi-day architectural epics."
+    "staff": "Establish organizational guardrails and benchmarks before permitting agents to modify internal CI or build harnesses."
    },
    "sandbox": [
     {
-     "type": "snippet",
-     "kind": "cli",
-     "language": "bash",
-     "fileName": "terminal",
-     "code": "npx playwright test --config=websitebench.config.ts",
-     "instructions": "Run headless browser assertions against your local agent build"
-    },
-    {
      "type": "quiz",
-     "question": "What primary constraint defines the WebsiteBench task setup for participating AI agents?",
+     "question": "What is the primary risk when an AI agent attempts to recursively improve its own execution harness?",
      "options": [
-      "Agents have direct read access to the reference website's Git repository",
-      "Agents have 16 hours to explore a reference website via browser and build an offline replica",
-      "Agents are restricted to pure backend API mocks without visual feedback",
-      "Agents must complete the build in under 5 minutes using zero-shot generation"
+      "Overfitting modifications to benchmark tasks while failing on unseen codebases",
+      "Exceeding local disk storage quotas with log files",
+      "Triggering infinite loops in standard shell commands",
+      "Incompatible Python interpreter versions"
      ],
-     "correctIndex": 1,
-     "explanation": "WebsiteBench gives agents 16 hours to explore a reference website through a browser and construct a matching offline replica."
+     "correctIndex": 0,
+     "explanation": "Self-improving loops often overfit to evaluation suites, leading to regression on out-of-distribution software engineering tasks."
     }
    ],
    "share": {
-    "headline": "WebsiteBench: Stress-Testing Long-Horizon Agent Capabilities",
-    "tldr": "New benchmark tests agent capability to rebuild full-stack sites via browser exploration alone.",
+    "headline": "RSIBench: Safe Self-Improvement for Agent Harnesses",
+    "tldr": "Analyze how agents can safely evaluate and modify their execution harnesses without overfitting.",
     "teamUses": [
-     "Use browser-driven validation loops in our CI pipelines for generated UI components",
-     "Establish time-box limits for autonomous feature spike generation"
+     "Audit our agent tool definitions for potential self-modification vulnerabilities",
+     "Implement stricter test harness isolation for autonomous coding loops"
     ],
-    "callToAction": "Want to test an agentic spike on our staging frontend? Let us pair up."
+    "callToAction": null
    },
    "diagram": {
-    "title": "Evaluation Loop",
-    "caption": "WebsiteBench architecture",
+    "title": "RSI Loop",
+    "caption": "Recursive self-improvement cycle",
     "rows": [
      [
       {
-       "label": "Reference Site",
-       "sub": "Live browser target",
+       "label": "Agent Execution",
+       "sub": "Run task",
        "tone": "blue"
       },
       {
-       "label": "Agent Explorer",
-       "sub": "16-hour run limit",
+       "label": "Harness Eval",
+       "sub": "Test changes",
+       "tone": "amber"
+      }
+     ],
+     [
+      {
+       "label": "Self-Update",
+       "sub": "Modify harness",
        "tone": "violet"
       },
       {
-       "label": "Replica Build",
-       "sub": "Offline matching",
+       "label": "Generalization",
+       "sub": "Verify out-of-dist",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://huggingface.co/papers/2612.39766",
-   "sourceName": "huggingface.co"
+   "sourceUrl": "https://huggingface.co/papers/2612.41450",
+   "sourceName": "Hugging Face Daily Papers"
   },
   {
-   "id": "bedrock-guardrails",
+   "id": "google-adk-mcp-platform",
+   "tag": "mcp",
+   "difficulty": "advanced",
+   "readMinutes": 4,
+   "title": "Enterprise MCP Routing: Google's Data Center Supply Chain Architecture",
+   "tldr": "Google unified over 100 internal data sources using a shared Agent Development Kit and Remote Model Context Protocol platform. The architecture enforces strict IAM guardrails and semantic routing at a single entry boundary.",
+   "whyItMatters": "Exposing disparate databases and internal APIs to IDE coding agents without a unified security boundary invites data leaks and authorization bypasses.",
+   "whyItMattersByRole": {
+    "backend": "Design centralized MCP gateways that map granular IAM policies directly to tool execution parameters."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "mcpConfig",
+     "language": "json",
+     "fileName": ".mcp.json",
+     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"url\": \"https://mcp.internal.corp/v1\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${CORP_MCP_TOKEN}\"\n      }\n    }\n  }\n}",
+     "instructions": "Configure a secure remote MCP server endpoint with explicit identity headers."
+    }
+   ],
+   "share": {
+    "headline": "Unified Enterprise MCP Gateways",
+    "tldr": "Learn how Google secures multi-source agent data access with centralized IAM boundaries.",
+    "teamUses": [
+     "Consolidate our internal database tools into a single authenticated MCP server",
+     "Add audit logging to all agent tool execution paths"
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "MCP Gateway",
+    "caption": "Unified entry boundary architecture",
+    "rows": [
+     [
+      {
+       "label": "Claude Code / IDE",
+       "sub": "Client agent",
+       "tone": "blue"
+      },
+      {
+       "label": "IAM Gateway",
+       "sub": "Auth & Policy",
+       "tone": "amber"
+      }
+     ],
+     [
+      {
+       "label": "Semantic Router",
+       "sub": "Query planning",
+       "tone": "violet"
+      },
+      {
+       "label": "Spanner / BigQuery",
+       "sub": "Data sources",
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+   "sourceName": "Google Developers Blog"
+  },
+  {
+   "id": "bedrock-agentcore-guardrails",
    "tag": "agentic",
    "difficulty": "intermediate",
    "readMinutes": 3,
    "title": "Third-Party Guardrails in Amazon Bedrock AgentCore",
-   "tldr": "Amazon Bedrock AgentCore now supports external security guardrails. Security checks run outside the agent code to enforce strict allow or deny decisions on prompts and responses.",
-   "whyItMatters": "Decouples security governance from agent prompt logic, ensuring consistent enterprise compliance regardless of model updates.",
+   "tldr": "Amazon Bedrock AgentCore now supports third-party security guardrails for agent prompts, responses, and tool interactions. Policy enforcement occurs externally, decoupling security decisions from agent code.",
+   "whyItMatters": "Hardcoding security checks inside agent loops is brittle and easily bypassed by prompt injection; external policy engines provide deterministic enforcement.",
    "whyItMattersByRole": {
-    "backend": "Simplifies integration with existing enterprise security perimeters and policy engines.",
-    "staff": "Eliminates prompt injection vulnerability vectors by placing enforcement at the infrastructure boundary."
+    "fullstack": "Integrate external policy evaluation hooks into your agent orchestration middleware."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "config",
-     "language": "json",
-     "fileName": "agentcore-policy.json",
-     "code": "{\n  \"guardrailConfig\": {\n    \"enforcementAction\": \"DENY\",\n    \"thirdPartyProvider\": \"enterprise-sec-proxy\",\n    \"timeoutMs\": 250\n  }\n}",
-     "instructions": "Configure an external guardrail hook in AgentCore"
-    },
-    {
-     "type": "quiz",
-     "question": "Where is the final allow or deny decision made when using third-party guardrails in AgentCore?",
-     "options": [
-      "Inside the LLM system prompt instructions",
-      "Directly within the agent's core Python application code",
-      "Outside the agent's code via the AgentCore policy engine",
-      "Manually by a human reviewer for every single token"
-     ],
-     "correctIndex": 2,
-     "explanation": "AgentCore policy makes the final allow or deny decision outside the agent's code."
+     "language": "yaml",
+     "fileName": "agent-policy.yaml",
+     "code": "guardrailConfig:\n  blockedInputMessaging: \"Request blocked by enterprise policy\"\n  blockedOutputsMessaging: \"Response blocked by enterprise policy\"\n  thirdPartyPolicies:\n    - provider: \"custom-sec-eval\"\n      enforcementPoint: \"pre-tool-execution\"\n      action: \"deny\"",
+     "instructions": "Define an external guardrail policy for tool execution authorization."
     }
    ],
    "share": {
-    "headline": "Securing Multi-Agent Systems with External Guardrails",
-    "tldr": "Bedrock AgentCore lets you offload safety and policy enforcement to third-party providers outside agent code.",
+    "headline": "Decoupled Agent Security with Bedrock AgentCore",
+    "tldr": "Apply third-party security checks to agent prompts and tool calls outside application code.",
     "teamUses": [
-     "Audit our MCP tool call payloads against external enterprise compliance rules",
-     "Implement fail-closed security proxies for all production coding agents"
+     "Evaluate external policy providers for our multi-agent pipelines",
+     "Ensure all tool calls pass an independent allow-list check"
     ],
-    "callToAction": "Let us review our agent permission boundaries together this week."
+    "callToAction": null
    },
    "diagram": {
     "title": "Guardrail Flow",
-    "caption": "Policy enforcement layer",
+    "caption": "External policy enforcement",
     "rows": [
      [
       {
-       "label": "Agent Prompt",
-       "sub": null,
-       "tone": "neutral"
+       "label": "Agent Request",
+       "sub": "Prompt / Tool call",
+       "tone": "blue"
       },
       {
-       "label": "AgentCore Policy",
-       "sub": null,
+       "label": "AgentCore",
+       "sub": "Orchestrator",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "3rd-Party Policy",
+       "sub": "Allow / Deny check",
        "tone": "amber"
       },
       {
-       "label": "External Guardrail",
-       "sub": null,
+       "label": "Execution / Drop",
+       "sub": "Final outcome",
        "tone": "emerald"
       }
      ]
     ]
    },
    "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
-   "sourceName": "aws.amazon.com"
+   "sourceName": "AWS Machine Learning Blog"
   },
   {
-   "id": "datasette-opentelemetry",
+   "id": "ollama-mlx-prompt-cache",
    "tag": "perf",
-   "difficulty": "intermediate",
+   "difficulty": "beginner",
    "readMinutes": 2,
-   "title": "Using OpenTelemetry Traces in Datasette to Fix Slow SQL",
-   "tldr": "Datasette now supports native OpenTelemetry tracing added by Alex Garcia. Engineers can trace database query execution paths and diagnose slow SQL directly from production monitoring tools.",
-   "whyItMatters": "Bridges the observability gap in lightweight data tools, allowing teams to profile SQLite queries with enterprise-grade telemetry.",
+   "title": "Ollama v0.40.26: Prompt Cache Preservation on MLX Runner",
+   "tldr": "Ollama v0.40.26 ensures prompt caches are retained when clients edit files during Claude Code sessions on the MLX runner. This optimization significantly reduces latency for iterative local coding workflows.",
+   "whyItMatters": "Unnecessary cache invalidation during rapid file editing increases token compute overhead and slows down local agent feedback loops.",
    "whyItMattersByRole": {
-    "backend": "Enables precise profiling of database connection pools and query duration percentiles without custom logging wrappers."
+    "backend": "Update local Ollama runtimes to improve token generation efficiency during heavy refactoring sessions."
    },
    "sandbox": [
     {
@@ -197,124 +257,46 @@
      "kind": "cli",
      "language": "bash",
      "fileName": "terminal",
-     "code": "datasette data.db --setting otel_exporter_otlp_endpoint http://localhost:4317",
-     "instructions": "Start Datasette with OpenTelemetry exporter enabled"
-    },
-    {
-     "type": "quiz",
-     "question": "What tracing standard was recently added to Datasette by Alex Garcia?",
-     "options": [
-      "Jaeger Native Protocol",
-      "OpenTelemetry Traces",
-      "Datadog DogStatsD",
-      "Prometheus Metrics"
-     ],
-     "correctIndex": 1,
-     "explanation": "Alex Garcia added OpenTelemetry support to Datasette to help trace and fix slow SQL queries."
+     "code": "ollama update && ollama --version",
+     "instructions": "Upgrade Ollama to version 0.40.26 to enable MLX prompt cache retention."
     }
    ],
    "share": {
-    "headline": "Tracing SQLite Performance with OpenTelemetry in Datasette",
-    "tldr": "Datasette's new OpenTelemetry integration simplifies profiling and diagnosing slow SQL queries.",
+    "headline": "Faster Local Coding with Ollama MLX Caching",
+    "tldr": "Upgrade to Ollama v0.40.26 to preserve prompt caches during local agent file edits.",
     "teamUses": [
-     "Instrument our local SQLite development databases for distributed trace collection",
-     "Analyze query latency bottlenecks in agent-generated database migrations"
+     "Update our local developer machine setup documentation",
+     "Benchmark latency improvements during local Claude Code sessions"
     ],
     "callToAction": null
    },
    "diagram": {
-    "title": "OTel Tracing",
-    "caption": "Datasette telemetry pipeline",
+    "title": "MLX Cache",
+    "caption": "Prompt cache retention flow",
     "rows": [
      [
       {
-       "label": "Datasette Query",
-       "sub": null,
+       "label": "File Edit",
+       "sub": "Client change",
        "tone": "blue"
       },
       {
-       "label": "OTel Exporter",
-       "sub": null,
-       "tone": "violet"
-      },
-      {
-       "label": "Trace Collector",
-       "sub": null,
+       "label": "MLX Runner",
+       "sub": "Ollama v0.40.26",
        "tone": "emerald"
       }
-     ]
-    ]
-   },
-   "sourceUrl": "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
-   "sourceName": "simonwillison.net"
-  },
-  {
-   "id": "glm-vercel-token-pass",
-   "tag": "modelRelease",
-   "difficulty": "beginner",
-   "readMinutes": 2,
-   "title": "GLM 5.4 Available on Vercel Token Pass",
-   "tldr": "Z.ai's GLM 5.4 is now available on Vercel Token Pass as zai/glm-5.4. Built on a Loop Transformer architecture, it supports a 1M token context window for multimodal coding agents.",
-   "whyItMatters": "Expands model choice for developers building agentic workflows on Vercel, offering large context capacity for repository-scale code generation.",
-   "whyItMattersByRole": {
-    "fullstack": "Leverage a 1M context window to feed entire frontend and backend modules into the model simultaneously."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "code",
-     "language": "typescript",
-     "fileName": "ai-route.ts",
-     "code": "import { createOpenAI } from '@ai-sdk/openai';\n\nconst zai = createOpenAI({\n  baseURL: 'https://api.vercel.ai/v1',\n  apiKey: process.env.VERCEL_TOKEN_PASS_KEY,\n});\n\nexport const model = zai('zai/glm-5.4');",
-     "instructions": "Initialize GLM 5.4 via Vercel AI SDK"
-    },
-    {
-     "type": "quiz",
-     "question": "What is the context window size of GLM 5.4 on Vercel Token Pass?",
-     "options": [
-      "128K tokens",
-      "512K tokens",
-      "1M tokens",
-      "2M tokens"
      ],
-     "correctIndex": 2,
-     "explanation": "GLM 5.4 features a 1 million token context window."
-    }
-   ],
-   "share": {
-    "headline": "Integrating GLM 5.4 for Large-Context Coding Agents",
-    "tldr": "Z.ai's GLM 5.4 model is now accessible via Vercel Token Pass with a 1M token context window.",
-    "teamUses": [
-     "Test repository-wide refactoring using GLM 5.4's 1M token context window",
-     "Compare agent completion quality between GLM 5.4 and existing Claude models"
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Model Access",
-    "caption": "Vercel integration path",
-    "rows": [
      [
       {
-       "label": "Vercel SDK",
-       "sub": null,
-       "tone": "neutral"
-      },
-      {
-       "label": "Token Pass",
-       "sub": null,
-       "tone": "blue"
-      },
-      {
-       "label": "GLM 5.4",
-       "sub": null,
+       "label": "Cache Preserved",
+       "sub": "No re-prefill",
        "tone": "violet"
       }
      ]
     ]
    },
-   "sourceUrl": "https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass",
-   "sourceName": "vercel.com"
+   "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+   "sourceName": "ollama/ollama release"
   }
  ]
 }

@@ -1,195 +1,255 @@
 {
- "id": "briefing-2026-12-25-vi",
- "date": "2026-12-25T00:00:00.000",
- "headline": "WebsiteBench, Third-Party Agent Guardrails & SQLite OTel Traces",
+ "id": "briefing-2026-12-26-vi",
+ "date": "2026-12-26T00:00:00.000",
+ "headline": "NiHi A.I. Briefing: RSIBench, Google ADK và MCP, Bedrock Guardrails, Ollama MLX Caching",
  "audioUri": "today.vi.mp3",
- "durationMs": 116900,
+ "durationMs": 151270,
  "keyTakeaways": [
-  "WebsiteBench eval các AI agent trong việc dựng lại toàn bộ full-stack reference site chỉ qua việc duyệt browser trong 16 giờ.",
-  "Amazon Bedrock AgentCore hiện đã ủy quyền các quyết định về safety cho guardrail của bên thứ ba hoạt động độc lập bên ngoài agent code.",
-  "Datasette tích hợp OpenTelemetry traces giúp chẩn đoán và xử lý các câu query SQL chậm trực tiếp từ production telemetry."
+  "Nghiên cứu về tự cải tiến đệ quy (recursive self-improvement) cho thấy cách các agent AI có thể chủ động đánh giá và tối ưu hóa bộ khung thực thi (harness) của chính chúng.",
+  "Việc tích hợp ADK và MCP của Google giúp chuẩn hóa các guardrail IAM và định tuyến ngữ nghĩa trên các nguồn dữ liệu nội bộ phân tán.",
+  "Ollama v0.40.26 giữ lại các cache prompt khi client chỉnh sửa file lúc chạy Claude Code trên MLX runner."
  ],
  "transcript": [
   {
    "startMs": 0,
-   "title": "Intro",
-   "text": "Chào mừng quay trở lại với NiHi A.I., bản tin tổng hợp hàng ngày dành cho senior software engineer đang phát triển ứng dụng với coding agent nâng cao và multi-agent workflow. Hôm nay chúng ta sẽ tìm hiểu về WebsiteBench dùng để eval khả năng dựng full-stack site, third-party guardrails trong Amazon Bedrock AgentCore, và OpenTelemetry tracing bên trong Datasette. Cùng bắt đầu ngay nhé."
+   "title": "Mở đầu",
+   "text": "Chào mừng trở lại với NiHi A.I., bản tin hàng ngày dành cho các kỹ sư phần mềm cao cấp đang xây dựng ứng dụng với các advanced coding agent và luồng làm việc multi-agent. Hôm nay chúng ta sẽ điểm qua 4 chủ đề kỹ thuật cốt lõi: cải tiến đệ quy bộ khung thực thi, định tuyến MCP cấp doanh nghiệp, guardrail agent từ bên thứ ba, và tối ưu cache cho local runner. Đi thẳng vào code thôi nào."
   },
   {
-   "startMs": 20790,
-   "title": "WebsiteBench: Liệu AI Agent có thể dựng lại Website chỉ bằng cách duyệt Browser?",
-   "text": "Chủ đề đầu tiên xoay quanh WebsiteBench, một benchmark mới kiểm tra khả năng tái lập các website full-stack phức tạp của AI agent hoàn toàn qua việc khám phá trên browser. Các agent được cấp 16 tiếng để kiểm tra reference site, tìm hiểu hành vi và dựng lại một bản replica hoàn chỉnh mà không cần truy cập source code. Điều này giúp stress-test các autonomous agent về độ chính xác lâu dài cả về visual lẫn hành vi, vượt ra khỏi phạm vi unit-test thông thường để tiến vào kỹ thuật phát triển sản phẩm thực tế."
+   "startMs": 20550,
+   "title": "RSIBench: Agent AI Có Thể Tự Cải Tiến Bộ Khung Thực Thi Của Chúng Không?",
+   "text": "Chủ đề đầu tiên khám phá RSIBench, một bài báo nghiên cứu mới về việc tự cải tiến đệ quy cho các bộ khung thực thi của agent AI. Khi các agent ngày càng phụ thuộc vào các công cụ tùy chỉnh và kiến trúc context, khả năng tự chỉnh sửa và cải tiến bộ khung thực thi của chính nó trở nên cực kỳ quan trọng. Thách thức cốt lõi là đảm bảo các cải thiện về hiệu năng có thể tổng quát hóa cho các tác vụ lập trình chưa từng thấy mà không gây ra hồi quy (regression). Các team đang thử nghiệm vòng lặp tự chỉnh sửa autonomous nên thiết lập các benchmark kiểm thử nghiêm ngặt trước khi cho phép các model thay đổi bộ khung thực thi của chúng."
   },
   {
-   "startMs": 47420,
-   "title": "Đưa third-party guardrails vào AI agent trong Amazon Bedrock AgentCore",
-   "text": "Tiếp theo, Amazon Bedrock AgentCore đã bổ sung native support cho third-party guardrails. Thay vì chỉ dựa vào logic nội bộ của agent để đảm bảo safety, giờ đây bạn có thể định tuyến prompts, model responses và các tương tác tool qua các security provider bên ngoài. Policy engine của AgentCore sẽ đưa ra quyết định allow hoặc deny cuối cùng hoàn toàn độc lập với agent code, thiết lập một hàng rào bảo mật vững chắc đáp ứng enterprise compliance."
+   "startMs": 51100,
+   "title": "Cách Google Xây Dựng Nền Tảng AI Chuỗi Cung Ứng Trung Tâm Dữ Liệu với ADK và MCP",
+   "text": "Chủ đề thứ hai phân tích kiến trúc của Google nhằm đồng bộ hóa hơn một trăm nguồn dữ liệu sử dụng Agent Development Kit kết hợp với nền tảng Remote Model Context Protocol thống nhất. Bằng cách định tuyến các request qua một điểm ranh giới truy cập duy nhất với các guardrail IAM nghiêm ngặt, Google kết nối liền mạch giữa các team vận hành và các IDE coding agent. Mô hình này cho thấy các tổ chức kỹ thuật lớn có thể expose các kho lưu trữ backend rời rạc như Spanner và BigQuery một cách an toàn cho các LLM."
   },
   {
-   "startMs": 71410,
-   "title": "Dùng OpenTelemetry Traces trong Datasette để tối ưu SQL chậm (Datasette Advent Day 22)",
-   "text": "Ở câu chuyện thứ ba, Simon Willison chia sẻ cách Alex Garcia bổ sung hỗ trợ OpenTelemetry vào Datasette. Bằng việc export standard traces, kỹ sư có thể cô lập các câu query SQL chậm và các điểm nghẽn database ngay trong observability pipeline hiện có, giúp tuning performance nhanh hơn nhiều trong các môi trường SQLite gọn nhẹ."
+   "startMs": 77650,
+   "title": "Mang guardrail của bên thứ ba vào các agent AI trong Amazon Bedrock AgentCore",
+   "text": "Chủ đề thứ ba nói về việc Amazon Bedrock AgentCore bổ sung hỗ trợ native cho các bảo mật guardrail từ bên thứ ba. Giờ đây bạn có thể áp dụng các chính sách validation lên các prompt của agent, output của model, và các thao tác gọi tool bằng các bên cung cấp bảo mật ngoài. Quan trọng nhất là engine chính sách này sẽ đưa ra quyết định cho phép (allow) hay từ chối (deny) cuối cùng nằm ngoài code ứng dụng của agent, giúp giảm thiểu các lỗ hổng prompt injection trong hệ thống multi-agent chạy production."
   },
   {
-   "startMs": 89960,
-   "title": "Takeaways",
-   "text": "Tổng kết bản tin kỹ thuật hôm nay với ba điểm mấu chốt. Thứ nhất, hãy benchmark agent dựa trên trải nghiệm người dùng end-to-end chứ không chỉ các hàm riêng lẻ. Thứ hai, tách biệt các kiểm tra safety khỏi quá trình thực thi prompt của agent bằng các policy layer bên ngoài. Thứ ba, tận dụng OpenTelemetry để debug các điểm nghẽn database ngay tức thì."
+   "startMs": 103560,
+   "title": "v0.40.26",
+   "text": "Chủ đề thứ tư làm nổi bật Ollama phiên bản 0.40.26, mang lại cải thiện hiệu năng đáng kể cho việc phát triển local. Khi chạy Claude Code trên machine learning expansion runner, prompt cache giờ đây vẫn được giữ nguyên ngay cả khi client chỉnh sửa một file. Điều này giúp tránh các chu kỳ vô hiệu hóa cache tốn kém và tăng tốc các vòng lặp phản hồi local mang tính lặp đi lặp lại."
   },
   {
-   "startMs": 107870,
-   "title": "Outro",
-   "text": "Cảm ơn bạn đã lắng nghe NiHi A.I. Hẹn gặp lại vào ngày mai để tiếp tục đào sâu về agentic engineering, các bản phát hành model mới và multi-agent workflows."
+   "startMs": 124030,
+   "title": "Tổng kết",
+   "text": "Tóm tắt bản tin kỹ thuật hôm nay: thứ nhất, đánh giá các cải tiến đệ quy của agent bằng các bộ test suite nghiêm ngặt; thứ hai, tập trung hóa các công cụ agent trong doanh nghiệp đằng sau các cổng Remote Model Context Protocol bảo mật; thứ ba, tách rời các quyết định bảo mật khỏi logic thực thi của agent bằng các guardrail bên ngoài."
+  },
+  {
+   "startMs": 140560,
+   "title": "Kết thúc",
+   "text": "Đó là tất cả cho bản tin NiHi A.I. ngày hôm nay. Hãy xem lại các đoạn code mẫu và cấu hình trong dashboard của bạn, và giữ cho các agent được định tuyến an toàn. Hẹn gặp lại các bạn vào ngày mai."
   }
  ],
  "items": [
   {
-   "id": "website-bench",
+   "id": "rsibench-harness-evolution",
    "tag": "evals",
    "difficulty": "advanced",
    "readMinutes": 3,
-   "title": "WebsiteBench: Đánh giá khả năng tái dựng website End-to-End của Agent",
-   "tldr": "WebsiteBench eval các AI agent trong việc dựng lại 70 website full-stack tham chiếu sau 16 giờ tự tìm hiểu qua browser. Agent phải khớp cả giao diện lẫn runtime behavior mà không được truy cập source code.",
-   "whyItMatters": "Mở ra tầm nhìn mới về năng lực của autonomous agent, chuyển dịch việc eval từ các coding benchmark đơn lẻ sang việc phát triển ứng dụng multi-modal, chạy dài hạn.",
+   "title": "RSIBench: Đánh Giá Khả Năng Tự Cải Tiến Đệ Quy Trong Bộ Khung Thực Thi Của Agent",
+   "tldr": "Tự cải tiến đệ quy khám phá xem các agent AI có thể tự tinh chỉnh bộ khung thực thi của chúng một cách có hệ thống hay không. Câu hỏi nghiên cứu trọng tâm là đảm bảo các thay đổi bộ khung có thể tổng quát hóa cho các tác vụ mới thay vì bị overfitting.",
+   "whyItMatters": "Khi các team xây dựng các vòng lặp agent autonomous để tự sửa đổi công cụ của chúng, việc thiếu một framework đánh giá bộ khung robust sẽ tiềm ẩn rủi ro suy giảm hiệu năng ngầm.",
    "whyItMattersByRole": {
-    "frontend": "Đánh giá mức độ hiệu quả của agent khi xử lý styling phức tạp, state management và user interaction mà không có source code tham khảo.",
-    "staff": "Cung cấp một baseline thực nghiệm chuẩn xác để đánh giá xem coding agent liệu có thể đảm đương các epic kiến trúc kéo dài nhiều ngày hay không."
+    "staff": "Thiết lập các guardrail và benchmark cấp tổ chức trước khi cho phép các agent chỉnh sửa CI nội bộ hoặc bộ khung build."
    },
    "sandbox": [
     {
-     "type": "snippet",
-     "kind": "cli",
-     "language": "bash",
-     "fileName": "terminal",
-     "code": "npx playwright test --config=websitebench.config.ts",
-     "instructions": "Chạy các headless browser assertion đối với bản build agent ở local"
-    },
-    {
      "type": "quiz",
-     "question": "Ràng buộc chính nào định hình thiết lập bài toán WebsiteBench cho các AI agent tham gia?",
+     "question": "Rủi ro chính khi một agent AI cố gắng tự cải tiến đệ quy bộ khung thực thi của chính nó là gì?",
      "options": [
-      "Agent có quyền đọc trực tiếp vào Git repository của website tham chiếu",
-      "Agent có 16 giờ để tìm hiểu website tham chiếu qua browser và dựng một bản replica offline",
-      "Agent bị giới hạn chỉ được mock API backend thuần túy mà không có visual feedback",
-      "Agent phải hoàn thành bản build trong dưới 5 phút bằng zero-shot generation"
+      "Overfitting các chỉnh sửa cho các tác vụ benchmark nhưng thất bại trên các codebase chưa từng thấy",
+      "Vượt quá hạn mức lưu trữ đĩa local bằng các file log",
+      "Kích hoạt vòng lặp vô hạn trong các lệnh shell tiêu chuẩn",
+      "Phiên bản trình thông dịch Python không tương thích"
      ],
-     "correctIndex": 1,
-     "explanation": "WebsiteBench cấp cho agent 16 giờ để tự khám phá website tham chiếu qua browser và dựng lại bản replica offline tương ứng."
+     "correctIndex": 0,
+     "explanation": "Các vòng lặp tự cải tiến thường bị overfitting đối với các bộ test đánh giá, dẫn đến hiện tượng hồi quy trên các tác vụ kỹ thuật phần mềm out-of-distribution."
     }
    ],
    "share": {
-    "headline": "WebsiteBench: Stress-Test Năng Lực Dài Hạn (Long-Horizon) của Agent",
-    "tldr": "Benchmark mới kiểm tra năng lực dựng lại full-stack site của agent chỉ bằng việc tự khám phá qua browser.",
+    "headline": "RSIBench: Tự Cải Tiến An Toàn Cho Bộ Khung Thực Thi Của Agent",
+    "tldr": "Phân tích cách các agent có thể đánh giá và chỉnh sửa bộ khung thực thi của chúng một cách an toàn mà không bị overfitting.",
     "teamUses": [
-     "Áp dụng browser-driven validation loop vào CI pipeline để kiểm thử các UI component được sinh tự động",
-     "Thiết lập giới hạn time-box cho việc tạo feature spike tự động"
+     "Kiểm toán các định nghĩa công cụ agent của chúng ta để tìm các lỗ hổng tự chỉnh sửa tiềm ẩn",
+     "Triển khai việc cô lập bộ khung kiểm thử nghiêm ngặt hơn cho các vòng lặp lập trình autonomous"
     ],
-    "callToAction": "Bạn muốn thử nghiệm một agentic spike trên staging frontend không? Cùng pair up nhé."
+    "callToAction": null
    },
    "diagram": {
-    "title": "Evaluation Loop",
-    "caption": "Kiến trúc WebsiteBench",
+    "title": "Vòng lặp RSI",
+    "caption": "Chu kỳ tự cải tiến đệ quy",
     "rows": [
      [
       {
-       "label": "Reference Site",
-       "sub": "Live browser target",
+       "label": "Thực thi Agent",
+       "sub": "Chạy tác vụ",
        "tone": "blue"
       },
       {
-       "label": "Agent Explorer",
-       "sub": "Giới hạn chạy 16 giờ",
+       "label": "Đánh giá Harness",
+       "sub": "Kiểm thử thay đổi",
+       "tone": "amber"
+      }
+     ],
+     [
+      {
+       "label": "Tự Cập Nhật",
+       "sub": "Sửa đổi harness",
        "tone": "violet"
       },
       {
-       "label": "Bản build Replica",
-       "sub": "Đối chiếu offline",
+       "label": "Tổng quát hóa",
+       "sub": "Xác thực out-of-dist",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://huggingface.co/papers/2612.39766",
-   "sourceName": "huggingface.co"
+   "sourceUrl": "https://huggingface.co/papers/2612.41450",
+   "sourceName": "Hugging Face Daily Papers"
   },
   {
-   "id": "bedrock-guardrails",
+   "id": "google-adk-mcp-platform",
+   "tag": "mcp",
+   "difficulty": "advanced",
+   "readMinutes": 4,
+   "title": "Định Tuyến MCP Doanh Nghiệp: Kiến Trúc Chuỗi Cung Ứng Trung Tâm Dữ Liệu Của Google",
+   "tldr": "Google đã hợp nhất hơn 100 nguồn dữ liệu nội bộ bằng một nền tảng chung gồm Agent Development Kit và Remote Model Context Protocol. Kiến trúc này thiết lập các guardrail IAM nghiêm ngặt và định tuyến ngữ nghĩa tại một ranh giới truy cập duy nhất.",
+   "whyItMatters": "Việc expose các database rời rạc và API nội bộ cho các IDE coding agent mà không có ranh giới bảo mật thống nhất sẽ dẫn đến rủi ro rò rỉ dữ liệu và bypass cơ chế phân quyền.",
+   "whyItMattersByRole": {
+    "backend": "Thiết kế các cổng MCP tập trung để ánh xạ trực tiếp các chính sách IAM chi tiết vào các tham số thực thi công cụ."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "mcpConfig",
+     "language": "json",
+     "fileName": ".mcp.json",
+     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"url\": \"https://mcp.internal.corp/v1\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${CORP_MCP_TOKEN}\"\n      }\n    }\n  }\n}",
+     "instructions": "Cấu hình một endpoint server MCP remote bảo mật với các header định danh tường minh."
+    }
+   ],
+   "share": {
+    "headline": "Cổng MCP Doanh Nghiệp Thống Nhất",
+    "tldr": "Tìm hiểu cách Google bảo mật quyền truy cập dữ liệu agent đa nguồn với các ranh giới IAM tập trung.",
+    "teamUses": [
+     "Hợp nhất các công cụ database nội bộ vào một server MCP được xác thực duy nhất",
+     "Thêm tính năng audit logging cho tất cả các đường dẫn thực thi công cụ của agent"
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "Cổng MCP",
+    "caption": "Kiến trúc ranh giới truy cập thống nhất",
+    "rows": [
+     [
+      {
+       "label": "Claude Code / IDE",
+       "sub": "Client agent",
+       "tone": "blue"
+      },
+      {
+       "label": "Cổng IAM",
+       "sub": "Xác thực & Chính sách",
+       "tone": "amber"
+      }
+     ],
+     [
+      {
+       "label": "Bộ định tuyến ngữ nghĩa",
+       "sub": "Lập kế hoạch truy vấn",
+       "tone": "violet"
+      },
+      {
+       "label": "Spanner / BigQuery",
+       "sub": "Nguồn dữ liệu",
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+   "sourceName": "Google Developers Blog"
+  },
+  {
+   "id": "bedrock-agentcore-guardrails",
    "tag": "agentic",
    "difficulty": "intermediate",
    "readMinutes": 3,
-   "title": "Third-Party Guardrails trong Amazon Bedrock AgentCore",
-   "tldr": "Amazon Bedrock AgentCore hiện đã hỗ trợ external security guardrails. Các kiểm tra bảo mật chạy bên ngoài agent code nhằm thực thi nghiêm ngặt các quyết định allow hoặc deny đối với prompt và response.",
-   "whyItMatters": "Tách biệt khâu quản trị bảo mật khỏi prompt logic của agent, đảm bảo tuân thủ enterprise compliance nhất quán kể cả khi cập nhật model.",
+   "title": "Guardrail Từ Bên Thứ Ba Trong Amazon Bedrock AgentCore",
+   "tldr": "Amazon Bedrock AgentCore giờ đây hỗ trợ các bảo mật guardrail từ bên thứ ba cho các prompt, phản hồi và thao tác gọi tool của agent. Việc thực thi chính sách diễn ra ở bên ngoài, giúp tách rời các quyết định bảo mật khỏi code của agent.",
+   "whyItMatters": "Việc hardcode các kiểm tra bảo mật bên trong vòng lặp của agent rất mong manh và dễ bị prompt injection qua mặt; các engine chính sách bên ngoài cung cấp khả năng thực thi mang tính tất định.",
    "whyItMattersByRole": {
-    "backend": "Đơn giản hóa việc tích hợp với các perimeter bảo mật và policy engine sẵn có của doanh nghiệp.",
-    "staff": "Loại bỏ các vector lỗ hổng prompt injection bằng cách đặt khâu thực thi kiểm soát ngay tại ranh giới hạ tầng."
+    "fullstack": "Tích hợp các hook đánh giá chính sách bên ngoài vào middleware điều phối agent của bạn."
    },
    "sandbox": [
     {
      "type": "snippet",
      "kind": "config",
-     "language": "json",
-     "fileName": "agentcore-policy.json",
-     "code": "{\n  \"guardrailConfig\": {\n    \"enforcementAction\": \"DENY\",\n    \"thirdPartyProvider\": \"enterprise-sec-proxy\",\n    \"timeoutMs\": 250\n  }\n}",
-     "instructions": "Cấu hình external guardrail hook trong AgentCore"
-    },
-    {
-     "type": "quiz",
-     "question": "Quyết định allow hoặc deny cuối cùng được thực hiện ở đâu khi sử dụng third-party guardrails trong AgentCore?",
-     "options": [
-      "Bên trong hướng dẫn system prompt của LLM",
-      "Trực tiếp bên trong code ứng dụng Python của agent",
-      "Bên ngoài code của agent thông qua AgentCore policy engine",
-      "Thủ công bởi con người duyệt cho từng token"
-     ],
-     "correctIndex": 2,
-     "explanation": "AgentCore policy đưa ra quyết định allow hoặc deny cuối cùng hoàn toàn độc lập bên ngoài code của agent."
+     "language": "yaml",
+     "fileName": "agent-policy.yaml",
+     "code": "guardrailConfig:\n  blockedInputMessaging: \"Request blocked by enterprise policy\"\n  blockedOutputsMessaging: \"Response blocked by enterprise policy\"\n  thirdPartyPolicies:\n    - provider: \"custom-sec-eval\"\n      enforcementPoint: \"pre-tool-execution\"\n      action: \"deny\"",
+     "instructions": "Định nghĩa một chính sách guardrail bên ngoài để ủy quyền thực thi công cụ."
     }
    ],
    "share": {
-    "headline": "Bảo mật hệ thống Multi-Agent với External Guardrails",
-    "tldr": "Bedrock AgentCore cho phép bạn chuyển giao việc thực thi safety và policy cho các bên thứ ba bên ngoài agent code.",
+    "headline": "Bảo Mật Agent Đã Tách Rời Với Bedrock AgentCore",
+    "tldr": "Áp dụng các kiểm tra bảo mật từ bên thứ ba cho các prompt và lời gọi tool của agent bên ngoài code ứng dụng.",
     "teamUses": [
-     "Audit các payload MCP tool call đối chiếu với rule compliance của doanh nghiệp",
-     "Triển khai security proxy dạng fail-closed cho toàn bộ coding agent trên production"
+     "Đánh giá các nhà cung cấp chính sách bên ngoài cho các pipeline multi-agent của chúng ta",
+     "Đảm bảo mọi lời gọi tool đều phải vượt qua một bước kiểm tra allow-list độc lập"
     ],
-    "callToAction": "Tuần này chúng ta cùng review lại ranh giới phân quyền của agent nhé."
+    "callToAction": null
    },
    "diagram": {
     "title": "Luồng Guardrail",
-    "caption": "Tầng thực thi policy",
+    "caption": "Thực thi chính sách bên ngoài",
     "rows": [
      [
       {
-       "label": "Agent Prompt",
-       "sub": null,
-       "tone": "neutral"
+       "label": "Request Agent",
+       "sub": "Prompt / Gọi tool",
+       "tone": "blue"
       },
       {
-       "label": "AgentCore Policy",
-       "sub": null,
+       "label": "AgentCore",
+       "sub": "Bộ điều phối",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "Chính sách bên thứ ba",
+       "sub": "Kiểm tra Allow / Deny",
        "tone": "amber"
       },
       {
-       "label": "External Guardrail",
-       "sub": null,
+       "label": "Thực thi / Hủy bỏ",
+       "sub": "Kết quả cuối cùng",
        "tone": "emerald"
       }
      ]
     ]
    },
    "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
-   "sourceName": "aws.amazon.com"
+   "sourceName": "AWS Machine Learning Blog"
   },
   {
-   "id": "datasette-opentelemetry",
+   "id": "ollama-mlx-prompt-cache",
    "tag": "perf",
-   "difficulty": "intermediate",
+   "difficulty": "beginner",
    "readMinutes": 2,
-   "title": "Dùng OpenTelemetry Traces trong Datasette để Khắc phục SQL Chậm",
-   "tldr": "Datasette hiện hỗ trợ native OpenTelemetry tracing được đóng góp bởi Alex Garcia. Kỹ sư có thể trace đường dẫn thực thi database query và chẩn đoán SQL chậm trực tiếp từ các công cụ giám sát production.",
-   "whyItMatters": "Thu hẹp khoảng cách observability trong các công cụ data gọn nhẹ, cho phép profiling các câu query SQLite với chuẩn telemetry cấp enterprise.",
+   "title": "Ollama v0.40.26: Giữ Lại Prompt Cache Trên MLX Runner",
+   "tldr": "Ollama v0.40.26 đảm bảo các prompt cache được giữ lại khi client chỉnh sửa file trong các phiên Claude Code trên MLX runner. Tối ưu hóa này giúp giảm đáng kể độ trễ cho các luồng lập trình local lặp đi lặp lại.",
+   "whyItMatters": "Việc vô hiệu hóa cache không cần thiết trong quá trình sửa file liên tục sẽ làm tăng chi phí tính toán token và làm chậm các vòng lặp phản hồi của local agent.",
    "whyItMattersByRole": {
-    "backend": "Cho phép profile chính xác database connection pool và percentile thời lượng query mà không cần viết custom logging wrapper."
+    "backend": "Cập nhật Ollama runtime local để cải thiện hiệu suất tạo token trong các phiên refactor code nặng."
    },
    "sandbox": [
     {
@@ -197,124 +257,46 @@
      "kind": "cli",
      "language": "bash",
      "fileName": "terminal",
-     "code": "datasette data.db --setting otel_exporter_otlp_endpoint http://localhost:4317",
-     "instructions": "Khởi động Datasette với OpenTelemetry exporter được bật"
-    },
-    {
-     "type": "quiz",
-     "question": "Tiêu chuẩn tracing nào gần đây đã được Alex Garcia tích hợp vào Datasette?",
-     "options": [
-      "Jaeger Native Protocol",
-      "OpenTelemetry Traces",
-      "Datadog DogStatsD",
-      "Prometheus Metrics"
-     ],
-     "correctIndex": 1,
-     "explanation": "Alex Garcia đã bổ sung hỗ trợ OpenTelemetry vào Datasette để giúp trace và khắc phục các câu query SQL chậm."
+     "code": "ollama update && ollama --version",
+     "instructions": "Nâng cấp Ollama lên phiên bản 0.40.26 để kích hoạt tính năng giữ lại MLX prompt cache."
     }
    ],
    "share": {
-    "headline": "Trace hiệu năng SQLite bằng OpenTelemetry trong Datasette",
-    "tldr": "Tích hợp OpenTelemetry mới của Datasette giúp đơn giản hóa việc profiling và chẩn đoán các câu query SQL chậm.",
+    "headline": "Lập Trình Local Nhanh Hơn Với Ollama MLX Caching",
+    "tldr": "Nâng cấp lên Ollama v0.40.26 để bảo lưu các prompt cache trong quá trình agent chỉnh sửa file ở local.",
     "teamUses": [
-     "Instrument database SQLite ở local dev để thu thập distributed trace",
-     "Phân tích điểm nghẽn query latency trong các file database migration do agent sinh ra"
+     "Cập nhật tài liệu thiết lập máy developer local của chúng ta",
+     "Benchmark các cải thiện độ trễ trong các phiên Claude Code ở local"
     ],
     "callToAction": null
    },
    "diagram": {
-    "title": "OTel Tracing",
-    "caption": "Telemetry pipeline của Datasette",
+    "title": "Cache MLX",
+    "caption": "Luồng bảo lưu prompt cache",
     "rows": [
      [
       {
-       "label": "Datasette Query",
-       "sub": null,
+       "label": "Chỉnh sửa File",
+       "sub": "Thay đổi từ client",
        "tone": "blue"
       },
       {
-       "label": "OTel Exporter",
-       "sub": null,
-       "tone": "violet"
-      },
-      {
-       "label": "Trace Collector",
-       "sub": null,
+       "label": "MLX Runner",
+       "sub": "Ollama v0.40.26",
        "tone": "emerald"
       }
-     ]
-    ]
-   },
-   "sourceUrl": "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
-   "sourceName": "simonwillison.net"
-  },
-  {
-   "id": "glm-vercel-token-pass",
-   "tag": "modelRelease",
-   "difficulty": "beginner",
-   "readMinutes": 2,
-   "title": "GLM 5.4 đã có mặt trên Vercel Token Pass",
-   "tldr": "GLM 5.4 của Z.ai hiện đã có mặt trên Vercel Token Pass với định danh zai/glm-5.4. Được xây dựng trên kiến trúc Loop Transformer, model này hỗ trợ context window 1M token cho các multimodal coding agent.",
-   "whyItMatters": "Mở rộng lựa chọn model cho các dev đang xây dựng agentic workflow trên Vercel, mang lại dung lượng context lớn cho việc sinh code ở quy mô toàn bộ repository.",
-   "whyItMattersByRole": {
-    "fullstack": "Tận dụng context window 1M để nạp đồng thời toàn bộ module frontend và backend vào model."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "code",
-     "language": "typescript",
-     "fileName": "ai-route.ts",
-     "code": "import { createOpenAI } from '@ai-sdk/openai';\n\nconst zai = createOpenAI({\n  baseURL: 'https://api.vercel.ai/v1',\n  apiKey: process.env.VERCEL_TOKEN_PASS_KEY,\n});\n\nexport const model = zai('zai/glm-5.4');",
-     "instructions": "Khởi tạo GLM 5.4 thông qua Vercel AI SDK"
-    },
-    {
-     "type": "quiz",
-     "question": "Kích thước context window của GLM 5.4 trên Vercel Token Pass là bao nhiêu?",
-     "options": [
-      "128K tokens",
-      "512K tokens",
-      "1M tokens",
-      "2M tokens"
      ],
-     "correctIndex": 2,
-     "explanation": "GLM 5.4 sở hữu context window lên tới 1 triệu token."
-    }
-   ],
-   "share": {
-    "headline": "Tích hợp GLM 5.4 cho Coding Agent Cần Context Lớn",
-    "tldr": "Model GLM 5.4 của Z.ai hiện đã có thể truy cập qua Vercel Token Pass với context window 1M token.",
-    "teamUses": [
-     "Thử nghiệm refactor toàn bộ repository với context window 1M token của GLM 5.4",
-     "So sánh chất lượng completion của agent giữa GLM 5.4 và các model Claude hiện có"
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Model Access",
-    "caption": "Đường dẫn tích hợp Vercel",
-    "rows": [
      [
       {
-       "label": "Vercel SDK",
-       "sub": null,
-       "tone": "neutral"
-      },
-      {
-       "label": "Token Pass",
-       "sub": null,
-       "tone": "blue"
-      },
-      {
-       "label": "GLM 5.4",
-       "sub": null,
+       "label": "Cache được giữ lại",
+       "sub": "Không nạp lại prefill",
        "tone": "violet"
       }
      ]
     ]
    },
-   "sourceUrl": "https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass",
-   "sourceName": "vercel.com"
+   "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+   "sourceName": "ollama/ollama release"
   }
  ]
 }
