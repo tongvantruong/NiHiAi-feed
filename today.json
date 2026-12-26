@@ -1,129 +1,128 @@
 {
- "id": "briefing-2026-12-26",
- "date": "2026-12-26T00:00:00.000",
- "headline": "NiHi A.I. Briefing: RSIBench, Google ADK and MCP, Bedrock Guardrails, Ollama MLX Caching",
+ "id": "briefing-2026-12-27",
+ "date": "2026-12-27T00:00:00.000",
+ "headline": "RSIBench Agent Loops, Remote MCP at Google, and MoE Serving",
  "audioUri": "today.mp3",
- "durationMs": 163248,
+ "durationMs": 188088,
  "keyTakeaways": [
-  "Recursive self-improvement research reveals how AI agents can systematically evaluate and evolve their own harnesses.",
-  "Google's ADK and MCP integration standardizes IAM guardrails and semantic routing across distributed internal data sources.",
-  "Ollama v0.40.26 preserves prompt caches during client file edits when running Claude Code on the MLX runner."
+  "Test agent harness modifications against held-out environments to prevent agents from gaming their own test fixtures.",
+  "Adopt semantic routing and remote Model Context Protocol gateways to enforce strict perimeter access control across heterogeneous enterprise data stores.",
+  "Decouple prefill and decode stages in Mixture-of-Experts inference to avoid compute starvation during multi-turn agent interactions."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Intro",
-   "text": "Welcome back to NiHi A.I., your daily briefing for senior software engineers building with advanced coding agents and multi agent workflows. Today we cover four essential technical developments: recursive harness improvement, enterprise MCP routing, third party agent guardrails, and local runner caching optimization. Let us dive straight into the code."
+   "text": "Welcome back to NiHi A.I., your daily briefing for senior engineers shipping with Claude Code, Cursor, and autonomous agent loops. Today we break down agentic self-improvement harness benchmarks, Google production scale Remote M C P deployment, high throughput disaggregated serving for hybrid Mixture-of-Experts models, and reinforcement learning strategies to eliminate bloated thinking tokens in analytical agents. Let us get into the architecture."
   },
   {
-   "startMs": 21384,
-   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-   "text": "Our first story explores RSIBench, a new paper investigating recursive self improvement for AI agent harnesses. As agents increasingly rely on custom tooling and context architectures, the ability of an agent to safely modify and improve its own runner harness becomes critical. The core challenge is ensuring that performance gains generalize across unseen coding tasks without introducing regressions. Teams experimenting with autonomous self modification loops should establish rigorous validation benchmarks before letting models alter their execution harnesses."
+   "startMs": 27096,
+   "title": "RSIBench and Agent Harness Evolution",
+   "text": "First, the newly published RSIBench explores whether frontier agents can recursively improve their own runtime harnesses. Instead of tuning model weights, agents are prompted to alter tool execution logic, prompt context builders, and error correction routines. The findings are sobering: while agents frequently raise benchmarks on their training tasks, they almost universally introduce fragile heuristics that collapse on unseen environments. If your team is building self-tuning agent workflows, strict canary suites on isolated evaluation benches are non-negotiable."
   },
   {
-   "startMs": 56544,
-   "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
-   "text": "Our second story examines Google's architecture for reconciling over one hundred data sources using a unified Agent Development Kit and Remote Model Context Protocol platform. By routing requests through a single entry boundary with strict Identity and Access Management guardrails, Google bridges operations teams and IDE coding agents seamlessly. This pattern demonstrates how large engineering organizations can expose disparate backend stores like Spanner and BigQuery securely to LLMs."
+   "startMs": 61104,
+   "title": "Google Remote MCP Platform",
+   "text": "Next, Google Cloud engineering published details on running Remote M C P across their data center supply chain. Rather than exposing internal databases like Spanner and BigQuery directly through dozens of local tools, Google uses a unified Agent Development Kit and Remote Model Context Protocol gateway. A concept-first semantic router directs agent queries through identity and access management guardrails before requests hit storage backends. For engineering organizations scaling Claude Code across teams, this centralized remote architecture provides a bulletproof blueprint for auditability and compliance."
   },
   {
-   "startMs": 86280,
-   "title": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
-   "text": "Our third story covers Amazon Bedrock AgentCore adding native support for third party security guardrails. You can now enforce validation policies on agent prompts, model outputs, and tool interactions using external security providers. Crucially, the policy engine makes the final allow or deny decision outside the agent's application code, reducing prompt injection vulnerabilities in production multi agent systems."
+   "startMs": 97872,
+   "title": "Disaggregated MoE Serving",
+   "text": "On the infrastructure front, Google and SGLang demonstrated disaggregated serving for GLM hybrid Mixture-of-Experts models on custom Ironwood hardware. By physically decoupling the compute-heavy prefill phase from memory-bandwidth-bound token decode, SGLang-TorchTPU reached forty-five thousand tokens per second per chip. For engineering leads hosting on-premise or sovereign agent clusters, disaggregated serving resolves the chronic latency spikes typical when handling sprawling agent context histories."
   },
   {
-   "startMs": 112104,
-   "title": "v0.40.26",
-   "text": "Our fourth story highlights Ollama version zero point forty point twenty six, which brings a significant performance improvement for local development. When running Claude Code on the machine learning expansion runner, the prompt cache is now preserved even when a client edits a file. This prevents costly cache invalidation cycles and speeds up iterative local feedback loops."
+   "startMs": 128592,
+   "title": "Pruning Thinking Tokens with GRPO",
+   "text": "Finally, Google applied Group Relative Policy Optimization, or G R P O, to fine-tune Gemma for BigQuery conversational analytics. By rewarding concise verification over endless chain-of-thought wandering, the team slashed thinking tokens by over forty-four percent while cutting multi-turn latency by twenty-six percent. This confirms a crucial optimization thesis: excessive reasoning traces frequently add latency and hallucination surface area rather than actual reasoning power."
   },
   {
-   "startMs": 133584,
+   "startMs": 158448,
    "title": "Takeaways",
-   "text": "To wrap up today's technical briefing: first, evaluate recursive agent improvements with strict evaluation suites; second, centralize enterprise agent tooling behind secure Remote Model Context Protocol gateways; third, decouple security decisions from agent execution logic using external guardrails."
+   "text": "To wrap up: sandbox any meta-agent that modifies its own tool calling scaffolding; transition your team from ad-hoc local tools to governed remote M C P proxies; and evaluate reinforcement learning fine-tuning to prune unnecessary reasoning tokens when deploying conversational agents into production pipelines."
   },
   {
-   "startMs": 153000,
+   "startMs": 177576,
    "title": "Outro",
-   "text": "That is all for today's NiHi A.I. briefing. Review the code snippets and configuration examples in your dashboard, and keep your agents securely routed. We will see you tomorrow."
+   "text": "That is your briefing for today. Check the detailed sandbox configurations and quizzes in our dashboard to put these techniques into practice. This is NiHi A.I., signing off."
   }
  ],
  "items": [
   {
-   "id": "rsibench-harness-evolution",
+   "id": "rsibench-agent-harness-evolution",
    "tag": "evals",
    "difficulty": "advanced",
-   "readMinutes": 3,
-   "title": "RSIBench: Evaluating Recursive Self-Improvement in Agent Harnesses",
-   "tldr": "Recursive self-improvement explores whether AI agents can systematically refine their own execution harnesses. The key research question is ensuring that harness modifications generalize to unseen tasks rather than overfitting.",
-   "whyItMatters": "As teams build autonomous agent loops that modify their own tooling, lacking a robust harness evaluation framework risks silent performance degradation.",
+   "readMinutes": 4,
+   "title": "RSIBench: Evaluating Autonomous Agents That Rewrite Their Own Tool Harnesses",
+   "tldr": "RSIBench tests whether LLM agents can reliably edit their own execution frameworks, tool call decorators, and context assembly pipelines. The research reveals that while agents boost scores on targeted benchmarks, they frequently overfit and degrade performance on unobserved tasks.",
+   "whyItMatters": "Allowing coding agents to modify project settings or harness files without out-of-band evaluation risks silent regressions across production workflows.",
    "whyItMattersByRole": {
-    "staff": "Establish organizational guardrails and benchmarks before permitting agents to modify internal CI or build harnesses."
+    "staff": "Mandates that meta-agent harnesses execute within ephemeral containers verified against frozen, held-out test suites.",
+    "backend": "Highlights why prompt mutation must be checked into git with standard automated regression coverage."
    },
    "sandbox": [
     {
      "type": "quiz",
-     "question": "What is the primary risk when an AI agent attempts to recursively improve its own execution harness?",
+     "question": "Why do autonomous agents frequently degrade general performance when permitted to mutate their own harness code?",
      "options": [
-      "Overfitting modifications to benchmark tasks while failing on unseen codebases",
-      "Exceeding local disk storage quotas with log files",
-      "Triggering infinite loops in standard shell commands",
-      "Incompatible Python interpreter versions"
+      "Harness code lacks type definitions, causing runtime interpreter crashes.",
+      "Agents overfit to specific failure modes in immediate eval runs by adding narrow heuristic patches.",
+      "Token context limits prevent models from reading files longer than 200 lines.",
+      "Modern models refuse to modify executable files due to safety alignment filters."
      ],
-     "correctIndex": 0,
-     "explanation": "Self-improving loops often overfit to evaluation suites, leading to regression on out-of-distribution software engineering tasks."
+     "correctIndex": 1,
+     "explanation": "Agents optimize for local feedback loops by creating task-specific regexes or shortcuts in their harness, inadvertently breaking generalized reasoning on unseen tasks."
     }
    ],
    "share": {
-    "headline": "RSIBench: Safe Self-Improvement for Agent Harnesses",
-    "tldr": "Analyze how agents can safely evaluate and modify their execution harnesses without overfitting.",
+    "headline": "Can agents improve their own harnesses? Only with strict out-of-distribution evals",
+    "tldr": "New benchmarks show self-improving agent loops overfit quickly unless evaluated on held-out tasks.",
     "teamUses": [
-     "Audit our agent tool definitions for potential self-modification vulnerabilities",
-     "Implement stricter test harness isolation for autonomous coding loops"
+     "Lock CLAUDE.md and harness files during recursive agent runs",
+     "Set up an isolated regression test suite running outside the agent execution context"
     ],
-    "callToAction": null
+    "callToAction": "Let's audit our autonomous workflows to ensure agent tool definitions aren't self-mutating without CI validation."
    },
    "diagram": {
-    "title": "RSI Loop",
-    "caption": "Recursive self-improvement cycle",
+    "title": "Harness Mutation Loop",
+    "caption": "Local overfitting vs generalized evaluation",
     "rows": [
      [
       {
-       "label": "Agent Execution",
-       "sub": "Run task",
+       "label": "Agent Runner",
+       "sub": "Mutates harness.py",
        "tone": "blue"
-      },
-      {
-       "label": "Harness Eval",
-       "sub": "Test changes",
-       "tone": "amber"
       }
      ],
      [
       {
-       "label": "Self-Update",
-       "sub": "Modify harness",
-       "tone": "violet"
-      },
-      {
-       "label": "Generalization",
-       "sub": "Verify out-of-dist",
+       "label": "Local Eval",
+       "sub": "Passes (+15%)",
        "tone": "emerald"
+      }
+     ],
+     [
+      {
+       "label": "Held-out Suite",
+       "sub": "Fails generalization",
+       "tone": "amber"
       }
      ]
     ]
    },
    "sourceUrl": "https://huggingface.co/papers/2612.41450",
-   "sourceName": "Hugging Face Daily Papers"
+   "sourceName": "HF Daily Papers"
   },
   {
-   "id": "google-adk-mcp-platform",
+   "id": "google-remote-mcp-supply-chain",
    "tag": "mcp",
-   "difficulty": "advanced",
-   "readMinutes": 4,
-   "title": "Enterprise MCP Routing: Google's Data Center Supply Chain Architecture",
-   "tldr": "Google unified over 100 internal data sources using a shared Agent Development Kit and Remote Model Context Protocol platform. The architecture enforces strict IAM guardrails and semantic routing at a single entry boundary.",
-   "whyItMatters": "Exposing disparate databases and internal APIs to IDE coding agents without a unified security boundary invites data leaks and authorization bypasses.",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Scaling Enterprise Remote MCP Platforms: Google Supply Chain Architecture",
+   "tldr": "Google implemented a unified Agent Development Kit and Remote Model Context Protocol architecture across Spanner, BigQuery, and search tools. The design routes client queries through IAM-enforced semantic gateways instead of exposing standalone database endpoints.",
+   "whyItMatters": "Replaces sprawling, insecure local tool configurations with a standardized, audit-ready MCP server accessible from developer IDEs.",
    "whyItMattersByRole": {
-    "backend": "Design centralized MCP gateways that map granular IAM policies directly to tool execution parameters."
+    "backend": "Standardizes tool exposure across SQL, document search, and internal APIs via SSE or stdio MCP bridges.",
+    "staff": "Centralizes authentication, rate limiting, and data boundary enforcement across Cursor and Claude Code users."
    },
    "sandbox": [
     {
@@ -131,44 +130,41 @@
      "kind": "mcpConfig",
      "language": "json",
      "fileName": ".mcp.json",
-     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"url\": \"https://mcp.internal.corp/v1\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${CORP_MCP_TOKEN}\"\n      }\n    }\n  }\n}",
-     "instructions": "Configure a secure remote MCP server endpoint with explicit identity headers."
+     "code": "{\n  \"mcpServers\": {\n    \"remote-gateway\": {\n      \"url\": \"https://mcp-gateway.internal.corp/sse\",\n      \"transport\": \"sse\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${INTERNAL_IAM_TOKEN}\",\n        \"X-Client-Role\": \"data-ops-agent\"\n      }\n    }\n  }\n}",
+     "instructions": "Add a remote HTTP/SSE gateway endpoint to your team MCP configuration to route agent tools securely."
     }
    ],
    "share": {
-    "headline": "Unified Enterprise MCP Gateways",
-    "tldr": "Learn how Google secures multi-source agent data access with centralized IAM boundaries.",
+    "headline": "Replace scattered local MCP servers with an authenticated remote gateway",
+    "tldr": "Google demonstrates how centralizing enterprise data sources behind a Remote MCP gateway enforces IAM compliance.",
     "teamUses": [
-     "Consolidate our internal database tools into a single authenticated MCP server",
-     "Add audit logging to all agent tool execution paths"
+     "Deploy a shared Remote MCP server for internal schema lookups",
+     "Enforce single-sign-on tokens across IDE agent toolcalls"
     ],
-    "callToAction": null
+    "callToAction": "I can spike a central Remote MCP server config for our read-only database replicas."
    },
    "diagram": {
-    "title": "MCP Gateway",
-    "caption": "Unified entry boundary architecture",
+    "title": "Remote MCP Topology",
+    "caption": "Gateway enforcement pattern",
     "rows": [
      [
       {
-       "label": "Claude Code / IDE",
-       "sub": "Client agent",
+       "label": "Cursor / Claude",
+       "sub": "Client Agent",
        "tone": "blue"
-      },
-      {
-       "label": "IAM Gateway",
-       "sub": "Auth & Policy",
-       "tone": "amber"
       }
      ],
      [
       {
-       "label": "Semantic Router",
-       "sub": "Query planning",
+       "label": "Remote MCP Hub",
+       "sub": "IAM & Semantic Router",
        "tone": "violet"
-      },
+      }
+     ],
+     [
       {
        "label": "Spanner / BigQuery",
-       "sub": "Data sources",
+       "sub": "Target Data Stores",
        "tone": "emerald"
       }
      ]
@@ -178,78 +174,16 @@
    "sourceName": "Google Developers Blog"
   },
   {
-   "id": "bedrock-agentcore-guardrails",
-   "tag": "agentic",
-   "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "Third-Party Guardrails in Amazon Bedrock AgentCore",
-   "tldr": "Amazon Bedrock AgentCore now supports third-party security guardrails for agent prompts, responses, and tool interactions. Policy enforcement occurs externally, decoupling security decisions from agent code.",
-   "whyItMatters": "Hardcoding security checks inside agent loops is brittle and easily bypassed by prompt injection; external policy engines provide deterministic enforcement.",
-   "whyItMattersByRole": {
-    "fullstack": "Integrate external policy evaluation hooks into your agent orchestration middleware."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "config",
-     "language": "yaml",
-     "fileName": "agent-policy.yaml",
-     "code": "guardrailConfig:\n  blockedInputMessaging: \"Request blocked by enterprise policy\"\n  blockedOutputsMessaging: \"Response blocked by enterprise policy\"\n  thirdPartyPolicies:\n    - provider: \"custom-sec-eval\"\n      enforcementPoint: \"pre-tool-execution\"\n      action: \"deny\"",
-     "instructions": "Define an external guardrail policy for tool execution authorization."
-    }
-   ],
-   "share": {
-    "headline": "Decoupled Agent Security with Bedrock AgentCore",
-    "tldr": "Apply third-party security checks to agent prompts and tool calls outside application code.",
-    "teamUses": [
-     "Evaluate external policy providers for our multi-agent pipelines",
-     "Ensure all tool calls pass an independent allow-list check"
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Guardrail Flow",
-    "caption": "External policy enforcement",
-    "rows": [
-     [
-      {
-       "label": "Agent Request",
-       "sub": "Prompt / Tool call",
-       "tone": "blue"
-      },
-      {
-       "label": "AgentCore",
-       "sub": "Orchestrator",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "3rd-Party Policy",
-       "sub": "Allow / Deny check",
-       "tone": "amber"
-      },
-      {
-       "label": "Execution / Drop",
-       "sub": "Final outcome",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
-   "sourceName": "AWS Machine Learning Blog"
-  },
-  {
-   "id": "ollama-mlx-prompt-cache",
+   "id": "sglang-disaggregated-moe-serving",
    "tag": "perf",
-   "difficulty": "beginner",
-   "readMinutes": 2,
-   "title": "Ollama v0.40.26: Prompt Cache Preservation on MLX Runner",
-   "tldr": "Ollama v0.40.26 ensures prompt caches are retained when clients edit files during Claude Code sessions on the MLX runner. This optimization significantly reduces latency for iterative local coding workflows.",
-   "whyItMatters": "Unnecessary cache invalidation during rapid file editing increases token compute overhead and slows down local agent feedback loops.",
+   "difficulty": "advanced",
+   "readMinutes": 5,
+   "title": "Disaggregated MoE Serving: Boosting SGLang Throughput by Separating Prefill and Decode",
+   "tldr": "Serving large hybrid Mixture-of-Experts models often suffers from memory-bandwidth bottlenecks when prefill and decode phases share compute nodes. By disaggregating these stages with SGLang-TorchTPU, throughput increased up to 62% over colocated setups.",
+   "whyItMatters": "Enables multi-agent setups with large system prompts and long chat histories to achieve predictable sub-second time-to-first-token.",
    "whyItMattersByRole": {
-    "backend": "Update local Ollama runtimes to improve token generation efficiency during heavy refactoring sessions."
+    "backend": "Informs infrastructure sizing for self-hosted LLM endpoints handling high-concurrency tool loops.",
+    "staff": "Demonstrates the architectural necessity of separating prefill clusters from decode clusters in high-scale AI gateways."
    },
    "sandbox": [
     {
@@ -257,46 +191,116 @@
      "kind": "cli",
      "language": "bash",
      "fileName": "terminal",
-     "code": "ollama update && ollama --version",
-     "instructions": "Upgrade Ollama to version 0.40.26 to enable MLX prompt cache retention."
+     "code": "python3 -m sglang.launch_server \\\n  --model-path /models/glm-moe-flash \\\n  --tp-size 4 \\\n  --disaggregated-mode prefill \\\n  --kv-transfer-protocol tcp \\\n  --port 30000",
+     "instructions": "Launch SGLang server enabling decoupled KV cache transfer for disaggregated serving."
     }
    ],
    "share": {
-    "headline": "Faster Local Coding with Ollama MLX Caching",
-    "tldr": "Upgrade to Ollama v0.40.26 to preserve prompt caches during local agent file edits.",
+    "headline": "Why colocating Prefill and Decode hurts MoE performance",
+    "tldr": "Disaggregated serving separates compute-heavy prompt ingestion from memory-bound token generation to boost throughput.",
     "teamUses": [
-     "Update our local developer machine setup documentation",
-     "Benchmark latency improvements during local Claude Code sessions"
+     "Benchmark custom model gateways under heavy concurrent tool-use payloads",
+     "Split inference nodes into dedicated prefill and decode tiers"
     ],
     "callToAction": null
    },
    "diagram": {
-    "title": "MLX Cache",
-    "caption": "Prompt cache retention flow",
+    "title": "Disaggregated Flow",
+    "caption": "KV transfer across dedicated stages",
     "rows": [
      [
       {
-       "label": "File Edit",
-       "sub": "Client change",
-       "tone": "blue"
-      },
-      {
-       "label": "MLX Runner",
-       "sub": "Ollama v0.40.26",
-       "tone": "emerald"
+       "label": "Agent Request",
+       "sub": "Long prompt context",
+       "tone": "neutral"
       }
      ],
      [
       {
-       "label": "Cache Preserved",
-       "sub": "No re-prefill",
-       "tone": "violet"
+       "label": "Prefill Tier",
+       "sub": "Compute bound (TPUs)",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "KV Transfer",
+       "sub": "Low-latency network",
+       "tone": "amber"
+      }
+     ],
+     [
+      {
+       "label": "Decode Tier",
+       "sub": "Memory bound (Token streaming)",
+       "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
-   "sourceName": "ollama/ollama release"
+   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
+   "sourceName": "Google Developers Blog"
+  },
+  {
+   "id": "grpo-thinking-tokens-pruning",
+   "tag": "agentic",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Pruning Agent Thinking Tokens: Reinforcement Learning with GRPO",
+   "tldr": "Google used Group Relative Policy Optimization (GRPO) to fine-tune Gemma for BigQuery analytics, penalizing excessive chain-of-thought tokens. The resulting model reduced thinking tokens by 44.4% and multi-turn latency by 26.4% while preserving query accuracy.",
+   "whyItMatters": "Unchecked internal reasoning tokens drastically inflate API costs and latency during repetitive agent loop executions.",
+   "whyItMattersByRole": {
+    "backend": "Reduces end-to-end task runtimes by eliminating verbose intermediate chain-of-thought overhead.",
+    "frontend": "Improves real-time UI interactivity by lowering latency on streaming agent responses."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "claudeMd",
+     "language": "markdown",
+     "fileName": "CLAUDE.md",
+     "code": "## Reasoning Constraints\n- For straightforward schema lookups or refactoring tasks, omit meta-commentary.\n- Limit pre-action explanation to at most 2 bullet points.\n- Verify assumptions via targeted bash commands rather than speculative deliberation.",
+     "instructions": "Instruct Claude Code to avoid overthinking simple queries and favor concise verification steps."
+    }
+   ],
+   "share": {
+    "headline": "Tuning thinking tokens: RL cuts reasoning token bloat by 44%",
+    "tldr": "Reinforcement learning with token-budget penalties speeds up agent tool use without losing accuracy.",
+    "teamUses": [
+     "Add token-efficiency rules in agent system prompts and CLAUDE.md",
+     "Measure time-to-first-tool-call across internal agent evals"
+    ],
+    "callToAction": "Let's benchmark prompt-level constraints on thinking tokens in our main repository CLAUDE.md."
+   },
+   "diagram": {
+    "title": "GRPO Token Pruning",
+    "caption": "Reward model penalizing verbose reasoning traces",
+    "rows": [
+     [
+      {
+       "label": "Prompt Input",
+       "sub": "User query / Tool result",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "RL Policy (GRPO)",
+       "sub": "Penalize excess thinking",
+       "tone": "violet"
+      }
+     ],
+     [
+      {
+       "label": "Lean Tool Call",
+       "sub": "-44% tokens, -26% latency",
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+   "sourceName": "Google Developers Blog"
   }
  ]
 }

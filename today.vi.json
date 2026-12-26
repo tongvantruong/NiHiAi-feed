@@ -1,129 +1,128 @@
 {
- "id": "briefing-2026-12-26-vi",
- "date": "2026-12-26T00:00:00.000",
- "headline": "NiHi A.I. Briefing: RSIBench, Google ADK và MCP, Bedrock Guardrails, Ollama MLX Caching",
+ "id": "briefing-2026-12-27-vi",
+ "date": "2026-12-27T00:00:00.000",
+ "headline": "Vòng lặp Agent trong RSIBench, Remote MCP tại Google, và Serving MoE",
  "audioUri": "today.vi.mp3",
- "durationMs": 151270,
+ "durationMs": 181590,
  "keyTakeaways": [
-  "Nghiên cứu về tự cải tiến đệ quy (recursive self-improvement) cho thấy cách các agent AI có thể chủ động đánh giá và tối ưu hóa bộ khung thực thi (harness) của chính chúng.",
-  "Việc tích hợp ADK và MCP của Google giúp chuẩn hóa các guardrail IAM và định tuyến ngữ nghĩa trên các nguồn dữ liệu nội bộ phân tán.",
-  "Ollama v0.40.26 giữ lại các cache prompt khi client chỉnh sửa file lúc chạy Claude Code trên MLX runner."
+  "Test các sửa đổi harness của agent trên môi trường held-out để tránh tình trạng agent 'học vẹt' (gaming) chính test fixture của nó.",
+  "Áp dụng semantic routing và gateway Remote Model Context Protocol để thực thi kiểm soát truy cập perimeter nghiêm ngặt trên các data store không đồng nhất của doanh nghiệp.",
+  "Tách rời (decouple) giai đoạn prefill và decode trong inference Mixture-of-Experts để tránh nghẽn tính toán (compute starvation) khi agent tương tác multi-turn."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Mở đầu",
-   "text": "Chào mừng trở lại với NiHi A.I., bản tin hàng ngày dành cho các kỹ sư phần mềm cao cấp đang xây dựng ứng dụng với các advanced coding agent và luồng làm việc multi-agent. Hôm nay chúng ta sẽ điểm qua 4 chủ đề kỹ thuật cốt lõi: cải tiến đệ quy bộ khung thực thi, định tuyến MCP cấp doanh nghiệp, guardrail agent từ bên thứ ba, và tối ưu cache cho local runner. Đi thẳng vào code thôi nào."
+   "text": "Chào mừng trở lại với NiHi A.I., bản tin hằng ngày dành cho senior engineer đang phát triển hệ thống với Claude Code, Cursor và các autonomous agent loop. Hôm nay, chúng ta sẽ phân tích benchmark về khả năng tự cải tiến harness của agent, cách Google triển khai Remote MCP ở quy mô production, kỹ thuật disaggregated serving thông lượng cao cho các model hybrid Mixture-of-Experts, và chiến lược reinforcement learning giúp loại bỏ thinking token thừa thãi trong các analytical agent. Hãy cùng đi sâu vào kiến trúc."
   },
   {
-   "startMs": 20550,
-   "title": "RSIBench: Agent AI Có Thể Tự Cải Tiến Bộ Khung Thực Thi Của Chúng Không?",
-   "text": "Chủ đề đầu tiên khám phá RSIBench, một bài báo nghiên cứu mới về việc tự cải tiến đệ quy cho các bộ khung thực thi của agent AI. Khi các agent ngày càng phụ thuộc vào các công cụ tùy chỉnh và kiến trúc context, khả năng tự chỉnh sửa và cải tiến bộ khung thực thi của chính nó trở nên cực kỳ quan trọng. Thách thức cốt lõi là đảm bảo các cải thiện về hiệu năng có thể tổng quát hóa cho các tác vụ lập trình chưa từng thấy mà không gây ra hồi quy (regression). Các team đang thử nghiệm vòng lặp tự chỉnh sửa autonomous nên thiết lập các benchmark kiểm thử nghiêm ngặt trước khi cho phép các model thay đổi bộ khung thực thi của chúng."
+   "startMs": 26600,
+   "title": "RSIBench và sự tiến hóa của Agent Harness",
+   "text": "Đầu tiên, nghiên cứu RSIBench mới công bố khám phá xem liệu các frontier agent có thể tự cải tiến đệ quy runtime harness của chính chúng hay không. Thay vì tinh chỉnh model weights, agent được prompt để sửa đổi logic thực thi tool, bộ dựng context của prompt và các luồng xử lý lỗi. Kết quả rất đáng suy ngẫm: dù agent thường cải thiện điểm benchmark trên các task huấn luyện, chúng hầu như luôn đưa vào các heuristic mong manh và dễ gãy (collapse) khi gặp môi trường chưa từng thấy (unseen environments). Nếu team của bạn đang xây dựng workflow agent tự điều chỉnh (self-tuning), việc thiết lập các canary suite nghiêm ngặt trên evaluation bench cô lập là điều bắt buộc."
   },
   {
-   "startMs": 51100,
-   "title": "Cách Google Xây Dựng Nền Tảng AI Chuỗi Cung Ứng Trung Tâm Dữ Liệu với ADK và MCP",
-   "text": "Chủ đề thứ hai phân tích kiến trúc của Google nhằm đồng bộ hóa hơn một trăm nguồn dữ liệu sử dụng Agent Development Kit kết hợp với nền tảng Remote Model Context Protocol thống nhất. Bằng cách định tuyến các request qua một điểm ranh giới truy cập duy nhất với các guardrail IAM nghiêm ngặt, Google kết nối liền mạch giữa các team vận hành và các IDE coding agent. Mô hình này cho thấy các tổ chức kỹ thuật lớn có thể expose các kho lưu trữ backend rời rạc như Spanner và BigQuery một cách an toàn cho các LLM."
+   "startMs": 61150,
+   "title": "Nền tảng Google Remote MCP",
+   "text": "Tiếp theo, đội ngũ kỹ thuật của Google Cloud vừa công bố chi tiết về việc vận hành Remote MCP trên toàn bộ chuỗi cung ứng data center của họ. Thay vì expose trực tiếp các database nội bộ như Spanner và BigQuery qua hàng tá local tool, Google sử dụng một Agent Development Kit thống nhất và gateway Remote Model Context Protocol. Một semantic router theo định hướng concept sẽ điều hướng query của agent qua các guardrail IAM trước khi request chạm tới storage backend. Với các tổ chức kỹ thuật đang scale Claude Code cho nhiều team, kiến trúc remote tập trung này là một blueprint chuẩn mực cho khả năng kiểm toán (auditability) và compliance."
   },
   {
-   "startMs": 77650,
-   "title": "Mang guardrail của bên thứ ba vào các agent AI trong Amazon Bedrock AgentCore",
-   "text": "Chủ đề thứ ba nói về việc Amazon Bedrock AgentCore bổ sung hỗ trợ native cho các bảo mật guardrail từ bên thứ ba. Giờ đây bạn có thể áp dụng các chính sách validation lên các prompt của agent, output của model, và các thao tác gọi tool bằng các bên cung cấp bảo mật ngoài. Quan trọng nhất là engine chính sách này sẽ đưa ra quyết định cho phép (allow) hay từ chối (deny) cuối cùng nằm ngoài code ứng dụng của agent, giúp giảm thiểu các lỗ hổng prompt injection trong hệ thống multi-agent chạy production."
+   "startMs": 94580,
+   "title": "Disaggregated MoE Serving",
+   "text": "Về mặt hạ tầng, Google và SGLang đã chứng minh hiệu quả của disaggregated serving cho các model GLM hybrid Mixture-of-Experts trên phần cứng tùy biến Ironwood. Bằng cách tách biệt vật lý giữa pha prefill tiêu tốn nhiều compute và pha decode token bị giới hạn bởi memory bandwidth, SGLang-TorchTPU đã đạt 45.000 token/giây trên mỗi chip. Với các engineering lead đang host cluster agent on-premise hoặc sovereign, disaggregated serving giải quyết triệt để vấn đề spike latency kinh niên khi xử lý context history ngày càng phình to của agent."
   },
   {
-   "startMs": 103560,
-   "title": "v0.40.26",
-   "text": "Chủ đề thứ tư làm nổi bật Ollama phiên bản 0.40.26, mang lại cải thiện hiệu năng đáng kể cho việc phát triển local. Khi chạy Claude Code trên machine learning expansion runner, prompt cache giờ đây vẫn được giữ nguyên ngay cả khi client chỉnh sửa một file. Điều này giúp tránh các chu kỳ vô hiệu hóa cache tốn kém và tăng tốc các vòng lặp phản hồi local mang tính lặp đi lặp lại."
+   "startMs": 124650,
+   "title": "Cắt giảm Thinking Token bằng GRPO",
+   "text": "Cuối cùng, Google đã áp dụng Group Relative Policy Optimization (GRPO) để fine-tune Gemma cho tác vụ conversational analytics trên BigQuery. Bằng cách thưởng cho các bước xác minh ngắn gọn thay vì để chain-of-thought lan man vô tận, team đã cắt giảm hơn 44% thinking token, đồng thời giảm 26% multi-turn latency. Điều này củng cố một luận điểm tối ưu quan trọng: các reasoning trace quá dài dòng thường làm tăng latency và mở rộng bề mặt hallucination hơn là đem lại sức mạnh suy luận thực tế."
   },
   {
-   "startMs": 124030,
+   "startMs": 152240,
    "title": "Tổng kết",
-   "text": "Tóm tắt bản tin kỹ thuật hôm nay: thứ nhất, đánh giá các cải tiến đệ quy của agent bằng các bộ test suite nghiêm ngặt; thứ hai, tập trung hóa các công cụ agent trong doanh nghiệp đằng sau các cổng Remote Model Context Protocol bảo mật; thứ ba, tách rời các quyết định bảo mật khỏi logic thực thi của agent bằng các guardrail bên ngoài."
+   "text": "Tóm lại: hãy sandbox mọi meta-agent có khả năng sửa đổi scaffolding tool calling của chính nó; chuyển đổi team của bạn từ các local tool ad-hoc sang remote MCP proxy có kiểm soát; và đánh giá phương án fine-tune bằng reinforcement learning để cắt giảm reasoning token không cần thiết khi deploy conversational agent vào pipeline production."
   },
   {
-   "startMs": 140560,
+   "startMs": 171680,
    "title": "Kết thúc",
-   "text": "Đó là tất cả cho bản tin NiHi A.I. ngày hôm nay. Hãy xem lại các đoạn code mẫu và cấu hình trong dashboard của bạn, và giữ cho các agent được định tuyến an toàn. Hẹn gặp lại các bạn vào ngày mai."
+   "text": "Đó là toàn bộ nội dung bản tin hôm nay. Hãy xem chi tiết cấu hình sandbox và các câu hỏi trong dashboard để áp dụng ngay những kỹ thuật này vào thực tế. NiHi A.I. xin chào và hẹn gặp lại."
   }
  ],
  "items": [
   {
-   "id": "rsibench-harness-evolution",
+   "id": "rsibench-agent-harness-evolution",
    "tag": "evals",
    "difficulty": "advanced",
-   "readMinutes": 3,
-   "title": "RSIBench: Đánh Giá Khả Năng Tự Cải Tiến Đệ Quy Trong Bộ Khung Thực Thi Của Agent",
-   "tldr": "Tự cải tiến đệ quy khám phá xem các agent AI có thể tự tinh chỉnh bộ khung thực thi của chúng một cách có hệ thống hay không. Câu hỏi nghiên cứu trọng tâm là đảm bảo các thay đổi bộ khung có thể tổng quát hóa cho các tác vụ mới thay vì bị overfitting.",
-   "whyItMatters": "Khi các team xây dựng các vòng lặp agent autonomous để tự sửa đổi công cụ của chúng, việc thiếu một framework đánh giá bộ khung robust sẽ tiềm ẩn rủi ro suy giảm hiệu năng ngầm.",
+   "readMinutes": 4,
+   "title": "RSIBench: Đánh giá Autonomous Agent tự viết lại Tool Harness của chính mình",
+   "tldr": "RSIBench kiểm tra khả năng LLM agent tự chỉnh sửa execution framework, decorator tool call và pipeline ghép nối context một cách đáng tin cậy. Nghiên cứu chỉ ra rằng dù agent tăng điểm trên các benchmark mục tiêu, chúng thường xuyên bị overfit và làm giảm hiệu năng trên các task chưa từng gặp.",
+   "whyItMatters": "Việc cho phép coding agent chỉnh sửa project setting hoặc harness file mà không có evaluation độc lập (out-of-band) có nguy cơ gây ra regression ngầm trên toàn bộ workflow production.",
    "whyItMattersByRole": {
-    "staff": "Thiết lập các guardrail và benchmark cấp tổ chức trước khi cho phép các agent chỉnh sửa CI nội bộ hoặc bộ khung build."
+    "staff": "Bắt buộc harness của meta-agent phải chạy trong ephemeral container và được kiểm chứng bằng test suite held-out đóng băng (frozen).",
+    "backend": "Nhấn mạnh lý do mọi biến đổi prompt phải được commit vào git cùng với độ phủ test regression tự động theo tiêu chuẩn."
    },
    "sandbox": [
     {
      "type": "quiz",
-     "question": "Rủi ro chính khi một agent AI cố gắng tự cải tiến đệ quy bộ khung thực thi của chính nó là gì?",
+     "question": "Tại sao autonomous agent thường làm giảm hiệu năng tổng quát khi được phép tự biến đổi mã nguồn harness của chính nó?",
      "options": [
-      "Overfitting các chỉnh sửa cho các tác vụ benchmark nhưng thất bại trên các codebase chưa từng thấy",
-      "Vượt quá hạn mức lưu trữ đĩa local bằng các file log",
-      "Kích hoạt vòng lặp vô hạn trong các lệnh shell tiêu chuẩn",
-      "Phiên bản trình thông dịch Python không tương thích"
+      "Harness code thiếu type definition, gây crash interpreter lúc runtime.",
+      "Agent bị overfit vào các lỗi cụ thể trong lần chạy eval trước mắt bằng cách thêm vào các bản vá heuristic hạn hẹp.",
+      "Giới hạn token context ngăn model đọc các file dài hơn 200 dòng.",
+      "Các model hiện đại từ chối sửa file thực thi do bộ lọc safety alignment."
      ],
-     "correctIndex": 0,
-     "explanation": "Các vòng lặp tự cải tiến thường bị overfitting đối với các bộ test đánh giá, dẫn đến hiện tượng hồi quy trên các tác vụ kỹ thuật phần mềm out-of-distribution."
+     "correctIndex": 1,
+     "explanation": "Agent tối ưu hóa cho vòng lặp phản hồi cục bộ bằng cách tạo ra các regex hoặc shortcut đặc thù cho từng task trong harness, vô tình làm hỏng khả năng suy luận tổng quát trên các task mới."
     }
    ],
    "share": {
-    "headline": "RSIBench: Tự Cải Tiến An Toàn Cho Bộ Khung Thực Thi Của Agent",
-    "tldr": "Phân tích cách các agent có thể đánh giá và chỉnh sửa bộ khung thực thi của chúng một cách an toàn mà không bị overfitting.",
+    "headline": "Agent có thể tự cải tiến harness của chính mình? Chỉ khi có eval ngoài phân phối (out-of-distribution) nghiêm ngặt",
+    "tldr": "Benchmark mới cho thấy các vòng lặp agent tự cải tiến sẽ nhanh chóng bị overfit nếu không được đánh giá trên các task held-out.",
     "teamUses": [
-     "Kiểm toán các định nghĩa công cụ agent của chúng ta để tìm các lỗ hổng tự chỉnh sửa tiềm ẩn",
-     "Triển khai việc cô lập bộ khung kiểm thử nghiêm ngặt hơn cho các vòng lặp lập trình autonomous"
+     "Khóa file `CLAUDE.md` và các file harness trong quá trình chạy agent đệ quy",
+     "Thiết lập test suite regression độc lập chạy ngoài execution context của agent"
     ],
-    "callToAction": null
+    "callToAction": "Hãy audit lại các autonomous workflow để đảm bảo định nghĩa tool của agent không tự biến đổi mà thiếu CI validation."
    },
    "diagram": {
-    "title": "Vòng lặp RSI",
-    "caption": "Chu kỳ tự cải tiến đệ quy",
+    "title": "Vòng lặp biến đổi Harness",
+    "caption": "Overfitting cục bộ vs Đánh giá tổng quát",
     "rows": [
      [
       {
-       "label": "Thực thi Agent",
-       "sub": "Chạy tác vụ",
+       "label": "Agent Runner",
+       "sub": "Biến đổi `harness.py`",
        "tone": "blue"
-      },
-      {
-       "label": "Đánh giá Harness",
-       "sub": "Kiểm thử thay đổi",
-       "tone": "amber"
       }
      ],
      [
       {
-       "label": "Tự Cập Nhật",
-       "sub": "Sửa đổi harness",
-       "tone": "violet"
-      },
-      {
-       "label": "Tổng quát hóa",
-       "sub": "Xác thực out-of-dist",
+       "label": "Local Eval",
+       "sub": "Pass (+15%)",
        "tone": "emerald"
+      }
+     ],
+     [
+      {
+       "label": "Held-out Suite",
+       "sub": "Fail khả năng tổng quát hóa",
+       "tone": "amber"
       }
      ]
     ]
    },
    "sourceUrl": "https://huggingface.co/papers/2612.41450",
-   "sourceName": "Hugging Face Daily Papers"
+   "sourceName": "HF Daily Papers"
   },
   {
-   "id": "google-adk-mcp-platform",
+   "id": "google-remote-mcp-supply-chain",
    "tag": "mcp",
-   "difficulty": "advanced",
-   "readMinutes": 4,
-   "title": "Định Tuyến MCP Doanh Nghiệp: Kiến Trúc Chuỗi Cung Ứng Trung Tâm Dữ Liệu Của Google",
-   "tldr": "Google đã hợp nhất hơn 100 nguồn dữ liệu nội bộ bằng một nền tảng chung gồm Agent Development Kit và Remote Model Context Protocol. Kiến trúc này thiết lập các guardrail IAM nghiêm ngặt và định tuyến ngữ nghĩa tại một ranh giới truy cập duy nhất.",
-   "whyItMatters": "Việc expose các database rời rạc và API nội bộ cho các IDE coding agent mà không có ranh giới bảo mật thống nhất sẽ dẫn đến rủi ro rò rỉ dữ liệu và bypass cơ chế phân quyền.",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Mở rộng nền tảng Remote MCP doanh nghiệp: Kiến trúc chuỗi cung ứng của Google",
+   "tldr": "Google đã triển khai kiến trúc thống nhất gồm Agent Development Kit và Remote Model Context Protocol trên Spanner, BigQuery cùng các công cụ tìm kiếm. Thiết kế này điều hướng truy vấn client qua semantic gateway được thực thi IAM thay vì expose trực tiếp các endpoint database riêng lẻ.",
+   "whyItMatters": "Thay thế các cấu hình local tool rải rác, kém an toàn bằng một MCP server chuẩn hóa, sẵn sàng cho audit và có thể truy cập từ IDE của developer.",
    "whyItMattersByRole": {
-    "backend": "Thiết kế các cổng MCP tập trung để ánh xạ trực tiếp các chính sách IAM chi tiết vào các tham số thực thi công cụ."
+    "backend": "Chuẩn hóa việc expose tool trên SQL, document search và internal API thông qua cầu nối MCP dạng SSE hoặc stdio.",
+    "staff": "Tập trung hóa xác thực (authentication), rate limit và thực thi ranh giới dữ liệu cho toàn bộ người dùng Cursor và Claude Code."
    },
    "sandbox": [
     {
@@ -131,44 +130,41 @@
      "kind": "mcpConfig",
      "language": "json",
      "fileName": ".mcp.json",
-     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"url\": \"https://mcp.internal.corp/v1\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${CORP_MCP_TOKEN}\"\n      }\n    }\n  }\n}",
-     "instructions": "Cấu hình một endpoint server MCP remote bảo mật với các header định danh tường minh."
+     "code": "{\n  \"mcpServers\": {\n    \"remote-gateway\": {\n      \"url\": \"https://mcp-gateway.internal.corp/sse\",\n      \"transport\": \"sse\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${INTERNAL_IAM_TOKEN}\",\n        \"X-Client-Role\": \"data-ops-agent\"\n      }\n    }\n  }\n}",
+     "instructions": "Thêm endpoint gateway HTTP/SSE từ xa vào file cấu hình MCP của team để định tuyến các tool của agent một cách an toàn."
     }
    ],
    "share": {
-    "headline": "Cổng MCP Doanh Nghiệp Thống Nhất",
-    "tldr": "Tìm hiểu cách Google bảo mật quyền truy cập dữ liệu agent đa nguồn với các ranh giới IAM tập trung.",
+    "headline": "Thay thế các local MCP server phân tán bằng remote gateway có xác thực",
+    "tldr": "Google chứng minh cách gom các data source doanh nghiệp về sau Remote MCP gateway giúp đảm bảo tuân thủ IAM.",
     "teamUses": [
-     "Hợp nhất các công cụ database nội bộ vào một server MCP được xác thực duy nhất",
-     "Thêm tính năng audit logging cho tất cả các đường dẫn thực thi công cụ của agent"
+     "Deploy một Remote MCP server dùng chung cho việc tra cứu schema nội bộ",
+     "Bắt buộc dùng SSO token cho mọi tool call của agent trên IDE"
     ],
-    "callToAction": null
+    "callToAction": "Tôi có thể làm thử (spike) một cấu hình Remote MCP server tập trung cho các read-only database replica của team."
    },
    "diagram": {
-    "title": "Cổng MCP",
-    "caption": "Kiến trúc ranh giới truy cập thống nhất",
+    "title": "Topology Remote MCP",
+    "caption": "Pattern thực thi qua Gateway",
     "rows": [
      [
       {
-       "label": "Claude Code / IDE",
-       "sub": "Client agent",
+       "label": "Cursor / Claude",
+       "sub": "Client Agent",
        "tone": "blue"
-      },
-      {
-       "label": "Cổng IAM",
-       "sub": "Xác thực & Chính sách",
-       "tone": "amber"
       }
      ],
      [
       {
-       "label": "Bộ định tuyến ngữ nghĩa",
-       "sub": "Lập kế hoạch truy vấn",
+       "label": "Remote MCP Hub",
+       "sub": "IAM & Semantic Router",
        "tone": "violet"
-      },
+      }
+     ],
+     [
       {
        "label": "Spanner / BigQuery",
-       "sub": "Nguồn dữ liệu",
+       "sub": "Target Data Store",
        "tone": "emerald"
       }
      ]
@@ -178,78 +174,16 @@
    "sourceName": "Google Developers Blog"
   },
   {
-   "id": "bedrock-agentcore-guardrails",
-   "tag": "agentic",
-   "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "Guardrail Từ Bên Thứ Ba Trong Amazon Bedrock AgentCore",
-   "tldr": "Amazon Bedrock AgentCore giờ đây hỗ trợ các bảo mật guardrail từ bên thứ ba cho các prompt, phản hồi và thao tác gọi tool của agent. Việc thực thi chính sách diễn ra ở bên ngoài, giúp tách rời các quyết định bảo mật khỏi code của agent.",
-   "whyItMatters": "Việc hardcode các kiểm tra bảo mật bên trong vòng lặp của agent rất mong manh và dễ bị prompt injection qua mặt; các engine chính sách bên ngoài cung cấp khả năng thực thi mang tính tất định.",
-   "whyItMattersByRole": {
-    "fullstack": "Tích hợp các hook đánh giá chính sách bên ngoài vào middleware điều phối agent của bạn."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "config",
-     "language": "yaml",
-     "fileName": "agent-policy.yaml",
-     "code": "guardrailConfig:\n  blockedInputMessaging: \"Request blocked by enterprise policy\"\n  blockedOutputsMessaging: \"Response blocked by enterprise policy\"\n  thirdPartyPolicies:\n    - provider: \"custom-sec-eval\"\n      enforcementPoint: \"pre-tool-execution\"\n      action: \"deny\"",
-     "instructions": "Định nghĩa một chính sách guardrail bên ngoài để ủy quyền thực thi công cụ."
-    }
-   ],
-   "share": {
-    "headline": "Bảo Mật Agent Đã Tách Rời Với Bedrock AgentCore",
-    "tldr": "Áp dụng các kiểm tra bảo mật từ bên thứ ba cho các prompt và lời gọi tool của agent bên ngoài code ứng dụng.",
-    "teamUses": [
-     "Đánh giá các nhà cung cấp chính sách bên ngoài cho các pipeline multi-agent của chúng ta",
-     "Đảm bảo mọi lời gọi tool đều phải vượt qua một bước kiểm tra allow-list độc lập"
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Luồng Guardrail",
-    "caption": "Thực thi chính sách bên ngoài",
-    "rows": [
-     [
-      {
-       "label": "Request Agent",
-       "sub": "Prompt / Gọi tool",
-       "tone": "blue"
-      },
-      {
-       "label": "AgentCore",
-       "sub": "Bộ điều phối",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Chính sách bên thứ ba",
-       "sub": "Kiểm tra Allow / Deny",
-       "tone": "amber"
-      },
-      {
-       "label": "Thực thi / Hủy bỏ",
-       "sub": "Kết quả cuối cùng",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
-   "sourceName": "AWS Machine Learning Blog"
-  },
-  {
-   "id": "ollama-mlx-prompt-cache",
+   "id": "sglang-disaggregated-moe-serving",
    "tag": "perf",
-   "difficulty": "beginner",
-   "readMinutes": 2,
-   "title": "Ollama v0.40.26: Giữ Lại Prompt Cache Trên MLX Runner",
-   "tldr": "Ollama v0.40.26 đảm bảo các prompt cache được giữ lại khi client chỉnh sửa file trong các phiên Claude Code trên MLX runner. Tối ưu hóa này giúp giảm đáng kể độ trễ cho các luồng lập trình local lặp đi lặp lại.",
-   "whyItMatters": "Việc vô hiệu hóa cache không cần thiết trong quá trình sửa file liên tục sẽ làm tăng chi phí tính toán token và làm chậm các vòng lặp phản hồi của local agent.",
+   "difficulty": "advanced",
+   "readMinutes": 5,
+   "title": "Disaggregated MoE Serving: Tăng thông lượng SGLang bằng cách tách riêng Prefill và Decode",
+   "tldr": "Serving các model hybrid Mixture-of-Experts lớn thường gặp nút thắt cổ chai về memory bandwidth khi pha prefill và decode dùng chung compute node. Bằng cách tách riêng (disaggregate) các giai đoạn này với SGLang-TorchTPU, thông lượng đã tăng tới 62% so với mô hình colocated.",
+   "whyItMatters": "Cho phép các hệ thống multi-agent với system prompt lớn và chat history dài đạt được time-to-first-token dưới một giây ổn định và dự đoán được.",
    "whyItMattersByRole": {
-    "backend": "Cập nhật Ollama runtime local để cải thiện hiệu suất tạo token trong các phiên refactor code nặng."
+    "backend": "Cung cấp cơ sở định cỡ hạ tầng (infrastructure sizing) cho các LLM endpoint tự host phục vụ vòng lặp tool có độ đồng thời cao.",
+    "staff": "Minh chứng tính tất yếu về mặt kiến trúc của việc tách biệt prefill cluster và decode cluster trong các AI gateway quy mô lớn."
    },
    "sandbox": [
     {
@@ -257,46 +191,116 @@
      "kind": "cli",
      "language": "bash",
      "fileName": "terminal",
-     "code": "ollama update && ollama --version",
-     "instructions": "Nâng cấp Ollama lên phiên bản 0.40.26 để kích hoạt tính năng giữ lại MLX prompt cache."
+     "code": "python3 -m sglang.launch_server \\\n  --model-path /models/glm-moe-flash \\\n  --tp-size 4 \\\n  --disaggregated-mode prefill \\\n  --kv-transfer-protocol tcp \\\n  --port 30000",
+     "instructions": "Khởi chạy SGLang server với tính năng truyền KV cache độc lập (decoupled) phục vụ disaggregated serving."
     }
    ],
    "share": {
-    "headline": "Lập Trình Local Nhanh Hơn Với Ollama MLX Caching",
-    "tldr": "Nâng cấp lên Ollama v0.40.26 để bảo lưu các prompt cache trong quá trình agent chỉnh sửa file ở local.",
+    "headline": "Tại sao gom chung Prefill và Decode làm giảm hiệu năng của MoE",
+    "tldr": "Disaggregated serving tách biệt pha đọc prompt nặng về tính toán khỏi pha sinh token bị giới hạn bởi bộ nhớ để tăng thông lượng.",
     "teamUses": [
-     "Cập nhật tài liệu thiết lập máy developer local của chúng ta",
-     "Benchmark các cải thiện độ trễ trong các phiên Claude Code ở local"
+     "Benchmark gateway của model tùy biến dưới tải tool-use đồng thời cao",
+     "Tách các inference node thành các tier prefill và decode riêng biệt"
     ],
     "callToAction": null
    },
    "diagram": {
-    "title": "Cache MLX",
-    "caption": "Luồng bảo lưu prompt cache",
+    "title": "Luồng Disaggregated",
+    "caption": "Truyền KV cache qua các giai đoạn chuyên biệt",
     "rows": [
      [
       {
-       "label": "Chỉnh sửa File",
-       "sub": "Thay đổi từ client",
-       "tone": "blue"
-      },
-      {
-       "label": "MLX Runner",
-       "sub": "Ollama v0.40.26",
-       "tone": "emerald"
+       "label": "Agent Request",
+       "sub": "Context prompt dài",
+       "tone": "neutral"
       }
      ],
      [
       {
-       "label": "Cache được giữ lại",
-       "sub": "Không nạp lại prefill",
-       "tone": "violet"
+       "label": "Prefill Tier",
+       "sub": "Compute bound (TPU)",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "KV Transfer",
+       "sub": "Mạng low-latency",
+       "tone": "amber"
+      }
+     ],
+     [
+      {
+       "label": "Decode Tier",
+       "sub": "Memory bound (Streaming token)",
+       "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
-   "sourceName": "ollama/ollama release"
+   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
+   "sourceName": "Google Developers Blog"
+  },
+  {
+   "id": "grpo-thinking-tokens-pruning",
+   "tag": "agentic",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Cắt giảm Thinking Token của Agent: Reinforcement Learning với GRPO",
+   "tldr": "Google đã sử dụng Group Relative Policy Optimization (GRPO) để fine-tune Gemma cho tác vụ BigQuery analytics, phạt các chuỗi chain-of-thought quá dài. Model sau tinh chỉnh đã giảm 44,4% thinking token và 26,4% multi-turn latency mà vẫn giữ nguyên độ chính xác của query.",
+   "whyItMatters": "Thinking token nội bộ không kiểm soát sẽ làm đội chi phí API và latency lên rất nhiều trong quá trình chạy các vòng lặp agent lặp đi lặp lại.",
+   "whyItMattersByRole": {
+    "backend": "Giảm thời gian chạy task end-to-end nhờ loại bỏ overhead từ chain-of-thought trung gian rườm rà.",
+    "frontend": "Cải thiện độ tương tác UI theo thời gian thực nhờ giảm latency khi streaming response của agent."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "claudeMd",
+     "language": "markdown",
+     "fileName": "CLAUDE.md",
+     "code": "## Reasoning Constraints\n- For straightforward schema lookups or refactoring tasks, omit meta-commentary.\n- Limit pre-action explanation to at most 2 bullet points.\n- Verify assumptions via targeted bash commands rather than speculative deliberation.",
+     "instructions": "Thiết lập prompt cho Claude Code để tránh suy nghĩ lan man ở các query đơn giản và ưu tiên các bước xác minh ngắn gọn."
+    }
+   ],
+   "share": {
+    "headline": "Tinh chỉnh thinking token: RL cắt giảm 44% lượng reasoning token thừa thãi",
+    "tldr": "Reinforcement learning kết hợp phạt vượt ngân sách token giúp tăng tốc tool use của agent mà không làm giảm độ chính xác.",
+    "teamUses": [
+     "Thêm các quy tắc tối ưu token vào system prompt của agent và file `CLAUDE.md`",
+     "Đo lường time-to-first-tool-call trong các bài eval agent nội bộ"
+    ],
+    "callToAction": "Hãy benchmark các ràng buộc thinking token ở tầng prompt trong file `CLAUDE.md` của repo chính."
+   },
+   "diagram": {
+    "title": "Cắt giảm Token bằng GRPO",
+    "caption": "Reward model phạt các reasoning trace rườm rà",
+    "rows": [
+     [
+      {
+       "label": "Prompt Input",
+       "sub": "User query / Tool result",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "RL Policy (GRPO)",
+       "sub": "Phạt thinking thừa",
+       "tone": "violet"
+      }
+     ],
+     [
+      {
+       "label": "Tool Call Tinh Gọn",
+       "sub": "-44% token, -26% latency",
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+   "sourceName": "Google Developers Blog"
   }
  ]
 }
