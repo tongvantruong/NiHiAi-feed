@@ -1,110 +1,122 @@
 {
- "id": "briefing-2026-12-27-vi",
- "date": "2026-12-27T00:00:00.000",
- "headline": "Vòng lặp Agent trong RSIBench, Remote MCP tại Google, và Serving MoE",
+ "id": "briefing-2026-12-28-vi",
+ "date": "2026-12-28T00:00:00.000",
+ "headline": "Harness tự tiến hóa, Enterprise Remote MCP và Routing tối ưu cache",
  "audioUri": "today.vi.mp3",
- "durationMs": 181590,
+ "durationMs": 156780,
  "keyTakeaways": [
-  "Test các sửa đổi harness của agent trên môi trường held-out để tránh tình trạng agent 'học vẹt' (gaming) chính test fixture của nó.",
-  "Áp dụng semantic routing và gateway Remote Model Context Protocol để thực thi kiểm soát truy cập perimeter nghiêm ngặt trên các data store không đồng nhất của doanh nghiệp.",
-  "Tách rời (decouple) giai đoạn prefill và decode trong inference Mixture-of-Experts để tránh nghẽn tính toán (compute starvation) khi agent tương tác multi-turn."
+  "Khả năng tự cải thiện của agent thành công ở phần tinh chỉnh tool nhưng sẽ suy giảm nếu thiếu các eval harness khắt khe giữa các domain.",
+  "Remote Model Context Protocol với routing ngữ nghĩa giúp kết nối dữ liệu doanh nghiệp an toàn vào môi trường dev mà không làm tràn credential.",
+  "Việc bảo tồn prompt-cache trong AI gateway giúp giảm độ trễ của agent loop và chi phí API trong quá trình routing model động."
  ],
  "transcript": [
   {
    "startMs": 0,
-   "title": "Mở đầu",
-   "text": "Chào mừng trở lại với NiHi A.I., bản tin hằng ngày dành cho senior engineer đang phát triển hệ thống với Claude Code, Cursor và các autonomous agent loop. Hôm nay, chúng ta sẽ phân tích benchmark về khả năng tự cải tiến harness của agent, cách Google triển khai Remote MCP ở quy mô production, kỹ thuật disaggregated serving thông lượng cao cho các model hybrid Mixture-of-Experts, và chiến lược reinforcement learning giúp loại bỏ thinking token thừa thãi trong các analytical agent. Hãy cùng đi sâu vào kiến trúc."
+   "title": "Giới thiệu",
+   "text": "Chào mừng đến với NiHi A.I., bản tin kỹ thuật hàng ngày dành cho các engineering team đang xây dựng ứng dụng với Claude Code, Cursor và các autonomous agent loop. Hôm nay, chúng ta sẽ phân tích các giới hạn thực nghiệm mới trên các harness agent tự chỉnh sửa, bản thiết kế của Google cho kiến trúc Enterprise Remote M C P, routing gateway nhận biết cache từ Vercel, và cách tối ưu lượng token suy luận dư thừa bằng G R P O. Hãy cùng đi sâu vào chi tiết triển khai."
   },
   {
-   "startMs": 26600,
-   "title": "RSIBench và sự tiến hóa của Agent Harness",
-   "text": "Đầu tiên, nghiên cứu RSIBench mới công bố khám phá xem liệu các frontier agent có thể tự cải tiến đệ quy runtime harness của chính chúng hay không. Thay vì tinh chỉnh model weights, agent được prompt để sửa đổi logic thực thi tool, bộ dựng context của prompt và các luồng xử lý lỗi. Kết quả rất đáng suy ngẫm: dù agent thường cải thiện điểm benchmark trên các task huấn luyện, chúng hầu như luôn đưa vào các heuristic mong manh và dễ gãy (collapse) khi gặp môi trường chưa từng thấy (unseen environments). Nếu team của bạn đang xây dựng workflow agent tự điều chỉnh (self-tuning), việc thiết lập các canary suite nghiêm ngặt trên evaluation bench cô lập là điều bắt buộc."
+   "startMs": 25130,
+   "title": "RSIBench và Agent Scaffolding",
+   "text": "Đầu tiên, benchmark RSIBench mới xem xét quá trình tự cải thiện đệ quy (recursive self-improvement), nơi các coding agent tự viết lại execution harness của chính chúng. Các phát hiện cho thấy agent đã khám phá thành công các kỹ thuật nén context và defensive tool wrap. Tuy nhiên, nếu thiếu các bộ test regression ngoài domain cứng nhắc, agent sẽ overfit prompt của chúng một cách quá mức vào các tác vụ trước mắt, gây ra hiện tượng regression thảm khốc trong khả năng suy luận tổng quát."
   },
   {
-   "startMs": 61150,
-   "title": "Nền tảng Google Remote MCP",
-   "text": "Tiếp theo, đội ngũ kỹ thuật của Google Cloud vừa công bố chi tiết về việc vận hành Remote MCP trên toàn bộ chuỗi cung ứng data center của họ. Thay vì expose trực tiếp các database nội bộ như Spanner và BigQuery qua hàng tá local tool, Google sử dụng một Agent Development Kit thống nhất và gateway Remote Model Context Protocol. Một semantic router theo định hướng concept sẽ điều hướng query của agent qua các guardrail IAM trước khi request chạm tới storage backend. Với các tổ chức kỹ thuật đang scale Claude Code cho nhiều team, kiến trúc remote tập trung này là một blueprint chuẩn mực cho khả năng kiểm toán (auditability) và compliance."
+   "startMs": 49520,
+   "title": "Enterprise Remote MCP",
+   "text": "Tiếp theo, Google đã tiết lộ cách team chuỗi cung ứng trung tâm dữ liệu của họ triển khai Remote Model Context Protocol ở quy mô lớn. Bằng cách hợp nhất Spanner và BigQuery đằng sau các semantic router tập trung và ranh giới định danh (identity boundary), các engineering team đã phơi bày an toàn dữ liệu vận hành nội bộ cho cả autonomous pipeline lẫn developer I D E mà không làm rò rỉ chuỗi kết nối thô hoặc làm phình to context window của agent."
   },
   {
-   "startMs": 94580,
-   "title": "Disaggregated MoE Serving",
-   "text": "Về mặt hạ tầng, Google và SGLang đã chứng minh hiệu quả của disaggregated serving cho các model GLM hybrid Mixture-of-Experts trên phần cứng tùy biến Ironwood. Bằng cách tách biệt vật lý giữa pha prefill tiêu tốn nhiều compute và pha decode token bị giới hạn bởi memory bandwidth, SGLang-TorchTPU đã đạt 45.000 token/giây trên mỗi chip. Với các engineering lead đang host cluster agent on-premise hoặc sovereign, disaggregated serving giải quyết triệt để vấn đề spike latency kinh niên khi xử lý context history ngày càng phình to của agent."
+   "startMs": 73080,
+   "title": "Cache-Aware Gateway Routing",
+   "text": "Thứ ba, Vercel đã phát hành tính năng Auto Routing trên A I Gateway của họ. Thay vì chỉ routing đơn thuần dựa trên giá token hoặc độ trễ, hệ thống còn kết hợp độ dính của prompt cache. Bằng cách duy trì độ tương thích cho các phiên cache warm trên các nhà cung cấp model, các team có thể loại bỏ các khoản phạt độ trễ nghiêm trọng và chi phí tăng đột biến vốn thường do các router dự phòng ngây thơ gây ra trong workflow đa agent."
   },
   {
-   "startMs": 124650,
-   "title": "Cắt giảm Thinking Token bằng GRPO",
-   "text": "Cuối cùng, Google đã áp dụng Group Relative Policy Optimization (GRPO) để fine-tune Gemma cho tác vụ conversational analytics trên BigQuery. Bằng cách thưởng cho các bước xác minh ngắn gọn thay vì để chain-of-thought lan man vô tận, team đã cắt giảm hơn 44% thinking token, đồng thời giảm 26% multi-turn latency. Điều này củng cố một luận điểm tối ưu quan trọng: các reasoning trace quá dài dòng thường làm tăng latency và mở rộng bề mặt hallucination hơn là đem lại sức mạnh suy luận thực tế."
+   "startMs": 95150,
+   "title": "Nén chi phí suy luận",
+   "text": "Cuối cùng, Google đã trình diễn việc sử dụng Group Relative Policy Optimization, hay G R P O, để fine-tune Gemma 4 cho các tác vụ phân tích. Bằng cách phạt các token tư duy dư thừa trong hàm phần thưởng (reward function), team đã cắt giảm thể tích token suy luận xuống 44% đồng thời giảm độ trễ đa lượt (multi-turn) xuống 26%, chứng minh rằng agent tool loop không cần các chuỗi suy luận bất tận để thực thi các tác vụ tất định."
   },
   {
-   "startMs": 152240,
-   "title": "Tổng kết",
-   "text": "Tóm lại: hãy sandbox mọi meta-agent có khả năng sửa đổi scaffolding tool calling của chính nó; chuyển đổi team của bạn từ các local tool ad-hoc sang remote MCP proxy có kiểm soát; và đánh giá phương án fine-tune bằng reinforcement learning để cắt giảm reasoning token không cần thiết khi deploy conversational agent vào pipeline production."
+   "startMs": 119200,
+   "title": "Điểm chính cần nhớ",
+   "text": "Dưới đây là các hành động kỹ thuật cốt lõi dành cho bạn. Đầu tiên, hãy đối xử với agent harness và system prompt của bạn như phần mềm có phiên bản với các test fixture được đóng băng để ngăn chặn hiện tượng prompt drift. Thứ hai, hãy triển khai các server Remote M C P đằng sau các semantic gateway được xác thực thay vì phân phối các tool tùy chỉnh đến từng máy của dev. Thứ ba, hãy xác minh rằng layer routing đa model của bạn tôn trọng session affinity để bảo vệ tỷ lệ cache hit của prompt."
   },
   {
-   "startMs": 171680,
+   "startMs": 144230,
    "title": "Kết thúc",
-   "text": "Đó là toàn bộ nội dung bản tin hôm nay. Hãy xem chi tiết cấu hình sandbox và các câu hỏi trong dashboard để áp dụng ngay những kỹ thuật này vào thực tế. NiHi A.I. xin chào và hẹn gặp lại."
+   "text": "Đó là nội dung khép lại số phát sóng hôm nay của NiHi A.I. Hãy kiểm tra phần ghi chú để xem các file cấu hình hoàn chỉnh, benchmark đánh giá và architectural pattern. Hãy xây dựng có chủ đích, kiểm thử liên tục và hẹn gặp lại các bạn vào ngày mai."
   }
  ],
  "items": [
   {
    "id": "rsibench-agent-harness-evolution",
-   "tag": "evals",
+   "tag": "agentic",
    "difficulty": "advanced",
    "readMinutes": 4,
-   "title": "RSIBench: Đánh giá Autonomous Agent tự viết lại Tool Harness của chính mình",
-   "tldr": "RSIBench kiểm tra khả năng LLM agent tự chỉnh sửa execution framework, decorator tool call và pipeline ghép nối context một cách đáng tin cậy. Nghiên cứu chỉ ra rằng dù agent tăng điểm trên các benchmark mục tiêu, chúng thường xuyên bị overfit và làm giảm hiệu năng trên các task chưa từng gặp.",
-   "whyItMatters": "Việc cho phép coding agent chỉnh sửa project setting hoặc harness file mà không có evaluation độc lập (out-of-band) có nguy cơ gây ra regression ngầm trên toàn bộ workflow production.",
+   "title": "RSIBench: Giới hạn thực nghiệm của Agent Scaffolding tự cải thiện",
+   "tldr": "Các nhà nghiên cứu đã giới thiệu RSIBench để đo lường xem các agent có thể tự viết lại các context manager, tool-call loop và system harness của chính chúng một cách có hệ thống hay không. Benchmark này chứng minh rằng trong khi các model tối ưu hóa các đường dẫn thực thi tức thời, việc đột biến harness không có ràng buộc sẽ gây ra sự suy giảm khả năng tổng quát hóa nghiêm trọng trên các tác vụ chưa từng thấy.",
+   "whyItMatters": "Xác thực rằng các agent loop tự tiến hóa đòi hỏi các bộ eval suite ngoại vi bất biến để ngăn chặn việc đột biến scaffolding thoái hóa thành các bản hack cụ thể cho từng tác vụ kém linh hoạt.",
    "whyItMattersByRole": {
-    "staff": "Bắt buộc harness của meta-agent phải chạy trong ephemeral container và được kiểm chứng bằng test suite held-out đóng băng (frozen).",
-    "backend": "Nhấn mạnh lý do mọi biến đổi prompt phải được commit vào git cùng với độ phủ test regression tự động theo tiêu chuẩn."
+    "staff": "Ngăn chặn các team đầu tư vào việc tổng hợp dynamic prompt/harness không được kiểm soát mà thiếu các cổng kiểm tra regression tích hợp tự động."
    },
    "sandbox": [
     {
+     "type": "snippet",
+     "kind": "claudeMd",
+     "language": "markdown",
+     "fileName": "CLAUDE.md",
+     "code": "## Harness Modification Rules\n- When refactoring agent tools or harness code in `src/agent/**`, DO NOT modify files in `tests/fixtures/**` or `tests/invariants/**`.\n- Any harness change must execute `pytest tests/evals/` and maintain 100% pass rates across baseline tasks before opening a PR.\n- Never delete a fallback condition in tool dispatchers to resolve an immediate latency metric.",
+     "instructions": "Thêm một quy tắc kiểm tra bất biến rõ ràng để ngăn coding agent của bạn làm biến đổi các test harness fixture khi tối ưu hóa các tool."
+    },
+    {
      "type": "quiz",
-     "question": "Tại sao autonomous agent thường làm giảm hiệu năng tổng quát khi được phép tự biến đổi mã nguồn harness của chính nó?",
+     "question": "Tại sao việc cải thiện recursive harness không có ràng buộc thường làm giảm khả năng tổng quát hóa của agent?",
      "options": [
-      "Harness code thiếu type definition, gây crash interpreter lúc runtime.",
-      "Agent bị overfit vào các lỗi cụ thể trong lần chạy eval trước mắt bằng cách thêm vào các bản vá heuristic hạn hẹp.",
-      "Giới hạn token context ngăn model đọc các file dài hơn 200 dòng.",
-      "Các model hiện đại từ chối sửa file thực thi do bộ lọc safety alignment."
+      "Language model không thể phân tích các trace thực thi của chính chúng bằng Python.",
+      "Agent overfit prompt và trình xử lý lỗi vào các benchmark tức thời, tước đi các cơ chế dự phòng phòng thủ cần thiết cho các input chưa từng thấy.",
+      "Dynamic harness yêu cầu biên dịch lại runtime binary ở mọi turn.",
+      "Context window bị tràn ngay lập tức khi kiểm tra code scaffolding."
      ],
      "correctIndex": 1,
-     "explanation": "Agent tối ưu hóa cho vòng lặp phản hồi cục bộ bằng cách tạo ra các regex hoặc shortcut đặc thù cho từng task trong harness, vô tình làm hỏng khả năng suy luận tổng quát trên các task mới."
+     "explanation": "Nếu không có xác thực đa tác vụ được đóng băng, các vòng lặp tối ưu hóa sẽ tự động tước bỏ các biện pháp bảo vệ tính tổng quát hóa để tối đa hóa hiệu suất trên tập đánh giá trước mắt."
     }
    ],
    "share": {
-    "headline": "Agent có thể tự cải tiến harness của chính mình? Chỉ khi có eval ngoài phân phối (out-of-distribution) nghiêm ngặt",
-    "tldr": "Benchmark mới cho thấy các vòng lặp agent tự cải tiến sẽ nhanh chóng bị overfit nếu không được đánh giá trên các task held-out.",
+    "headline": "Agent có thể tự viết harness không? RSIBench nói rằng chỉ khi có các cổng eval khắt khe",
+    "tldr": "Agent có thể refactor code scaffolding của chính chúng, nhưng nếu không có các tập test được đóng băng, việc đột biến harness sẽ tước bỏ các bảo vệ quan trọng cho các trường hợp biên.",
     "teamUses": [
-     "Khóa file `CLAUDE.md` và các file harness trong quá trình chạy agent đệ quy",
-     "Thiết lập test suite regression độc lập chạy ngoài execution context của agent"
+     "Thiết lập các tập test baseline bất biến trước khi tự động hóa việc tối ưu hóa prompt của agent.",
+     "Thực hiện các guardrail phòng thủ ngăn chặn agent chỉnh sửa các harness fixture của chính chúng."
     ],
-    "callToAction": "Hãy audit lại các autonomous workflow để đảm bảo định nghĩa tool của agent không tự biến đổi mà thiếu CI validation."
+    "callToAction": "Bạn có muốn cùng xây dựng một cổng xác thực harness tự động cho các workflow Claude Code của chúng ta không?"
    },
    "diagram": {
-    "title": "Vòng lặp biến đổi Harness",
-    "caption": "Overfitting cục bộ vs Đánh giá tổng quát",
+    "title": "Vòng lặp tự tiến hóa của Harness",
+    "caption": "Đột biến agent harness yêu cầu một cổng xác thực bên ngoài được cách ly.",
     "rows": [
      [
       {
-       "label": "Agent Runner",
-       "sub": "Biến đổi `harness.py`",
+       "label": "Agent Harness",
+       "sub": "Tools, Context, Loops",
        "tone": "blue"
       }
      ],
      [
       {
-       "label": "Local Eval",
-       "sub": "Pass (+15%)",
-       "tone": "emerald"
+       "label": "Harness Mutator",
+       "sub": "Refactors Scaffold",
+       "tone": "amber"
+      },
+      {
+       "label": "Task Runner",
+       "sub": "Executes Benchmark",
+       "tone": "neutral"
       }
      ],
      [
       {
-       "label": "Held-out Suite",
-       "sub": "Fail khả năng tổng quát hóa",
-       "tone": "amber"
+       "label": "Frozen Eval Suite",
+       "sub": "Guards Generalization",
+       "tone": "emerald"
       }
      ]
     ]
@@ -113,16 +125,15 @@
    "sourceName": "HF Daily Papers"
   },
   {
-   "id": "google-remote-mcp-supply-chain",
+   "id": "enterprise-remote-mcp-platform",
    "tag": "mcp",
    "difficulty": "intermediate",
    "readMinutes": 3,
-   "title": "Mở rộng nền tảng Remote MCP doanh nghiệp: Kiến trúc chuỗi cung ứng của Google",
-   "tldr": "Google đã triển khai kiến trúc thống nhất gồm Agent Development Kit và Remote Model Context Protocol trên Spanner, BigQuery cùng các công cụ tìm kiếm. Thiết kế này điều hướng truy vấn client qua semantic gateway được thực thi IAM thay vì expose trực tiếp các endpoint database riêng lẻ.",
-   "whyItMatters": "Thay thế các cấu hình local tool rải rác, kém an toàn bằng một MCP server chuẩn hóa, sẵn sàng cho audit và có thể truy cập từ IDE của developer.",
+   "title": "Enterprise Remote MCP: Kiến trúc chuỗi cung ứng của Google",
+   "tldr": "Google đã hé lộ kiến trúc vận hành kết nối hơn một trăm cơ sở dữ liệu doanh nghiệp vào các IDE và workflow của dev bằng Remote Model Context Protocol. Thiết kế này thực thi các ranh giới IAM tập trung và routing ngữ nghĩa đặt khái niệm lên hàng đầu nhằm ngăn chặn tình trạng phình to context token và lộ credential.",
+   "whyItMatters": "Cung cấp cho các enterprise team một production pattern để phơi bày các dịch vụ Spanner, BigQuery và phân tích nội bộ cho Claude Code và Cursor mà không cần phân phối credential DB tĩnh.",
    "whyItMattersByRole": {
-    "backend": "Chuẩn hóa việc expose tool trên SQL, document search và internal API thông qua cầu nối MCP dạng SSE hoặc stdio.",
-    "staff": "Tập trung hóa xác thực (authentication), rate limit và thực thi ranh giới dữ liệu cho toàn bộ người dùng Cursor và Claude Code."
+    "backend": "Cung cấp một thiết kế tham khảo để triển khai các MCP endpoint được đóng gói dạng container đằng sau OAuth và API gateway thay vì các tiến trình stdio cục bộ."
    },
    "sandbox": [
     {
@@ -130,41 +141,58 @@
      "kind": "mcpConfig",
      "language": "json",
      "fileName": ".mcp.json",
-     "code": "{\n  \"mcpServers\": {\n    \"remote-gateway\": {\n      \"url\": \"https://mcp-gateway.internal.corp/sse\",\n      \"transport\": \"sse\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${INTERNAL_IAM_TOKEN}\",\n        \"X-Client-Role\": \"data-ops-agent\"\n      }\n    }\n  }\n}",
-     "instructions": "Thêm endpoint gateway HTTP/SSE từ xa vào file cấu hình MCP của team để định tuyến các tool của agent một cách an toàn."
+     "code": "{\n  \"mcpServers\": {\n    \"supply-chain-remote\": {\n      \"url\": \"https://mcp-gateway.internal.corp/sse\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${INTERNAL_IAM_TOKEN}\",\n        \"X-MCP-Semantic-Router\": \"concept-v1\"\n      }\n    }\n  }\n}",
+     "instructions": "Cấu hình một endpoint Remote MCP bảo mật sử dụng Server-Sent Events và xác thực bearer token cho IDE của dev."
+    },
+    {
+     "type": "quiz",
+     "question": "Ưu điểm kiến trúc chính của việc sử dụng Remote MCP với semantic router so với việc đăng ký hàng trăm tool cục bộ là gì?",
+     "options": [
+      "Nó chuyển đổi mọi payload JSON thành các câu lệnh GraphQL thô.",
+      "Nó ngăn chặn tình trạng bão hòa context prompt bằng cách chỉ phơi bày động các schema tool có liên quan dựa trên ý định.",
+      "Nó thay thế transport HTTP bằng các bộ nhớ đệm thô (raw memory buffer).",
+      "Nó loại bỏ nhu cầu sử dụng OAuth hoặc token kiểm soát truy cập."
+     ],
+     "correctIndex": 1,
+     "explanation": "Việc đăng ký hơn 100 định nghĩa tool tĩnh tiêu tốn hàng chục nghìn token trước cả input của người dùng; semantic router chỉ chọn các schema tool có liên quan cho mỗi turn."
     }
    ],
    "share": {
-    "headline": "Thay thế các local MCP server phân tán bằng remote gateway có xác thực",
-    "tldr": "Google chứng minh cách gom các data source doanh nghiệp về sau Remote MCP gateway giúp đảm bảo tuân thủ IAM.",
+    "headline": "Cách Google scale Remote MCP trên hơn 100 nguồn dữ liệu doanh nghiệp",
+    "tldr": "Các server Remote MCP tập trung được hỗ trợ bởi semantic router giúp ngăn chặn tình trạng phình to context và bảo mật dữ liệu doanh nghiệp cho các coding agent.",
     "teamUses": [
-     "Deploy một Remote MCP server dùng chung cho việc tra cứu schema nội bộ",
-     "Bắt buộc dùng SSO token cho mọi tool call của agent trên IDE"
+     "Di chuyển các công cụ stdio MCP cục bộ sang các gateway Remote MCP doanh nghiệp được xác thực.",
+     "Sử dụng routing tool ngữ nghĩa để giữ cho overhead của context window ở mức thấp đối với các truy vấn đa cơ sở dữ liệu phức tạp."
     ],
-    "callToAction": "Tôi có thể làm thử (spike) một cấu hình Remote MCP server tập trung cho các read-only database replica của team."
+    "callToAction": "Hãy cùng dựng prototype một server Remote MCP với bearer auth cho các cơ sở dữ liệu staging analytical của chúng ta."
    },
    "diagram": {
-    "title": "Topology Remote MCP",
-    "caption": "Pattern thực thi qua Gateway",
+    "title": "Kiến trúc Remote MCP",
+    "caption": "Client IDE kết nối thông qua các semantic gateway được xác thực tới kho lưu trữ của doanh nghiệp.",
     "rows": [
      [
       {
        "label": "Cursor / Claude",
-       "sub": "Client Agent",
+       "sub": "Developer Client",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "IAM & Gateway",
+       "sub": "OAuth Validation",
        "tone": "blue"
+      },
+      {
+       "label": "Semantic Router",
+       "sub": "Schema Pruning",
+       "tone": "amber"
       }
      ],
      [
       {
-       "label": "Remote MCP Hub",
-       "sub": "IAM & Semantic Router",
-       "tone": "violet"
-      }
-     ],
-     [
-      {
-       "label": "Spanner / BigQuery",
-       "sub": "Target Data Store",
+       "label": "Enterprise DBs",
+       "sub": "Spanner / BigQuery",
        "tone": "emerald"
       }
      ]
@@ -174,127 +202,152 @@
    "sourceName": "Google Developers Blog"
   },
   {
-   "id": "sglang-disaggregated-moe-serving",
+   "id": "vercel-ai-gateway-auto-routing",
    "tag": "perf",
-   "difficulty": "advanced",
-   "readMinutes": 5,
-   "title": "Disaggregated MoE Serving: Tăng thông lượng SGLang bằng cách tách riêng Prefill và Decode",
-   "tldr": "Serving các model hybrid Mixture-of-Experts lớn thường gặp nút thắt cổ chai về memory bandwidth khi pha prefill và decode dùng chung compute node. Bằng cách tách riêng (disaggregate) các giai đoạn này với SGLang-TorchTPU, thông lượng đã tăng tới 62% so với mô hình colocated.",
-   "whyItMatters": "Cho phép các hệ thống multi-agent với system prompt lớn và chat history dài đạt được time-to-first-token dưới một giây ổn định và dự đoán được.",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Vercel AI Gateway Auto-Routing bảo tồn Prompt Cache",
+   "tldr": "Vercel đã ra mắt tính năng Auto Routing trên AI Gateway, điều hướng các request một cách động qua các foundation model đã qua đánh giá benchmark. Router thực thi cache affinity để đảm bảo các system prompt dài và lịch sử hội thoại của agent luôn được giữ warm trên cache của nhà cung cấp.",
+   "whyItMatters": "Ngăn chặn các khoản phạt ẩn về chi phí gấp 5 lần và độ trễ xảy ra khi các bộ cân bằng tải đa nhà cung cấp làm hỏng tính năng prompt caching trong các phiên coding đa lượt.",
    "whyItMattersByRole": {
-    "backend": "Cung cấp cơ sở định cỡ hạ tầng (infrastructure sizing) cho các LLM endpoint tự host phục vụ vòng lặp tool có độ đồng thời cao.",
-    "staff": "Minh chứng tính tất yếu về mặt kiến trúc của việc tách biệt prefill cluster và decode cluster trong các AI gateway quy mô lớn."
+    "fullstack": "Cho phép workflow của agent sử dụng auto-routing mà không làm mất các ưu đãi prompt-caching của nhà cung cấp trên các cuộc gọi context dài."
    },
    "sandbox": [
     {
      "type": "snippet",
-     "kind": "cli",
-     "language": "bash",
-     "fileName": "terminal",
-     "code": "python3 -m sglang.launch_server \\\n  --model-path /models/glm-moe-flash \\\n  --tp-size 4 \\\n  --disaggregated-mode prefill \\\n  --kv-transfer-protocol tcp \\\n  --port 30000",
-     "instructions": "Khởi chạy SGLang server với tính năng truyền KV cache độc lập (decoupled) phục vụ disaggregated serving."
+     "kind": "code",
+     "language": "typescript",
+     "fileName": "agent-client.ts",
+     "code": "import { createOpenAI } from '@ai-sdk/openai';\nimport { generateText } from 'ai';\n\nconst gateway = createOpenAI({\n  baseURL: 'https://gateway.ai.cloudflare.com/v1/team/gateway-id',\n  headers: {\n    'x-vercel-ai-routing': 'auto',\n    'x-session-id': 'agent-session-8492'\n  }\n});\n\nexport async function queryAgent(prompt: string, cachedContext: string) {\n  return await generateText({\n    model: gateway('auto-tier-code'),\n    messages: [\n      { role: 'system', content: cachedContext },\n      { role: 'user', content: prompt }\n    ]\n  });\n}",
+     "instructions": "Truy vấn đích auto-routing của AI Gateway trong khi thiết lập các header session affinity để bảo tồn prompt cache warm."
+    },
+    {
+     "type": "quiz",
+     "question": "Tại sao routing kiểu round-robin ngây thơ lại có hại cho các phiên coding agent đa lượt?",
+     "options": [
+      "Round-robin làm rớt kết nối HTTP quá sớm.",
+      "Nó làm mất hiệu lực prompt cache của nhà provider model, làm tăng mạnh chi phí token và độ trễ token đầu tiên.",
+      "Nó làm hỏng việc serialize schema TypeScript.",
+      "Nó ép các token phải được tokenize lại thành chuỗi ASCII."
+     ],
+     "correctIndex": 1,
+     "explanation": "Nếu mỗi turn nhảy qua lại giữa các model instance hoặc provider khác nhau, prefix prompt cache sẽ bị bỏ lỡ hoàn toàn, dẫn đến phí xử lý đầy đủ và độ trễ."
     }
    ],
    "share": {
-    "headline": "Tại sao gom chung Prefill và Decode làm giảm hiệu năng của MoE",
-    "tldr": "Disaggregated serving tách biệt pha đọc prompt nặng về tính toán khỏi pha sinh token bị giới hạn bởi bộ nhớ để tăng thông lượng.",
+    "headline": "Vercel AI Gateway bổ sung auto-routing nhận biết cache giữa các model",
+    "tldr": "Auto-routing có thể điều hướng lưu lượng giữa các foundation model trong khi vẫn bảo tồn độ tương thích prompt cache warm cho các vòng lặp đa lượt.",
     "teamUses": [
-     "Benchmark gateway của model tùy biến dưới tải tool-use đồng thời cao",
-     "Tách các inference node thành các tier prefill và decode riêng biệt"
+     "Thay thế các model fallback được hardcode trong dịch vụ backend bằng auto-routing được quản lý.",
+     "Giám sát tỷ lệ cache-hit cùng với các quyết định routing trong log tracing của agent."
     ],
-    "callToAction": null
+    "callToAction": "Tôi có thể thiết lập một route thử nghiệm trong AI Gateway để benchmark tỷ lệ cache hit của prompt hiện tại của chúng ta."
    },
    "diagram": {
-    "title": "Luồng Disaggregated",
-    "caption": "Truyền KV cache qua các giai đoạn chuyên biệt",
+    "title": "Gateway nhận biết Cache",
+    "caption": "Gateway cân bằng độ trễ, điểm số và độ dính của cache cho mỗi phiên.",
     "rows": [
      [
       {
        "label": "Agent Request",
-       "sub": "Context prompt dài",
+       "sub": "Session ID Attached",
        "tone": "neutral"
       }
      ],
      [
       {
-       "label": "Prefill Tier",
-       "sub": "Compute bound (TPU)",
+       "label": "AI Gateway",
+       "sub": "Evaluates Cache Affinity",
        "tone": "blue"
       }
      ],
      [
       {
-       "label": "KV Transfer",
-       "sub": "Mạng low-latency",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "Decode Tier",
-       "sub": "Memory bound (Streaming token)",
+       "label": "Provider A (Warm)",
+       "sub": "Cache Hit: 80% Cost Cut",
        "tone": "emerald"
+      },
+      {
+       "label": "Provider B (Cold)",
+       "sub": "Fallback Only",
+       "tone": "amber"
       }
      ]
     ]
    },
-   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
-   "sourceName": "Google Developers Blog"
+   "sourceUrl": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+   "sourceName": "Vercel News"
   },
   {
-   "id": "grpo-thinking-tokens-pruning",
-   "tag": "agentic",
-   "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "Cắt giảm Thinking Token của Agent: Reinforcement Learning với GRPO",
-   "tldr": "Google đã sử dụng Group Relative Policy Optimization (GRPO) để fine-tune Gemma cho tác vụ BigQuery analytics, phạt các chuỗi chain-of-thought quá dài. Model sau tinh chỉnh đã giảm 44,4% thinking token và 26,4% multi-turn latency mà vẫn giữ nguyên độ chính xác của query.",
-   "whyItMatters": "Thinking token nội bộ không kiểm soát sẽ làm đội chi phí API và latency lên rất nhiều trong quá trình chạy các vòng lặp agent lặp đi lặp lại.",
+   "id": "gemma-4-grpo-reasoning-compression",
+   "tag": "evals",
+   "difficulty": "advanced",
+   "readMinutes": 4,
+   "title": "Cắt tỉa Token Tư duy: Fine-Tuning Gemma 4 thông qua GRPO",
+   "tldr": "Google đã áp dụng Group Relative Policy Optimization trên Cloud TPU để train Gemma 4 cho phân tích hội thoại, tích cực phạt các vòng lặp suy luận dư thừa. Các checkpoint thu được đã làm giảm số lượng token tư duy trung bình xuống 44.4% và cắt giảm độ trễ đa lượt xuống 26.4% đồng thời cải thiện độ chính xác tạo câu lệnh SQL.",
+   "whyItMatters": "Cho thấy rằng các model chain-of-thought dài dòng có thể được nén lại cho các agent loop độ trễ thấp mà không hy sinh độ chính xác khi gọi tool.",
    "whyItMattersByRole": {
-    "backend": "Giảm thời gian chạy task end-to-end nhờ loại bỏ overhead từ chain-of-thought trung gian rườm rà.",
-    "frontend": "Cải thiện độ tương tác UI theo thời gian thực nhờ giảm latency khi streaming response của agent."
+    "backend": "Cung cấp một bản thiết kế thực nghiệm để loại bỏ độ trễ chạy trốn và chi phí token do các model suy luận over-thinking gây ra."
    },
    "sandbox": [
     {
+     "type": "quiz",
+     "question": "Group Relative Policy Optimization (GRPO) phạt các token tư duy không cần thiết trong quá trình học tăng cường (reinforcement learning) như thế nào?",
+     "options": [
+      "Bằng cách đặt temperature của model về 0 bất cứ khi nào token suy luận xuất hiện.",
+      "Bằng cách kết hợp một số hạng phần thưởng âm tỷ lệ thuận với độ dài suy luận trong khi điều kiện hóa phần thưởng dương dựa trên tính chính xác của tác vụ.",
+      "Bằng cách cắt ngắn context window tại runtime trong quá trình backpropagation.",
+      "Bằng cách thay thế các attention head bằng các phép chiếu tuyến tính MLP tĩnh."
+     ],
+     "correctIndex": 1,
+     "explanation": "GRPO so sánh các nhóm output được tạo ra, thưởng cho các lần thực thi SQL chính xác trong khi áp dụng một khoản phạt được hiệu chỉnh cho số lượng token tư duy quá mức trong nhóm đó."
+    },
+    {
      "type": "snippet",
-     "kind": "claudeMd",
-     "language": "markdown",
-     "fileName": "CLAUDE.md",
-     "code": "## Reasoning Constraints\n- For straightforward schema lookups or refactoring tasks, omit meta-commentary.\n- Limit pre-action explanation to at most 2 bullet points.\n- Verify assumptions via targeted bash commands rather than speculative deliberation.",
-     "instructions": "Thiết lập prompt cho Claude Code để tránh suy nghĩ lan man ở các query đơn giản và ưu tiên các bước xác minh ngắn gọn."
+     "kind": "cli",
+     "language": "bash",
+     "fileName": "terminal",
+     "code": "# Compare baseline vs RL-tuned reasoning latency and token count\ncurl -X POST http://localhost:8080/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"gemma-4-analytics-tuned\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"Analyze churn by region for Q3\"}],\n    \"stream\": false\n  }' | jq '.usage | {completion_tokens, prompt_tokens, reasoning_tokens: .completion_tokens_details.reasoning_tokens}'",
+     "instructions": "Kiểm tra phân phối token và overhead suy luận khi benchmark các conversational analytical model."
     }
    ],
    "share": {
-    "headline": "Tinh chỉnh thinking token: RL cắt giảm 44% lượng reasoning token thừa thãi",
-    "tldr": "Reinforcement learning kết hợp phạt vượt ngân sách token giúp tăng tốc tool use của agent mà không làm giảm độ chính xác.",
+    "headline": "Cắt giảm 44% token tư duy bằng fine-tuning GRPO trên Gemma 4",
+    "tldr": "Fine-tuning với GRPO có hình phạt độ dài giúp cắt giảm độ trễ suy luận của agent xuống 26% đồng thời tăng cường độ chính xác thực thi tác vụ.",
     "teamUses": [
-     "Thêm các quy tắc tối ưu token vào system prompt của agent và file `CLAUDE.md`",
-     "Đo lường time-to-first-tool-call trong các bài eval agent nội bộ"
+     "Áp dụng các ràng buộc token suy luận khi fine-tune các model agent chuyên biệt theo tác vụ.",
+     "Theo dõi tỷ lệ token suy luận trong các dashboard giám sát agent để phát hiện hiện tượng lạm phát suy luận."
     ],
-    "callToAction": "Hãy benchmark các ràng buộc thinking token ở tầng prompt trong file `CLAUDE.md` của repo chính."
+    "callToAction": "Hãy xem xét lại các metric độ trễ của agent nội bộ để xem liệu hiện tượng lạm phát suy luận có đang làm tăng thời gian phản hồi của người dùng hay không."
    },
    "diagram": {
-    "title": "Cắt giảm Token bằng GRPO",
-    "caption": "Reward model phạt các reasoning trace rườm rà",
+    "title": "Tối ưu hóa phần thưởng GRPO",
+    "caption": "Các output cạnh tranh trong một nhóm dựa trên tính chính xác và sự ngắn gọn của token.",
     "rows": [
      [
       {
-       "label": "Prompt Input",
-       "sub": "User query / Tool result",
+       "label": "Policy Outputs",
+       "sub": "Candidate Responses",
        "tone": "neutral"
       }
      ],
      [
       {
-       "label": "RL Policy (GRPO)",
-       "sub": "Phạt thinking thừa",
-       "tone": "violet"
+       "label": "Accuracy Verifier",
+       "sub": "+Reward (SQL Correct)",
+       "tone": "emerald"
+      },
+      {
+       "label": "Length Penalty",
+       "sub": "-Reward (Thinking > N)",
+       "tone": "amber"
       }
      ],
      [
       {
-       "label": "Tool Call Tinh Gọn",
-       "sub": "-44% token, -26% latency",
-       "tone": "emerald"
+       "label": "Optimized Weights",
+       "sub": "-44% Thinking Tokens",
+       "tone": "blue"
       }
      ]
     ]
