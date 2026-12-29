@@ -1,63 +1,58 @@
 {
- "id": "briefing-2026-12-29-vi",
- "date": "2026-12-29T00:00:00.000",
- "headline": "MCP Nhận biết Danh tính, Công cụ Nguyên bản trên FastAPI và Bedrock Agents",
+ "id": "briefing-2026-12-30-vi",
+ "date": "2026-12-30T00:00:00.000",
+ "headline": "Identity-Aware MCP Gateways, Reuse Layers, và RL Fine-Tuning",
  "audioUri": "today.vi.mp3",
- "durationMs": 153290,
+ "durationMs": 115080,
  "keyTakeaways": [
-  "WEX đã thiết lập mô hình MCP Gateway được xác thực qua Okta nhằm cung cấp các audit trail có tính tất định cho cả hành động của con người lẫn agent.",
-  "FastAPI giờ đây hỗ trợ sẵn các endpoint Model Context Protocol thông qua tích hợp FastMCP để cung cấp công cụ một cách dễ dàng.",
-  "Amazon Bedrock Managed Agents hiện hỗ trợ chạy các vòng lặp stateful OpenAI Codex agent trên hạ tầng công cụ do khách hàng kiểm soát."
+  "Các cổng Model Context Protocol tích hợp identity-aware giúp các doanh nghiệp bảo mật quyền truy cập tool của agent bằng cách gán định danh single sign-on.",
+  "Reuse layer giúp ngăn chặn tình trạng lệch pha trong AI engineering (AI engineering drift) bằng cách lưu trữ các prompt và pipeline đã được kiểm duyệt khi nhân sự thay đổi.",
+  "Reinforcement learning fine-tuning giúp giảm thinking token của model và độ trễ multi-turn đối với các tác vụ database analytics."
  ],
  "transcript": [
   {
    "startMs": 0,
-   "title": "Giới thiệu",
-   "text": "Chào mừng đến với NiHi A.I., bản tin kỹ thuật hàng ngày dành cho các kỹ sư cấp cao đang làm việc với Claude Code, Cursor và các hệ thống multi-agent. Hôm nay, chúng ta sẽ phân tích các pattern về danh tính trong production cho Model Context Protocol, các endpoint công cụ nguyên bản trong FastAPI, các vòng lặp quản lý agent, và cách reinforcement learning đang giúp cắt giảm inference latency."
+   "title": "Intro",
+   "text": "Chào mừng đến với NiHi A.I., bản tin hàng ngày dành cho các senior software engineer đang làm việc với Claude Code, Cursor, và các multi-agent workflow. Hôm nay chúng ta sẽ điểm qua ba tiến bộ kiến trúc quan trọng trong enterprise AI engineering."
   },
   {
-   "startMs": 20470,
-   "title": "WEX Identity-Aware MCP Gateway",
-   "text": "Đầu tiên, bảo mật cho enterprise agent đã đạt được một cột mốc quan trọng với WEX và Amazon Bedrock AgentCore. Họ đã xây dựng một gateway M C P chung, nhận diện danh tính và được bảo vệ phía trước bởi Okta. Thay vì cấp các API token chung cho các agent, mỗi lần gọi model sẽ thừa kế danh tính đã được xác thực của kỹ sư khởi chạy. Mọi truy vấn trên Jira, Splunk và các trình lưu trữ mã nguồn nội bộ đều được quy trách nhiệm hoàn toàn cho một user cụ thể. Đối với các team quản lý các công cụ coding tự động, điều này loại bỏ các service account ẩn (shadow service accounts) và đơn giản hóa việc tuân thủ kiểm toán (audit compliance)."
+   "startMs": 12630,
+   "title": "identity-aware-mcp-gateway",
+   "text": "Đầu tiên, bảo mật quyền truy cập tool của agent. Khi các coding agent chạy tự động không cần giám sát trên các hệ thống doanh nghiệp, việc phụ thuộc vào các shared API token sẽ tạo ra các lỗ hổng kiểm toán lớn. Các kiến trúc doanh nghiệp gần đây sử dụng Amazon Bedrock AgentCore thiết lập các cổng Model Context Protocol chung, tích hợp identity-aware. Mọi hành động thực hiện bởi con người hoặc agent tự động đều được xác thực thông qua Okta và gán nhãn cho một danh tính cụ thể, đảm bảo tuân thủ nghiêm ngặt trên các tool như Jira và GitHub."
   },
   {
-   "startMs": 53980,
-   "title": "FastAPI Native MCP Support",
-   "text": "Tiếp theo, FastAPI đã chính thức bổ sung hỗ trợ M C P nguyên bản được cung cấp sức mạnh bởi FastMCP. Giờ đây, bạn có thể expose các backend microservice hiện có của mình trực tiếp dưới dạng LLM tool mà không cần duy trì một dịch vụ adapter riêng biệt. Một decorator chuẩn sẽ biến một endpoint bất đồng bộ thành định nghĩa M C P tool để các agent trong Cursor hoặc Claude Code có thể gọi nguyên bản qua tiêu chuẩn input-output hoặc Server-Sent Events."
+   "startMs": 39340,
+   "title": "ai-reuse-layer",
+   "text": "Thứ hai, chống lại tình trạng thất thoát kiến thức hệ thống. Khi các forward-deployed AI engineer rời khỏi dự án, các custom prompt, review workflow và pipeline mà họ đã tune thường sẽ mất đi theo họ. Việc triển khai reuse layer giúp tạo ra một danh mục được quản lý tập trung, tự động thu nhận, làm giàu và hiển thị các building block đã được kiểm duyệt theo intent, giúp cả engineer lẫn coding agent có thể dễ dàng tìm kiếm và tái sử dụng các giải pháp có sẵn."
   },
   {
-   "startMs": 77890,
-   "title": "Amazon Bedrock Managed Agents cho OpenAI",
-   "text": "Thứ ba, Amazon Bedrock đã tung ra Managed Agents cho OpenAI ở chế độ preview. Dịch vụ này host các vòng lặp OpenAI Codex agent trực tiếp bên trong Bedrock, xử lý việc lưu trữ state và thực thi multi-turn đồng thời định tuyến việc thực thi công cụ sang hệ thống compute của riêng bạn. Pattern kiến trúc này tách rời runtime của agent và bộ nhớ hội thoại khỏi các sandbox thực thi công cụ, giữ cho logic thực thi nhạy cảm nằm hoàn toàn trong virtual private cloud của bạn."
+   "startMs": 62190,
+   "title": "rl-gemma-bigquery",
+   "text": "Thứ ba, tối ưu hóa tốc độ inference cho analytics. Bằng cách áp dụng end-to-end reinforcement learning với Group Relative Policy Optimization trên Gemma 4, các team đã đạt được mức giảm 44% về trung bình thinking token và giảm 26% độ trễ multi-turn cho các truy vấn database dạng hội thoại, cải thiện đáng kể độ phản hồi mà vẫn giữ nguyên độ chính xác khi thực thi."
   },
   {
-   "startMs": 102360,
-   "title": "RL Fine-Tuning Gemma để Giảm Latency",
-   "text": "Cuối cùng, Google DeepMind đã công bố kết quả về việc fine-tune Gemma 4 sử dụng Group Relative Policy Optimization trên Cloud TPU v6e. Bằng cách tối ưu hóa đặc biệt cho hiệu suất suy luận trong phân tích hội thoại BigQuery, team đã đạt được mức giảm 44 phần trăm số lượng thinking token và cắt giảm multi-turn latency đi 26 phần trăm đồng thời nâng cao độ chính xác khi thực thi truy vấn. Điểm cốt lõi: reinforcement learning fine-tuning có thể chủ động cắt tỉa các vòng lặp chain-of-thought quá mức mà không làm mất đi độ chính xác phân tích."
+   "startMs": 82300,
+   "title": "Takeaways",
+   "text": "Dưới đây là các ý chính cho ngày hôm nay. Đầu tiên, hãy áp dụng các cổng Model Context Protocol tích hợp identity-aware để duy trì chuỗi kiểm toán nghiêm ngặt cho các autonomous agent. Thứ hai, xây dựng một reuse layer được quản lý để lưu giữ các prompt và pipeline trước khi engineer rời khỏi team của bạn. Thứ ba, tận dụng reinforcement learning fine-tuning để cắt giảm chi phí thinking token trên các truy vấn theo domain cụ thể."
   },
   {
-   "startMs": 130950,
-   "title": "Tổng kết",
-   "text": "Tóm lại: Hãy áp dụng danh tính user xuống tận các M C P server của bạn, cân nhắc FastAPI để làm mẫu nhanh các công cụ, tách rời các vòng lặp agent khỏi các tool runner, và hướng tới policy optimization có mục tiêu khi agentic reasoning trở nên quá tốn kém."
-  },
-  {
-   "startMs": 145700,
-   "title": "Lời kết",
-   "text": "Đó là bản tin kỹ thuật hôm nay từ NiHi A.I. Hãy kiểm tra lại các đoạn configuration snippet của bạn, giữ sự tò mò và tiếp tục build."
+   "startMs": 104690,
+   "title": "Outro",
+   "text": "Đó là tất cả nội dung trong bản tin NiHi A.I. hôm nay. Hãy giữ cho các tool của bạn được bảo mật, các pipeline có thể tái sử dụng, và các agent được quản lý chặt chẽ. Hẹn gặp lại bạn vào ngày mai."
   }
  ],
  "items": [
   {
-   "id": "wex-identity-aware-mcp-gateway",
+   "id": "identity-aware-mcp-gateway",
    "tag": "mcp",
-   "difficulty": "intermediate",
+   "difficulty": "advanced",
    "readMinutes": 4,
-   "title": "Identity-Aware MCP Gateway: Bắt buộc Gán nhãn trên các Hành động của Agent",
-   "tldr": "WEX đã thiết kế một Model Context Protocol gateway được xác thực qua Okta sử dụng Bedrock AgentCore phục vụ hàng ngàn kỹ sư và autonomous agent. Thiết kế này ánh xạ các user token xuống các công cụ backend doanh nghiệp như GitHub và Splunk, đảm bảo việc quy trách nhiệm có tính tất định trên các lời gọi tự động.",
-   "whyItMatters": "Loại bỏ các khóa dịch vụ chung (shared service keys) có đặc quyền cao trong công cụ của lập trình viên bằng cách gắn mọi công cụ do agent gọi trực tiếp với danh tính đã được xác thực của lập trình viên.",
+   "title": "Xây dựng Shared, Identity-Aware MCP Gateway cho Con người và Agent",
+   "tldr": "Các enterprise coding agent yêu cầu quyền truy cập headless và bảo mật vào hệ thống nội bộ mà vẫn đảm bảo tính kiểm toán. Bằng cách kết hợp Amazon Bedrock AgentCore với tính năng xác thực của Okta, các team có thể định tuyến lưu lượng Model Context Protocol thông qua một identity-aware gateway duy nhất.",
+   "whyItMatters": "Các unattended agent sử dụng static API key vi phạm mô hình bảo mật least-privilege và khiến việc điều tra sự cố trở nên gần như bất khả thi.",
    "whyItMattersByRole": {
-    "backend": "Cung cấp một blueprint truyền token rõ ràng qua các endpoint MCP tool sử dụng luồng OAuth Bearer chuẩn.",
-    "staff": "Thiết lập một ranh giới tuân thủ nơi các công cụ coding tự động đáp ứng các yêu cầu kiểm tra truy cập SOC2 của doanh nghiệp."
+    "backend": "Thực thi cơ chế OAuth 2.0 client credentials grant và token exchange qua các ranh giới service nội bộ.",
+    "staff": "Cung cấp các guardrail tuân thủ bắt buộc và khả năng gán định danh cho từng hành động trong các autonomous development workflow."
    },
    "sandbox": [
     {
@@ -65,58 +60,49 @@
      "kind": "mcpConfig",
      "language": "json",
      "fileName": ".mcp.json",
-     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"url\": \"https://mcp.internal.net/v1\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${OKTA_ID_TOKEN}\",\n        \"X-Agent-Client\": \"claude-code\"\n      }\n    }\n  }\n}",
-     "instructions": "Cấu hình một remote MCP proxy nhận biết danh tính bên trong file cấu hình dự án của bạn."
+     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@aws/bedrock-agentcore-mcp-proxy\"],\n      \"env\": {\n        \"AGENTCORE_GATEWAY_URL\": \"https://mcp.internal.company.com/v1\",\n        \"AUTH_PROVIDER\": \"okta\"\n      }\n    }\n  }\n}",
+     "instructions": "Cấu hình MCP client của bạn để định tuyến thông qua một gateway endpoint bảo mật."
     },
     {
      "type": "quiz",
-     "question": "Lợi thế bảo mật chính của một identity-aware MCP gateway so với các API key tĩnh của agent là gì?",
+     "question": "Lợi ích bảo mật chính của việc định tuyến các server Model Context Protocol thông qua một identity-aware gateway như Bedrock AgentCore là gì?",
      "options": [
-      "Nó tự động tối ưu hóa việc sử dụng LLM token context.",
-      "Nó ánh xạ mọi hành động đọc và ghi trở lại một operator là con người cụ thể đã được xác thực.",
-      "Nó cho phép model bỏ qua cơ chế kiểm soát truy cập dựa trên vai trò (role-based access control).",
-      "Nó tăng tốc độ thực thi công cụ thông qua caching phía client."
+      "Nó tăng tốc quá trình JSON-RPC serialization qua WebSockets.",
+      "Nó ánh xạ mọi lượt thực thi tool về một con người cụ thể hoặc một machine identity có thời gian sống ngắn thông qua OAuth.",
+      "Nó loại bỏ hoàn toàn nhu cầu sử dụng network firewall bên trong VPC.",
+      "Nó cho phép các model vượt qua các bộ lọc prompt injection một cách an toàn."
      ],
      "correctIndex": 1,
-     "explanation": "Việc truyền danh tính đảm bảo rằng các hành động của model kế thừa quyền hạn và audit trail của con người kích hoạt workflow, thay vì chạy dưới dạng một service account quyền tối thượng không được giám sát."
+     "explanation": "Một identity-aware gateway đảm bảo mọi lệnh gọi tool được thực hiện bởi automated agent đều gắn liền với một session và principal có thể xác thực, ngăn chặn quyền truy cập ẩn danh hoặc không được kiểm toán."
     }
    ],
    "share": {
-    "headline": "Ngừng sử dụng shared API key cho các coding agent cục bộ",
-    "tldr": "WEX đã triển khai một identity-aware MCP proxy chuyển tiếp trực tiếp các token Okta thông qua các lời gọi agent.",
+    "headline": "Bảo mật Coding Agent của bạn với Identity-Aware MCP Gateway",
+    "tldr": "Định tuyến các lệnh gọi tool Model Context Protocol thông qua một gateway được xác thực bằng OAuth để đảm bảo mọi hành động của agent đều được kiểm toán.",
     "teamUses": [
-     "Kiểm toán các commit và truy vấn do agent tạo ra bằng danh tính Okta của lập trình viên.",
-     "Ngăn chặn các agent truy cập vào các project Splunk hoặc Jira production nằm ngoài vành đai bảo mật của kỹ sư."
+     "Kiểm toán toàn bộ các lệnh gọi tool của Claude Code và Cursor đối chiếu với thư mục Okta nội bộ.",
+     "Thay thế các static service account token bằng các machine identity ngắn hạn có khả năng thu hồi."
     ],
-    "callToAction": "Tôi có thể soạn thảo một MCP auth wrapper cho công cụ nội bộ của chúng ta nếu ai muốn thử nghiệm nó."
+    "callToAction": "Bạn có muốn cùng thử nghiệm triển khai MCP proxy trong sprint này không? Hãy cho tôi biết nhé."
    },
    "diagram": {
-    "title": "MCP Identity Gateway",
-    "caption": "Truyền Bearer token thông qua AgentCore đến các API nội bộ",
+    "title": "Luồng MCP Gateway",
+    "caption": "Truyền tải định danh qua AgentCore",
     "rows": [
      [
       {
-       "label": "Kỹ sư / Agent",
+       "label": "Coding Agent",
        "sub": "Claude Code / Cursor",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Lớp Xác thực Okta",
-       "sub": "Xác thực JWT",
-       "tone": "amber"
+       "tone": "violet"
       },
       {
-       "label": "Bedrock AgentCore",
-       "sub": "MCP Gateway",
+       "label": "MCP Gateway",
+       "sub": "AgentCore + Okta",
        "tone": "blue"
-      }
-     ],
-     [
+      },
       {
-       "label": "API Doanh nghiệp",
-       "sub": "Jira / Splunk / Git",
+       "label": "Enterprise Tools",
+       "sub": "Jira / GitHub / Splunk",
        "tone": "emerald"
       }
      ]
@@ -126,172 +112,16 @@
    "sourceName": "aws.amazon.com"
   },
   {
-   "id": "fastapi-native-mcp-support",
-   "tag": "mcp",
-   "difficulty": "beginner",
-   "readMinutes": 3,
-   "title": "FastAPI Ra mắt Tích hợp Model Context Protocol Nguyên bản",
-   "tldr": "FastAPI giờ đây hỗ trợ nguyên bản việc xây dựng các MCP server thông qua tích hợp FastMCP. Lập trình viên có thể định nghĩa các tool endpoint sẵn sàng cho agent bên cạnh các HTTP route chuẩn bằng cách sử dụng type hint quen thuộc và Pydantic validation.",
-   "whyItMatters": "Giảm đáng kể ma sát khi expose code backend nội bộ cho các LLM agent bằng cách hợp nhất các API contract và MCP tool dưới một framework duy nhất.",
-   "whyItMattersByRole": {
-    "backend": "Loại bỏ mã code lặp (boilerplate) khi chuyển đổi logic nghiệp vụ REST hiện có thành các lời gọi tool mang tính agent.",
-    "fullstack": "Cho phép các API của team có thể được tiêu thụ ngay lập tức bởi cả frontend client lẫn các extension của agent."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "code",
-     "language": "python",
-     "fileName": "server.py",
-     "code": "from fastapi import FastAPI\nfrom fastmcp import FastMCP\n\napp = FastAPI()\nmcp = FastMCP(name=\"MetricServer\")\n\n@mcp.tool()\ndef fetch_service_health(service_name: str) -> dict:\n    \"\"\"Query the health status of a deployed microservice.\"\"\"\n    return {\"service\": service_name, \"status\": \"healthy\", \"latency_ms\": 18}\n\n# Mount or bind MCP server transport\nif __name__ == \"__main__\":\n    mcp.run(transport=\"stdio\")",
-     "instructions": "Dán đoạn snippet này vào một project FastAPI để phục vụ một MCP tool song song với các HTTP route."
-    },
-    {
-     "type": "quiz",
-     "question": "FastAPI với FastMCP tạo ra input schema cho các MCP tool bằng cách nào?",
-     "options": [
-      "Lập trình viên phải viết các file JSON Schema thủ công cho mọi công cụ.",
-      "Nó phân tích cú pháp docstring bằng biểu thức chính quy (regex) tại runtime.",
-      "Nó tự động kiểm tra Python type hint và định nghĩa tham số Pydantic.",
-      "Các công cụ không thể nhận các đối số có cấu trúc."
-     ],
-     "correctIndex": 2,
-     "explanation": "FastMCP tận dụng các chú thích kiểu dữ liệu (type annotation) của Python và Pydantic để tự động tạo ra các schema tham số công cụ chuẩn hóa tương thích với đặc tả MCP."
-    }
-   ],
-   "share": {
-    "headline": "FastAPI đã bổ sung hỗ trợ MCP tool nguyên bản",
-    "tldr": "Giờ đây chúng ta có thể biến các microservice Python nội bộ thành các tool trực tiếp cho agent bằng cách sử dụng các decorator đơn giản.",
-    "teamUses": [
-     "Expose các hàm kiểm tra database nội bộ cho Cursor và Claude Code mà không cần các wrapper tùy chỉnh.",
-     "Chuẩn hóa các tool schema sử dụng các model Pydantic validation hiện có của chúng ta."
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Hợp nhất FastAPI MCP",
-    "caption": "Single codebase phục vụ cả REST client và các MCP agent harness",
-    "rows": [
-     [
-      {
-       "label": "Dịch vụ FastAPI",
-       "sub": "Pydantic Schema",
-       "tone": "emerald"
-      }
-     ],
-     [
-      {
-       "label": "HTTP Route",
-       "sub": "Web / Mobile API",
-       "tone": "neutral"
-      },
-      {
-       "label": "MCP Endpoint",
-       "sub": "Giao thức stdio / SSE",
-       "tone": "violet"
-      }
-     ],
-     [
-      {
-       "label": "Cursor & Claude",
-       "sub": "Agent Tương tác",
-       "tone": "blue"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://fastapi.tiangolo.com/tutorial/mcp/",
-   "sourceName": "fastapi.tiangolo.com"
-  },
-  {
-   "id": "bedrock-managed-agents-openai",
+   "id": "ai-reuse-layer",
    "tag": "agentic",
-   "difficulty": "advanced",
-   "readMinutes": 5,
-   "title": "Amazon Bedrock Managed Agents cho OpenAI: Vòng lặp Agent Đã Tách rời",
-   "tldr": "Amazon Bedrock đã phát hành Managed Agents cho OpenAI ở chế độ preview, thực thi các vòng lặp Codex multi-turn stateful trong khi ủy quyền việc tính toán tool sang hạ tầng của người dùng. Sự tách biệt này bảo tồn state của session chạy dài bên trong Bedrock mà không làm lộ quyền truy cập execution host cho nhà cung cấp model.",
-   "whyItMatters": "Cho phép các engineering team chạy các workflow suy luận nhiều bước phức tạp với các model của OpenAI trong khi host các sandbox thực thi nhạy cảm bên trong VPC của chính họ.",
-   "whyItMattersByRole": {
-    "backend": "Tách rời việc điều phối session của agent khỏi các node compute chạy tool runtime.",
-    "staff": "Cung cấp một ranh giới bảo mật sạch sẽ giữa các vòng lặp LLM agent được quản lý và hạ tầng cluster nội bộ."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "cli",
-     "language": "bash",
-     "fileName": "terminal",
-     "code": "aws bedrock-agentcore create-agent \\\n  --agent-name \"CodexManagedAgent\" \\\n  --foundation-model \"openai.codex\" \\\n  --region us-east-1",
-     "instructions": "Khởi tạo một session Bedrock managed agent bằng AWS CLI."
-    },
-    {
-     "type": "quiz",
-     "question": "Lợi ích kiến trúc cốt lõi của việc tách rời agent session state khỏi quá trình thực thi công cụ là gì?",
-     "options": [
-      "Nó hạ mức tiêu thụ bộ nhớ GPU xuống bằng không trong quá trình prefill.",
-      "Các sandbox thực thi công cụ chạy trên mạng riêng của bạn mà nhà cung cấp model không có quyền truy cập cục bộ.",
-      "Nó loại bỏ nhu cầu sử dụng các tool schema.",
-      "Nó thay thế vòng lặp suy luận LLM bằng một cỗ máy trạng thái hữu hạn (finite state machine)."
-     ],
-     "correctIndex": 1,
-     "explanation": "Việc tách rời đảm bảo logic và bộ nhớ của agent nằm trong một control plane được quản lý trong khi việc thực thi code vẫn nằm hoàn toàn trong các ranh giới compute do lập trình viên kiểm soát."
-    }
-   ],
-   "share": {
-    "headline": "Bedrock Managed Agents giờ đây hỗ trợ các vòng lặp OpenAI Codex",
-    "tldr": "Chạy các session suy luận OpenAI được quản lý trong khi vẫn giữ quyền kiểm soát hoàn toàn đối với các sandbox thực thi công cụ.",
-    "teamUses": [
-     "Deploy các pipeline tự động refactor code bên trong VPC của chính chúng ta.",
-     "Giữ cho trạng thái hội thoại được quản lý bởi Bedrock mà không làm rò rỉ các credential công cụ production thô."
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Kiến trúc Agent Tách rời",
-    "caption": "Sự tách biệt giữa việc điều phối managed loop và compute tool của khách hàng",
-    "rows": [
-     [
-      {
-       "label": "Bedrock Runtime",
-       "sub": "Vòng lặp Codex được Quản lý",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Trạng thái Session",
-       "sub": "Bộ nhớ Multi-turn",
-       "tone": "neutral"
-      },
-      {
-       "label": "Ranh giới Bảo mật",
-       "sub": "VPC Gateway",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "Compute của Khách hàng",
-       "sub": "Tool Sandbox",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
-   "sourceName": "aws.amazon.com"
-  },
-  {
-   "id": "rl-thinking-token-reduction-gemma",
-   "tag": "perf",
    "difficulty": "intermediate",
-   "readMinutes": 4,
-   "title": "Cắt tỉa Thinking Token: RL Fine-Tuning với GRPO trên TPU",
-   "tldr": "Google đã sử dụng Group Relative Policy Optimization trên Cloud TPU v6e để fine-tune Gemma 4 cho phân tích BigQuery, giúp giảm 44.4% số lượng thinking token. Các checkpoint kết quả đã hạ mức multi-turn latency xuống 26.4% đồng thời cải thiện độ chính xác thực thi truy vấn tổng thể.",
-   "whyItMatters": "Chứng minh rằng các reasoning model có thể bị phạt vì suy xét nội bộ quá mức, giúp cắt giảm đáng kể độ trễ phía người dùng và chi phí inference cho mỗi request.",
+   "readMinutes": 3,
+   "title": "Reuse Layer: Lưu giữ Kiến thức AI Nội bộ",
+   "tldr": "Khi các forward-deployed AI engineer rời dự án, các custom prompt và pipeline của họ thường biến mất. Reuse layer hoạt động như một danh mục được quản lý tập trung, tự động thu nhận và hiển thị các building block đã kiểm duyệt theo intent.",
+   "whyItMatters": "Các team lãng phí hàng trăm giờ để viết lại prompt và xây dựng lại các vòng lặp eval do các AI artifact ban đầu thiếu khả năng tìm kiếm.",
    "whyItMattersByRole": {
-    "backend": "Giảm rủi ro timeout của API end-to-end trong các tác vụ tạo câu lệnh SQL mang tính agent phức tạp.",
-    "staff": "Cung cấp một vector tối ưu hóa chi phí trực tiếp cho các reasoning model tự host hoặc được fine-tune."
+    "fullstack": "Đảm bảo các pattern tạo frontend và script kiểm tra UI được duy trì xuyên suốt quá trình thay đổi nhân sự.",
+    "staff": "Ngăn chặn hiện tượng trôi dạt prompt (prompt drift) và thiết lập tiêu chuẩn tổ chức cho việc phân rã tác vụ của agent (agentic task decomposition)."
    },
    "sandbox": [
     {
@@ -299,64 +129,193 @@
      "kind": "claudeMd",
      "language": "markdown",
      "fileName": "CLAUDE.md",
-     "code": "# Reasoning Budget Constraints\n\nWhen generating BigQuery SQL and database queries:\n- Emit the final SQL query immediately with at most 2 sentences of prior analysis.\n- Avoid verbose chain-of-thought restatements of user requests.",
-     "instructions": "Thêm ràng buộc suy luận vào file CLAUDE.md để hạn chế phần overhead chain-of-thought không cần thiết."
+     "code": "# Reuse Layer Policy\n\n- Before writing custom data extraction or migration scripts, check the registry at `https://registry.internal/ai-reuse`.\n- Reference existing validated prompt templates using their catalog UUID in your commit messages.",
+     "instructions": "Thêm một quy tắc bắt buộc các agent phải kiểm tra danh mục reuse tập trung trước khi viết custom script."
     },
     {
      "type": "quiz",
-     "question": "Tác động chính của việc áp dụng Group Relative Policy Optimization (GRPO) đối với các ngân sách suy luận (reasoning budget) là gì?",
+     "question": "AI 'Reuse Layer' giải quyết trực tiếp vấn đề gì?",
      "options": [
-      "Nó chuyển đổi các model dày đặc (dense model) thành kiến trúc Mixture-of-Experts.",
-      "Nó thưởng cho các policy đạt được câu trả lời đúng với ít token suy luận trung gian hơn.",
-      "Nó loại bỏ các tính năng gọi công cụ (tool-calling) khỏi model checkpoint.",
-      "Nó ép buộc tất cả các output của model phải mang tính tất định với temperature bằng 0."
+      "Hiện tượng model weight hallucination trong các tác vụ reasoning ngữ cảnh lớn.",
+      "Sự thất thoát kiến thức hệ thống khi các AI engineer tạm thời rời khỏi team.",
+      "Độ trễ quá mức trong các thao tác tìm kiếm độ tương đồng của vector database.",
+      "Giới hạn tốc độ token (token rate limiting) do các IDE plugin chạy đồng thời gây ra."
      ],
      "correctIndex": 1,
-     "explanation": "GRPO so sánh các nhóm quỹ đạo ứng viên (candidate trajectory) và phạt các thinking token dư thừa trong khi củng cố các đường đi tạo ra các output đã được kiểm chứng và chính xác."
+     "explanation": "Reuse layer lưu giữ các prompt, pipeline và review để các team không bị mất đi các công việc kỹ thuật giá trị khi người tạo ra chúng rời đi."
     }
    ],
    "share": {
-    "headline": "Cắt giảm 44% thinking token thông qua RL tuning",
-    "tldr": "Google đã chỉ ra rằng việc fine-tune với các hình phạt về độ dài trên các đường đi suy luận đã cắt giảm latency của agent đi 26% mà không làm tổn hại đến độ chính xác của SQL.",
+    "headline": "Ngừng Xây dựng Lại Prompt: Triển khai AI Reuse Layer",
+    "tldr": "Lập danh mục các agent workflow và prompt template đã được kiểm duyệt để chúng vẫn tồn tại ngay cả khi các engineer rời khỏi dự án.",
     "teamUses": [
-     "Tune các câu prompt tạo truy vấn nội bộ để ưu tiên các đường dẫn suy luận ngắn gọn.",
-     "Áp dụng các cặp phần thưởng về độ dài và độ chính xác khi fine-tune các agent backend tự host."
+     "Tạo một thư mục `.claude/reuse` chung được lập chỉ mục trong tài liệu repository của chúng ta.",
+     "Thiết lập tiêu chí review để đưa các ad-hoc agent prompt trở thành building block chính thức của team."
     ],
-    "callToAction": "Hãy thử nghiệm xem việc thắt chặt ngân sách suy luận trong system prompt có làm giảm độ trễ phản hồi của agent trong CI hay không."
+    "callToAction": null
    },
    "diagram": {
-    "title": "Tinh chỉnh Policy GRPO",
-    "caption": "Cân bằng giữa độ chính xác phân tích và hình phạt thinking token",
+    "title": "Kiến trúc Reuse",
+    "caption": "Từ ad-hoc script đến danh mục được quản lý",
     "rows": [
      [
       {
-       "label": "Đường đi Ứng viên",
-       "sub": "Nhiều Rollout",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Phần thưởng Thực thi",
-       "sub": "Độ chính xác SQL",
-       "tone": "emerald"
+       "label": "Engineer / Agent",
+       "sub": "Tạo prompt/pipeline",
+       "tone": "amber"
       },
       {
-       "label": "Hình phạt Độ dài",
-       "sub": "Chi phí Token",
-       "tone": "amber"
+       "label": "Reuse Layer",
+       "sub": "Làm giàu & lập danh mục",
+       "tone": "blue"
+      },
+      {
+       "label": "Team Registry",
+       "sub": "Có thể tìm kiếm theo intent",
+       "tone": "emerald"
       }
+     ]
+    ]
+   },
+   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+   "sourceName": "aws.amazon.com"
+  },
+  {
+   "id": "rl-gemma-bigquery",
+   "tag": "perf",
+   "difficulty": "advanced",
+   "readMinutes": 3,
+   "title": "Suy nghĩ Ít hơn, Trả lời Nhanh hơn: RL Fine-Tuning cho Analytics",
+   "tldr": "Bằng cách sử dụng end-to-end reinforcement learning với Group Relative Policy Optimization, các team đã fine-tune Gemma 4 cho conversational analytics. Cách tiếp cận này đạt mức giảm 44% thinking token và cải thiện thời gian phản hồi multi-turn.",
+   "whyItMatters": "Các reasoning model không bị giới hạn thường lãng phí tài nguyên tính toán và thời gian cho các đoạn độc thoại nội bộ dư thừa trước khi trả về các câu lệnh SQL đơn giản.",
+   "whyItMattersByRole": {
+    "backend": "Giảm chi phí inference và cắt giảm thời gian timeout của client request đối với các giao diện chat cơ sở dữ liệu.",
+    "fullstack": "Cải thiện đáng kể độ mượt của chat UI bằng cách giảm time-to-first-token trong các vòng lặp analytics multi-turn."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "code",
+     "language": "python",
+     "fileName": "train_grpo.py",
+     "code": "from tunix.rl import GRPOTrainer, RewardConfig\n\nconfig = RewardConfig(\n    model_name=\"gemma-4-31b\",\n    kl_penalty_coef=0.02,\n    thinking_token_penalty_weight=0.15,\n    execution_accuracy_reward=1.0\n)\n\ntrainer = GRPOTrainer(config=config)\ntrainer.fit(dataset_path=\"gs://analytics-finetune/bigquery_sql.jsonl\")",
+     "instructions": "Cấu hình trọng số phần thưởng Group Relative Policy Optimization để phạt các trường hợp sử dụng quá nhiều thinking token."
+    },
+    {
+     "type": "quiz",
+     "question": "Lợi ích chính của việc áp dụng GRPO fine-tuning cho các analytics LLM là gì?",
+     "options": [
+      "Nó cho phép model thực thi câu lệnh SQL trực tiếp trên production database mà không cần phân quyền.",
+      "Nó giảm thiểu các thinking token không cần thiết và độ trễ multi-turn trong khi vẫn duy trì độ chính xác khi thực thi.",
+      "Nó tự động chuyển đổi các cơ sở dữ liệu quan hệ thành vector embedding.",
+      "Nó loại bỏ nhu cầu sử dụng bất kỳ phần cứng tăng tốc nền tảng nào như TPU."
      ],
+     "correctIndex": 1,
+     "explanation": "GRPO fine-tuning tối ưu hóa sự cân bằng giữa độ sâu reasoning và độ trễ, cắt giảm lượng tính toán lãng phí cho các bước suy luận tầm thường."
+    }
+   ],
+   "share": {
+    "headline": "Cắt giảm Độ trễ Suy luận AI với RL Fine-Tuning",
+    "tldr": "Sử dụng Group Relative Policy Optimization để phạt các reasoning token dư thừa và tăng tốc cơ sở dữ liệu conversational analytics.",
+    "teamUses": [
+     "Đánh giá xem các model text-to-SQL nội bộ của chúng ta có đang gặp vấn đề về overhead suy luận quá mức hay không.",
+     "Kiểm thử các cấu hình training GRPO trên các database schema theo domain cụ thể."
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "Tối ưu hóa GRPO",
+    "caption": "Cân bằng giữa độ chính xác và độ trễ",
+    "rows": [
      [
       {
-       "label": "Policy Đã Tối ưu hóa",
-       "sub": "-44% Thinking Token",
-       "tone": "violet"
+       "label": "Raw LLM",
+       "sub": "Thinking overhead cao",
+       "tone": "amber"
+      },
+      {
+       "label": "GRPO Training",
+       "sub": "Phạt token dư thừa",
+       "tone": "blue"
+      },
+      {
+       "label": "Optimized Model",
+       "sub": "Ít hơn 44% thinking token",
+       "tone": "emerald"
       }
      ]
     ]
    },
    "sourceUrl": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+   "sourceName": "developers.googleblog.com"
+  },
+  {
+   "id": "disaggregated-serving-moe",
+   "tag": "perf",
+   "difficulty": "advanced",
+   "readMinutes": 4,
+   "title": "Disaggregated Serving cho các Model Hybrid Mixture-of-Experts",
+   "tldr": "Việc phục vụ các model hybrid Mixture-of-Experts lớn trên TPU có thể đạt tới 45 nghìn token mỗi giây trên mỗi chip. Các cấu trúc phân tách prefill và decode (disaggregated prefill and decode topologies) vượt trội hơn các thiết lập đặt chung (colocated) truyền thống tới 62% về throughput.",
+   "whyItMatters": "Các pha prefill và decode đặt chung tạo ra sự tranh chấp băng thông bộ nhớ (memory bandwidth contention) gây nghẽn cổ chai cho các ứng dụng enterprise AI có độ concurrency cao.",
+   "whyItMattersByRole": {
+    "backend": "Tối ưu hóa các heuristic của TPU runtime kernel và XLA fusion cho hạ tầng model serving có throughput cao.",
+    "staff": "Định hướng các quyết định kích thước phần cứng và các chỉ số hiệu quả chi phí trên mỗi token cho việc triển khai tự host LLM."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "cli",
+     "language": "bash",
+     "fileName": "terminal",
+     "code": "python -m sglang.launch_server \\\n  --model-path google/glm-5.3-flash \\\n  --tp-size 8 \\\n  --enable-disaggregated-serving \\\n  --node-type prefill \\\n  --port 30000",
+     "instructions": "Khởi chạy một SGLang server được cấu hình với các instance prefill và decode được phân tách."
+    },
+    {
+     "type": "quiz",
+     "question": "Tại sao disaggregated serving (tách rời prefill và decode) lại cải thiện throughput của MoE model?",
+     "options": [
+      "Nó loại bỏ hoàn toàn các network switch bằng cách chạy model trên một CPU core duy nhất.",
+      "Nó ngăn chặn sự tranh chấp băng thông bộ nhớ giữa các thao tác prefill nặng về tính toán và các bước decode bị giới hạn bộ nhớ.",
+      "Nó nén các model weight thành số nguyên 2-bit mà không làm suy giảm độ perplexity.",
+      "Nó ép các client phải cache toàn bộ prompt cục bộ trên trình duyệt của họ."
+     ],
+     "correctIndex": 1,
+     "explanation": "Prefill và decode có cấu hình hoạt động hoàn toàn khác nhau; việc tách rời chúng giúp tránh tranh chấp tài nguyên trên phần cứng accelerator."
+    }
+   ],
+   "share": {
+    "headline": "Mở rộng Throughput LLM với Disaggregated Serving",
+    "tldr": "Tách rời các giai đoạn prefill và decode trên hạ tầng TPU để tăng throughput inference lên tới 62%.",
+    "teamUses": [
+     "Phân tích các cluster inference tự host hiện tại của chúng ta để tìm điểm nghẽn tranh chấp prefill-decode.",
+     "Kiểm thử các cấu hình SGLang disaggregated serving cho các endpoint tạo code nội bộ."
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "TPU Phân tách",
+    "caption": "Tách rời giai đoạn prefill và decode",
+    "rows": [
+     [
+      {
+       "label": "Client Requests",
+       "sub": "Prompt đến",
+       "tone": "neutral"
+      },
+      {
+       "label": "Prefill Nodes",
+       "sub": "Pha nặng tính toán",
+       "tone": "violet"
+      },
+      {
+       "label": "Decode Nodes",
+       "sub": "Quá trình tạo bị giới hạn bộ nhớ",
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
    "sourceName": "developers.googleblog.com"
   }
  ]

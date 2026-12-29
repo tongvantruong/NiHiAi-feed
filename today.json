@@ -1,63 +1,58 @@
 {
- "id": "briefing-2026-12-29",
- "date": "2026-12-29T00:00:00.000",
- "headline": "Identity-Aware MCP, FastAPI Native Tools, and Bedrock Agents",
+ "id": "briefing-2026-12-30",
+ "date": "2026-12-30T00:00:00.000",
+ "headline": "Identity-Aware MCP Gateways, Reuse Layers, and RL Fine-Tuning",
  "audioUri": "today.mp3",
- "durationMs": 159912,
+ "durationMs": 122424,
  "keyTakeaways": [
-  "WEX established an Okta-authenticated MCP Gateway pattern to provide deterministic audit trails for both human and agent actions.",
-  "FastAPI now natively exposes Model Context Protocol endpoints via FastMCP integration for effortless tool serving.",
-  "Amazon Bedrock Managed Agents now supports running stateful OpenAI Codex agent loops on customer-controlled tool infrastructure."
+  "Identity-aware Model Context Protocol gateways let enterprises secure agent tool access with single sign-on attribution.",
+  "A reuse layer prevents AI engineering drift by cataloging validated prompts and pipelines when builders rotate off.",
+  "Reinforcement learning fine-tuning reduces model thinking tokens and multi-turn latency for database analytics."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Intro",
-   "text": "Welcome to NiHi A.I., your daily technical briefing for senior engineers shipping with Claude Code, Cursor, and multi-agent systems. Today, we break down production identity patterns for the Model Context Protocol, native tool endpoints in FastAPI, managed agent loops, and how reinforcement learning is cutting inference latency."
+   "text": "Welcome to NiHi A.I., your daily briefing for senior software engineers building with Claude Code, Cursor, and multi-agent workflows. Today we cover three critical architectural advances in enterprise AI engineering."
   },
   {
-   "startMs": 20088,
-   "title": "WEX Identity-Aware MCP Gateway",
-   "text": "First, enterprise agent security reached a milestone with WEX and Amazon Bedrock AgentCore. They built a shared, identity-aware M C P gateway fronted by Okta. Instead of granting shared API tokens to agents, each model invocation inherits the verified identity of the initiating engineer. Every query across Jira, Splunk, and internal code hosts remains fully attributable to a named user. For teams managing autonomous coding tools, this eliminates shadow service accounts and simplifies audit compliance."
+   "startMs": 13152,
+   "title": "identity-aware-mcp-gateway",
+   "text": "First, securing agent tool access. As coding agents run unattended across enterprise systems, relying on shared API tokens creates massive audit gaps. Recent enterprise architectures using Amazon Bedrock AgentCore establish shared, identity-aware Model Context Protocol gateways. Every action taken by a human or an autonomous agent is authenticated through Okta and attributed to a named identity, ensuring strict compliance across tools like Jira and GitHub."
   },
   {
-   "startMs": 53616,
-   "title": "FastAPI Native MCP Support",
-   "text": "Next, FastAPI officially added native M C P support powered by FastMCP. You can now expose your existing backend microservices directly as LLM tools without maintaining a separate adapter service. A standard decorator turns an asynchronous endpoint into an M C P tool definition that agents in Cursor or Claude Code can call natively over standard input-output or Server-Sent Events."
+   "startMs": 43008,
+   "title": "ai-reuse-layer",
+   "text": "Second, combating institutional drift. When forward-deployed artificial intelligence engineers rotate off a project, the custom prompts, review workflows, and pipelines they tuned often leave with them. Implementing a reuse layer creates a governed catalog that ingests, enriches, and surfaces validated building blocks by intent, allowing both engineers and coding agents to reliably discover and reuse existing solutions."
   },
   {
-   "startMs": 79704,
-   "title": "Amazon Bedrock Managed Agents for OpenAI",
-   "text": "Third, Amazon Bedrock rolled out Managed Agents for OpenAI in preview. This service hosts OpenAI Codex agent loops directly inside Bedrock, handling state persistence and multi-turn execution while routing tool execution to your own compute. This architectural pattern decouples the agent runtime and conversation memory from tool execution sandboxes, keeping sensitive execution logic strictly within your virtual private cloud."
+   "startMs": 68496,
+   "title": "rl-gemma-bigquery",
+   "text": "Third, optimizing inference speed for analytics. By applying end-to-end reinforcement learning with Group Relative Policy Optimization to Gemma 4, teams achieved a forty-four percent reduction in mean thinking tokens and a twenty-six percent drop in multi-turn latency for conversational database queries, drastically improving responsiveness without sacrificing execution accuracy."
   },
   {
-   "startMs": 106920,
-   "title": "RL Fine-Tuning Gemma for Latency",
-   "text": "Finally, Google DeepMind published results on fine-tuning Gemma 4 using Group Relative Policy Optimization on Cloud TPU v6e. By optimizing specifically for reasoning efficiency in BigQuery conversational analytics, the team achieved a 44 percent reduction in thinking tokens and cut multi-turn latency by 26 percent while boosting query execution accuracy. The takeaway: reinforcement learning fine-tuning can actively prune excessive chain-of-thought loops without losing analytical precision."
-  },
-  {
-   "startMs": 137952,
+   "startMs": 91728,
    "title": "Takeaways",
-   "text": "To wrap up: Enforce user identity down to your M C P servers, consider FastAPI for rapid tool prototyping, decouple your agent loops from tool runners, and look to targeted policy optimization when agentic reasoning gets too expensive."
+   "text": "Here are your key takeaways for today. First, adopt identity-aware Model Context Protocol gateways to maintain strict audit trails for autonomous agents. Second, build a governed reuse layer to capture prompts and pipelines before engineers rotate off your team. Third, leverage reinforcement learning fine-tuning to cut thinking token overhead on domain-specific queries."
   },
   {
-   "startMs": 153000,
+   "startMs": 113904,
    "title": "Outro",
-   "text": "That is today's technical rundown from NiHi A.I. Check your configuration snippets, stay curious, and keep building."
+   "text": "That is all for today's NiHi A.I. briefing. Keep your tools secure, your pipelines reusable, and your agents well-governed. See you tomorrow."
   }
  ],
  "items": [
   {
-   "id": "wex-identity-aware-mcp-gateway",
+   "id": "identity-aware-mcp-gateway",
    "tag": "mcp",
-   "difficulty": "intermediate",
+   "difficulty": "advanced",
    "readMinutes": 4,
-   "title": "Identity-Aware MCP Gateway: Enforcing Attribution on Agent Actions",
-   "tldr": "WEX designed an Okta-authenticated Model Context Protocol gateway using Bedrock AgentCore serving thousands of engineers and autonomous agents. The design maps user tokens down to enterprise backend tools like GitHub and Splunk, guaranteeing deterministic attribution across automated calls.",
-   "whyItMatters": "Eliminates high-privilege shared service keys in developer tooling by tying every agent-invoked tool directly to the developer's verified identity.",
+   "title": "Building a Shared, Identity-Aware MCP Gateway for People and Agents",
+   "tldr": "Enterprise coding agents require secure, headless access to internal systems without sacrificing auditability. By combining Amazon Bedrock AgentCore with Okta authentication, teams can route Model Context Protocol traffic through a single identity-aware gateway.",
+   "whyItMatters": "Unattended agents using static API keys violate least-privilege security models and make incident forensics nearly impossible.",
    "whyItMattersByRole": {
-    "backend": "Provides a clean token-passing blueprint across MCP tool endpoints using standard OAuth Bearer flows.",
-    "staff": "Establishes a compliance boundary where automated coding tools satisfy enterprise SOC2 access review requirements."
+    "backend": "Enforces OAuth 2.0 client credentials grant and token exchange across internal service boundaries.",
+    "staff": "Provides mandatory compliance guardrails and per-action attribution for autonomous development workflows."
    },
    "sandbox": [
     {
@@ -65,58 +60,49 @@
      "kind": "mcpConfig",
      "language": "json",
      "fileName": ".mcp.json",
-     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"url\": \"https://mcp.internal.net/v1\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${OKTA_ID_TOKEN}\",\n        \"X-Agent-Client\": \"claude-code\"\n      }\n    }\n  }\n}",
-     "instructions": "Configure an identity-aware remote MCP proxy inside your project configuration."
+     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@aws/bedrock-agentcore-mcp-proxy\"],\n      \"env\": {\n        \"AGENTCORE_GATEWAY_URL\": \"https://mcp.internal.company.com/v1\",\n        \"AUTH_PROVIDER\": \"okta\"\n      }\n    }\n  }\n}",
+     "instructions": "Configure your MCP client to route through a secure gateway endpoint."
     },
     {
      "type": "quiz",
-     "question": "What is the primary security advantage of an identity-aware MCP gateway over static agent API keys?",
+     "question": "What is the primary security advantage of routing Model Context Protocol servers through an identity-aware gateway like Bedrock AgentCore?",
      "options": [
-      "It automatically optimizes LLM token context usage.",
-      "It maps every read and write action back to a specific authenticated human operator.",
-      "It allows the model to bypass role-based access control.",
-      "It speeds up tool execution via client-side caching."
+      "It speeds up JSON-RPC serialization over WebSockets.",
+      "It maps every tool execution back to a specific human or short-lived machine identity via OAuth.",
+      "It completely eliminates the need for network firewalls inside the VPC.",
+      "It allows models to bypass prompt injection filters safely."
      ],
      "correctIndex": 1,
-     "explanation": "Identity propagation ensures that model actions inherit the permissions and audit trail of the human invoking the workflow, rather than running as an unmonitored god-mode service account."
+     "explanation": "An identity-aware gateway ensures every tool call made by an automated agent is tied to a verifiable session and principal, preventing anonymous or un-audited access."
     }
    ],
    "share": {
-    "headline": "Stop using shared API keys for local coding agents",
-    "tldr": "WEX deployed an identity-aware MCP proxy that forwards Okta tokens directly through agent calls.",
+    "headline": "Secure Your Coding Agents with Identity-Aware MCP Gateways",
+    "tldr": "Route Model Context Protocol tool calls through an OAuth-authenticated gateway to ensure every agent action is audited.",
     "teamUses": [
-     "Audit agent-generated commits and queries using developer Okta identity.",
-     "Prevent agents from accessing production Splunk or Jira projects outside the engineer's security perimeter."
+     "Audit all Claude Code and Cursor tool invocations against our internal Okta directory.",
+     "Replace static service account tokens with short-lived, revocable machine identities."
     ],
-    "callToAction": "I can draft an MCP auth wrapper for our internal tooling if anyone wants to test it."
+    "callToAction": "Want to spike an MCP proxy implementation together this sprint? Let me know."
    },
    "diagram": {
-    "title": "MCP Identity Gateway",
-    "caption": "Bearer token propagation through AgentCore to internal APIs",
+    "title": "MCP Gateway Flow",
+    "caption": "Identity propagation through AgentCore",
     "rows": [
      [
       {
-       "label": "Engineer / Agent",
+       "label": "Coding Agent",
        "sub": "Claude Code / Cursor",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Okta Auth Layer",
-       "sub": "JWT Validation",
-       "tone": "amber"
+       "tone": "violet"
       },
       {
-       "label": "Bedrock AgentCore",
-       "sub": "MCP Gateway",
+       "label": "MCP Gateway",
+       "sub": "AgentCore + Okta",
        "tone": "blue"
-      }
-     ],
-     [
+      },
       {
-       "label": "Enterprise APIs",
-       "sub": "Jira / Splunk / Git",
+       "label": "Enterprise Tools",
+       "sub": "Jira / GitHub / Splunk",
        "tone": "emerald"
       }
      ]
@@ -126,172 +112,16 @@
    "sourceName": "aws.amazon.com"
   },
   {
-   "id": "fastapi-native-mcp-support",
-   "tag": "mcp",
-   "difficulty": "beginner",
-   "readMinutes": 3,
-   "title": "FastAPI Launches Native Model Context Protocol Integration",
-   "tldr": "FastAPI now natively supports building MCP servers via FastMCP integration. Developers can define agent-ready tool endpoints alongside standard HTTP routes using familiar type hints and Pydantic validation.",
-   "whyItMatters": "Drastically reduces the friction of exposing internal backend code to LLM agents by unifying API contracts and MCP tools under one framework.",
-   "whyItMattersByRole": {
-    "backend": "Eliminates boilerplate when converting existing REST business logic into agentic tool calls.",
-    "fullstack": "Allows team APIs to be immediately consumable by both frontend clients and agent extensions."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "code",
-     "language": "python",
-     "fileName": "server.py",
-     "code": "from fastapi import FastAPI\nfrom fastmcp import FastMCP\n\napp = FastAPI()\nmcp = FastMCP(name=\"MetricServer\")\n\n@mcp.tool()\ndef fetch_service_health(service_name: str) -> dict:\n    \"\"\"Query the health status of a deployed microservice.\"\"\"\n    return {\"service\": service_name, \"status\": \"healthy\", \"latency_ms\": 18}\n\n# Mount or bind MCP server transport\nif __name__ == \"__main__\":\n    mcp.run(transport=\"stdio\")",
-     "instructions": "Paste this snippet into a FastAPI project to serve an MCP tool alongside HTTP routes."
-    },
-    {
-     "type": "quiz",
-     "question": "How does FastAPI with FastMCP generate input schemas for MCP tools?",
-     "options": [
-      "Developers must write manual JSON Schema files for every tool.",
-      "It parses docstrings using regex at runtime.",
-      "It inspects Python type hints and Pydantic parameter definitions automatically.",
-      "Tools cannot accept structured arguments."
-     ],
-     "correctIndex": 2,
-     "explanation": "FastMCP leverages Python type annotations and Pydantic to automatically generate standardized tool parameter schemas compliant with the MCP specification."
-    }
-   ],
-   "share": {
-    "headline": "FastAPI added native MCP tool support",
-    "tldr": "We can now turn our internal Python microservices into direct agent tools using simple decorators.",
-    "teamUses": [
-     "Expose internal database inspection functions to Cursor and Claude Code without bespoke wrappers.",
-     "Standardize tool schemas using our existing Pydantic validation models."
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "FastAPI MCP Unification",
-    "caption": "Single codebase serving both REST clients and MCP agent harnesses",
-    "rows": [
-     [
-      {
-       "label": "FastAPI Service",
-       "sub": "Pydantic Schemas",
-       "tone": "emerald"
-      }
-     ],
-     [
-      {
-       "label": "HTTP Routes",
-       "sub": "Web / Mobile API",
-       "tone": "neutral"
-      },
-      {
-       "label": "MCP Endpoints",
-       "sub": "stdio / SSE Transports",
-       "tone": "violet"
-      }
-     ],
-     [
-      {
-       "label": "Cursor & Claude",
-       "sub": "Interactive Agents",
-       "tone": "blue"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://fastapi.tiangolo.com/tutorial/mcp/",
-   "sourceName": "fastapi.tiangolo.com"
-  },
-  {
-   "id": "bedrock-managed-agents-openai",
+   "id": "ai-reuse-layer",
    "tag": "agentic",
-   "difficulty": "advanced",
-   "readMinutes": 5,
-   "title": "Amazon Bedrock Managed Agents for OpenAI: Decoupled Agent Loops",
-   "tldr": "Amazon Bedrock released Managed Agents for OpenAI in preview, executing stateful multi-turn Codex loops while delegating tool compute to user infrastructure. This separation preserves long-running session state inside Bedrock without exposing execution host access to the model provider.",
-   "whyItMatters": "Enables engineering teams to run complex multi-step reasoning workflows with OpenAI models while hosting sensitive execution sandboxes inside their own VPC.",
-   "whyItMattersByRole": {
-    "backend": "Decouples agent session orchestration from tool runtime compute nodes.",
-    "staff": "Provides a clean security boundary between managed LLM agent loops and internal cluster infrastructure."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "cli",
-     "language": "bash",
-     "fileName": "terminal",
-     "code": "aws bedrock-agentcore create-agent \\\n  --agent-name \"CodexManagedAgent\" \\\n  --foundation-model \"openai.codex\" \\\n  --region us-east-1",
-     "instructions": "Initialize a Bedrock managed agent session using the AWS CLI."
-    },
-    {
-     "type": "quiz",
-     "question": "What is the key architecture benefit of decoupling agent session state from tool execution?",
-     "options": [
-      "It lowers GPU memory consumption to zero during prefill.",
-      "Tool execution sandboxes run on your private network without model providers gaining local access.",
-      "It eliminates the need for tool schemas.",
-      "It replaces the LLM reasoning loop with a finite state machine."
-     ],
-     "correctIndex": 1,
-     "explanation": "Decoupling ensures the agent logic and memory reside in a managed control plane while code execution remains strictly within developer-controlled compute boundaries."
-    }
-   ],
-   "share": {
-    "headline": "Bedrock Managed Agents now supports OpenAI Codex loops",
-    "tldr": "Run managed OpenAI reasoning sessions while retaining complete control over tool execution sandboxes.",
-    "teamUses": [
-     "Deploy autonomous code refactoring pipelines inside our own VPC.",
-     "Keep conversation state managed by Bedrock without leaking raw production tool credentials."
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Decoupled Agent Architecture",
-    "caption": "Separation of managed loop orchestration from customer tool compute",
-    "rows": [
-     [
-      {
-       "label": "Bedrock Runtime",
-       "sub": "Managed Codex Loop",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Session State",
-       "sub": "Multi-turn Memory",
-       "tone": "neutral"
-      },
-      {
-       "label": "Secure Boundary",
-       "sub": "VPC Gateway",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "Customer Compute",
-       "sub": "Tool Sandbox",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
-   "sourceName": "aws.amazon.com"
-  },
-  {
-   "id": "rl-thinking-token-reduction-gemma",
-   "tag": "perf",
    "difficulty": "intermediate",
-   "readMinutes": 4,
-   "title": "Pruning Thinking Tokens: RL Fine-Tuning with GRPO on TPUs",
-   "tldr": "Google used Group Relative Policy Optimization on Cloud TPU v6e to fine-tune Gemma 4 for BigQuery analytics, reducing thinking tokens by 44.4%. The resulting checkpoints dropped multi-turn latency by 26.4% while improving overall query execution accuracy.",
-   "whyItMatters": "Demonstrates that reasoning models can be penalized for excessive internal deliberation, significantly cutting user-facing latency and per-request inference spend.",
+   "readMinutes": 3,
+   "title": "The Reuse Layer: Preserving Institutional AI Knowledge",
+   "tldr": "When forward-deployed AI engineers rotate off a project, their custom prompts and pipelines often disappear. A reuse layer acts as a governed catalog that ingests and surfaces validated building blocks by intent.",
+   "whyItMatters": "Teams waste hundreds of hours re-prompting and re-inventing evaluation loops because early AI artifacts lack discoverability.",
    "whyItMattersByRole": {
-    "backend": "Reduces end-to-end API timeout risks during complex agentic SQL generation tasks.",
-    "staff": "Offers a direct cost-optimization vector for self-hosted or fine-tuned reasoning models."
+    "fullstack": "Ensures shared frontend generation patterns and UI validation scripts persist across team rotations.",
+    "staff": "Prevents prompt drift and establishes organizational standards for agentic task decomposition."
    },
    "sandbox": [
     {
@@ -299,64 +129,193 @@
      "kind": "claudeMd",
      "language": "markdown",
      "fileName": "CLAUDE.md",
-     "code": "# Reasoning Budget Constraints\n\nWhen generating BigQuery SQL and database queries:\n- Emit the final SQL query immediately with at most 2 sentences of prior analysis.\n- Avoid verbose chain-of-thought restatements of user requests.",
-     "instructions": "Add a reasoning constraint to CLAUDE.md to discourage unnecessary chain-of-thought overhead."
+     "code": "# Reuse Layer Policy\n\n- Before writing custom data extraction or migration scripts, check the registry at `https://registry.internal/ai-reuse`.\n- Reference existing validated prompt templates using their catalog UUID in your commit messages.",
+     "instructions": "Add a rule forcing agents to check the centralized reuse catalog before writing custom scripts."
     },
     {
      "type": "quiz",
-     "question": "What is the primary effect of applying Group Relative Policy Optimization (GRPO) to reasoning budgets?",
+     "question": "What problem does an AI 'Reuse Layer' directly solve?",
      "options": [
-      "It converts dense models into Mixture-of-Experts architectures.",
-      "It rewards policies that achieve correct answers with fewer intermediate reasoning tokens.",
-      "It removes tool-calling capabilities from the model checkpoint.",
-      "It forces all model outputs to be deterministic with temperature 0."
+      "Model weight hallucination during high-context reasoning tasks.",
+      "The loss of institutional knowledge when temporary AI engineers rotate off a team.",
+      "Excessive latency in vector database similarity lookups.",
+      "Token rate limiting caused by concurrent IDE plugins."
      ],
      "correctIndex": 1,
-     "explanation": "GRPO compares groups of candidate trajectories and penalizes redundant reasoning tokens while reinforcing paths that produce verified, correct outputs."
+     "explanation": "A reuse layer captures prompts, pipelines, and reviews so teams don't lose valuable engineering work when creators depart."
     }
    ],
    "share": {
-    "headline": "Cutting 44% of thinking tokens via RL tuning",
-    "tldr": "Google showed that fine-tuning with length penalties on reasoning paths slashed agent latency by 26% without hurting SQL accuracy.",
+    "headline": "Stop Rebuilding Prompts: Implement an AI Reuse Layer",
+    "tldr": "Catalog validated agent workflows and prompt templates so they persist after engineers rotate off projects.",
     "teamUses": [
-     "Tune internal query-generation prompts to prioritize concise reasoning paths.",
-     "Apply length and correctness reward pairs when fine-tuning self-hosted agent backends."
+     "Create a shared `.claude/reuse` folder indexed in our repository docs.",
+     "Establish review criteria for promoting ad-hoc agent prompts into official team building blocks."
     ],
-    "callToAction": "Let's test if tightening our system prompt reasoning budget reduces agent response lag in CI."
+    "callToAction": null
    },
    "diagram": {
-    "title": "GRPO Policy Tuning",
-    "caption": "Balancing analytical correctness with thinking token penalties",
+    "title": "Reuse Architecture",
+    "caption": "From ad-hoc scripts to governed catalog",
     "rows": [
      [
       {
-       "label": "Candidate Paths",
-       "sub": "Multiple Rollouts",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Execution Reward",
-       "sub": "SQL Correctness",
-       "tone": "emerald"
+       "label": "Engineer / Agent",
+       "sub": "Creates prompt/pipeline",
+       "tone": "amber"
       },
       {
-       "label": "Length Penalty",
-       "sub": "Token Cost",
-       "tone": "amber"
+       "label": "Reuse Layer",
+       "sub": "Enriches & catalogs",
+       "tone": "blue"
+      },
+      {
+       "label": "Team Registry",
+       "sub": "Searchable by intent",
+       "tone": "emerald"
       }
+     ]
+    ]
+   },
+   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+   "sourceName": "aws.amazon.com"
+  },
+  {
+   "id": "rl-gemma-bigquery",
+   "tag": "perf",
+   "difficulty": "advanced",
+   "readMinutes": 3,
+   "title": "Thinking Less, Answering Faster: RL Fine-Tuning for Analytics",
+   "tldr": "Using end-to-end reinforcement learning with Group Relative Policy Optimization, teams fine-tuned Gemma 4 for conversational analytics. This approach achieved a 44 percent reduction in thinking tokens and faster multi-turn response times.",
+   "whyItMatters": "Unconstrained reasoning models waste compute and time on redundant internal monologues before returning straightforward SQL queries.",
+   "whyItMattersByRole": {
+    "backend": "Lowers inference costs and cuts client-facing request timeouts for database chat interfaces.",
+    "fullstack": "Drastically improves chat UI snappiness by reducing time-to-first-token in multi-turn analytics loops."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "code",
+     "language": "python",
+     "fileName": "train_grpo.py",
+     "code": "from tunix.rl import GRPOTrainer, RewardConfig\n\nconfig = RewardConfig(\n    model_name=\"gemma-4-31b\",\n    kl_penalty_coef=0.02,\n    thinking_token_penalty_weight=0.15,\n    execution_accuracy_reward=1.0\n)\n\ntrainer = GRPOTrainer(config=config)\ntrainer.fit(dataset_path=\"gs://analytics-finetune/bigquery_sql.jsonl\")",
+     "instructions": "Configure Group Relative Policy Optimization reward weights to penalize excessive thinking tokens."
+    },
+    {
+     "type": "quiz",
+     "question": "What is the primary benefit of applying GRPO fine-tuning to analytics LLMs?",
+     "options": [
+      "It allows the model to execute SQL queries directly against production databases without permissions.",
+      "It reduces unnecessary thinking tokens and multi-turn latency while maintaining execution accuracy.",
+      "It converts relational databases into vector embeddings automatically.",
+      "It eliminates the need for any underlying hardware accelerators like TPUs."
      ],
+     "correctIndex": 1,
+     "explanation": "GRPO fine-tuning optimizes the balance between reasoning depth and latency, cutting down wasted compute on trivial reasoning steps."
+    }
+   ],
+   "share": {
+    "headline": "Cut AI Thinking Latency with RL Fine-Tuning",
+    "tldr": "Use Group Relative Policy Optimization to penalize redundant reasoning tokens and speed up database conversational analytics.",
+    "teamUses": [
+     "Evaluate whether our internal text-to-SQL models suffer from excessive thinking overhead.",
+     "Test GRPO training configurations on domain-specific database schemas."
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "GRPO Optimization",
+    "caption": "Balancing accuracy and latency",
+    "rows": [
      [
       {
-       "label": "Optimized Policy",
-       "sub": "-44% Thinking Tokens",
-       "tone": "violet"
+       "label": "Raw LLM",
+       "sub": "High thinking overhead",
+       "tone": "amber"
+      },
+      {
+       "label": "GRPO Training",
+       "sub": "Penalize redundant tokens",
+       "tone": "blue"
+      },
+      {
+       "label": "Optimized Model",
+       "sub": "44% fewer thinking tokens",
+       "tone": "emerald"
       }
      ]
     ]
    },
    "sourceUrl": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+   "sourceName": "developers.googleblog.com"
+  },
+  {
+   "id": "disaggregated-serving-moe",
+   "tag": "perf",
+   "difficulty": "advanced",
+   "readMinutes": 4,
+   "title": "Disaggregated Serving for Hybrid Mixture-of-Experts Models",
+   "tldr": "Serving large hybrid Mixture-of-Experts models on TPUs can achieve up to 45k tokens per second per chip. Disaggregating prefill and decode topologies outperforms traditional colocated setups by up to 62 percent in throughput.",
+   "whyItMatters": "Colocated prefill and decode phases create memory bandwidth contention that bottlenecks high-concurrency enterprise AI applications.",
+   "whyItMattersByRole": {
+    "backend": "Optimizes TPU runtime kernel heuristics and XLA fusions for high-throughput model serving infrastructure.",
+    "staff": "Guides hardware sizing decisions and cost-per-token efficiency metrics for self-hosted LLM deployments."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "cli",
+     "language": "bash",
+     "fileName": "terminal",
+     "code": "python -m sglang.launch_server \\\n  --model-path google/glm-5.3-flash \\\n  --tp-size 8 \\\n  --enable-disaggregated-serving \\\n  --node-type prefill \\\n  --port 30000",
+     "instructions": "Launch an SGLang server configured with disaggregated prefill and decode instances."
+    },
+    {
+     "type": "quiz",
+     "question": "Why does disaggregated serving (separating prefill and decode) improve MoE model throughput?",
+     "options": [
+      "It eliminates network switches entirely by running models on a single CPU core.",
+      "It prevents memory bandwidth contention between compute-heavy prefill operations and memory-bound decode steps.",
+      "It compresses model weights into 2-bit integers without any loss in perplexity.",
+      "It forces clients to cache all prompts locally on their browsers."
+     ],
+     "correctIndex": 1,
+     "explanation": "Prefill and decode have fundamentally different operational profiles; separating them avoids resource contention on the accelerator hardware."
+    }
+   ],
+   "share": {
+    "headline": "Scale LLM Throughput with Disaggregated Serving",
+    "tldr": "Separate prefill and decode stages on TPU infrastructure to boost inference throughput by up to 62 percent.",
+    "teamUses": [
+     "Analyze our current self-hosted inference clusters for prefill-decode bottleneck contention.",
+     "Test SGLang disaggregated serving configurations for internal code-generation endpoints."
+    ],
+    "callToAction": null
+   },
+   "diagram": {
+    "title": "Disaggregated TPU",
+    "caption": "Separating prefill and decode stages",
+    "rows": [
+     [
+      {
+       "label": "Client Requests",
+       "sub": "Incoming prompts",
+       "tone": "neutral"
+      },
+      {
+       "label": "Prefill Nodes",
+       "sub": "Compute-heavy phase",
+       "tone": "violet"
+      },
+      {
+       "label": "Decode Nodes",
+       "sub": "Memory-bound generation",
+       "tone": "emerald"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
    "sourceName": "developers.googleblog.com"
   }
  ]
