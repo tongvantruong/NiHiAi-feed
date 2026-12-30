@@ -1,58 +1,63 @@
 {
- "id": "briefing-2026-12-30",
- "date": "2026-12-30T00:00:00.000",
- "headline": "Identity-Aware MCP Gateways, Reuse Layers, and RL Fine-Tuning",
+ "id": "briefing-2026-12-31",
+ "date": "2026-12-31T00:00:00.000",
+ "headline": "Enterprise Remote MCP, Bedrock AgentCore, MoE Serving, and GRPO RL",
  "audioUri": "today.mp3",
- "durationMs": 122424,
+ "durationMs": 181944,
  "keyTakeaways": [
-  "Identity-aware Model Context Protocol gateways let enterprises secure agent tool access with single sign-on attribution.",
-  "A reuse layer prevents AI engineering drift by cataloging validated prompts and pipelines when builders rotate off.",
-  "Reinforcement learning fine-tuning reduces model thinking tokens and multi-turn latency for database analytics."
+  "Standardize enterprise agent integrations using remote Model Context Protocol servers behind unified identity and semantic routing layers.",
+  "Decouple prefill and decode clusters in hybrid mixture of experts serving to eliminate compute underutilization and boost token throughput.",
+  "Apply Group Relative Policy Optimization to penalize superfluous reasoning tokens and slash analytical conversational latency by double digits."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Intro",
-   "text": "Welcome to NiHi A.I., your daily briefing for senior software engineers building with Claude Code, Cursor, and multi-agent workflows. Today we cover three critical architectural advances in enterprise AI engineering."
+   "text": "Welcome to NiHi A.I., your daily technical briefing for senior engineers building with Claude Code, Cursor, and autonomous agent workflows. Today, we break down Google's enterprise remote Model Context Protocol deployment, Amazon Bedrock AgentCore running production M C P servers for logistics, disaggregated serving architectures for hybrid Mixture of Experts models on custom silicon, and reinforcement learning strategies that slash thinking tokens in analytical queries."
   },
   {
-   "startMs": 13152,
-   "title": "identity-aware-mcp-gateway",
-   "text": "First, securing agent tool access. As coding agents run unattended across enterprise systems, relying on shared API tokens creates massive audit gaps. Recent enterprise architectures using Amazon Bedrock AgentCore establish shared, identity-aware Model Context Protocol gateways. Every action taken by a human or an autonomous agent is authenticated through Okta and attributed to a named identity, ensuring strict compliance across tools like Jira and GitHub."
+   "startMs": 29184,
+   "title": "Google Enterprise Remote MCP",
+   "text": "Google published architecture details on scaling their data center supply chain A I platform using their Agent Development Kit and remote M C P. Instead of wiring dozens of point-to-point database connectors, they exposed Spanner and BigQuery through remote M C P endpoints fronted by a single Identity and Access Management boundary and a concept-first semantic router. This decouples database schemas from agent tools, letting both operations staff and I D E coding agents query live inventory safely through verified contracts."
   },
   {
-   "startMs": 43008,
-   "title": "ai-reuse-layer",
-   "text": "Second, combating institutional drift. When forward-deployed artificial intelligence engineers rotate off a project, the custom prompts, review workflows, and pipelines they tuned often leave with them. Implementing a reuse layer creates a governed catalog that ingests, enriches, and surfaces validated building blocks by intent, allowing both engineers and coding agents to reliably discover and reuse existing solutions."
+   "startMs": 62160,
+   "title": "Bedrock AgentCore Logistics MCP",
+   "text": "On AWS, logistics provider Senpex launched self-service dispatch agents using an M C P server hosted on Amazon Bedrock AgentCore. The implementation bridges real-time dispatch systems and dynamic reporting pipelines into standardized tools. Dispatchers retrieve shipment diagnostics in under sixty seconds, proving that standardizing tool definitions around M C P across multiple cloud vendors is now the dominant pattern for production agent integration."
   },
   {
-   "startMs": 68496,
-   "title": "rl-gemma-bigquery",
-   "text": "Third, optimizing inference speed for analytics. By applying end-to-end reinforcement learning with Group Relative Policy Optimization to Gemma 4, teams achieved a forty-four percent reduction in mean thinking tokens and a twenty-six percent drop in multi-turn latency for conversational database queries, drastically improving responsiveness without sacrificing execution accuracy."
+   "startMs": 90888,
+   "title": "Disaggregated MoE Serving",
+   "text": "In serving infrastructure, Google demonstrated disaggregated serving for G L M five point three Flash on Ironwood Tensor Processing Units using S G Lang. By separating memory-bound prefill nodes from compute-bound decode topologies and applying targeted X L A kernel fusions, the architecture hit forty-five thousand tokens per second per chip. This eliminates the head-of-line blocking common in colocated Mixture of Experts deployments, producing throughput gains up to sixty-two percent."
   },
   {
-   "startMs": 91728,
+   "startMs": 120528,
+   "title": "GRPO Thinking Token Pruning",
+   "text": "Finally, teams fine-tuning Gemma four for BigQuery conversational analytics demonstrated that more thinking is not always better. Using Group Relative Policy Optimization with Tunix, they applied reward penalties on redundant chain-of-thought tokens while scoring S Q L execution validity. The result was a forty-four percent drop in thinking token count and a twenty-six percent reduction in multi-turn latency alongside higher query accuracy."
+  },
+  {
+   "startMs": 147408,
    "title": "Takeaways",
-   "text": "Here are your key takeaways for today. First, adopt identity-aware Model Context Protocol gateways to maintain strict audit trails for autonomous agents. Second, build a governed reuse layer to capture prompts and pipelines before engineers rotate off your team. Third, leverage reinforcement learning fine-tuning to cut thinking token overhead on domain-specific queries."
+   "text": "Here are your key engineering takeaways. First, adopt remote M C P with centralized semantic routers rather than maintaining fragmented tool integrations across development environments. Second, disaggregate prefill and decode topologies when hosting large Mixture of Experts models to avoid stranding memory bandwidth. Third, use policy optimization rewards to prune runaway reasoning traces when deploying domain-specific agents."
   },
   {
-   "startMs": 113904,
+   "startMs": 174168,
    "title": "Outro",
-   "text": "That is all for today's NiHi A.I. briefing. Keep your tools secure, your pipelines reusable, and your agents well-governed. See you tomorrow."
+   "text": "That wraps up today's edition of NiHi A.I. Check your project configs, inspect your agent tool latency, and we will see you tomorrow."
   }
  ],
  "items": [
   {
-   "id": "identity-aware-mcp-gateway",
+   "id": "google-remote-mcp-supply-chain",
    "tag": "mcp",
    "difficulty": "advanced",
    "readMinutes": 4,
-   "title": "Building a Shared, Identity-Aware MCP Gateway for People and Agents",
-   "tldr": "Enterprise coding agents require secure, headless access to internal systems without sacrificing auditability. By combining Amazon Bedrock AgentCore with Okta authentication, teams can route Model Context Protocol traffic through a single identity-aware gateway.",
-   "whyItMatters": "Unattended agents using static API keys violate least-privilege security models and make incident forensics nearly impossible.",
+   "title": "Google Unifies Data Center Supply Chain with ADK and Remote MCP",
+   "tldr": "Google detailed its enterprise architecture combining the Agent Development Kit with remote Model Context Protocol servers over Spanner and BigQuery. The architecture routes queries through a concept-first semantic router and a single IAM perimeter to serve operations teams and IDE coding agents alike.",
+   "whyItMatters": "Eliminating point-to-point integrations in favor of remote MCP servers behind a semantic gateway allows engineering teams to grant Claude Code and Cursor safe, governed access to internal production datastores.",
    "whyItMattersByRole": {
-    "backend": "Enforces OAuth 2.0 client credentials grant and token exchange across internal service boundaries.",
-    "staff": "Provides mandatory compliance guardrails and per-action attribution for autonomous development workflows."
+    "backend": "Provides a reference blueprint for exposing Spanner and BigQuery securely through authenticated MCP JSON-RPC transports.",
+    "staff": "Establishes a unified governance framework separating tool definitions from database schemas across disparate enterprise systems."
    },
    "sandbox": [
     {
@@ -60,68 +65,241 @@
      "kind": "mcpConfig",
      "language": "json",
      "fileName": ".mcp.json",
-     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@aws/bedrock-agentcore-mcp-proxy\"],\n      \"env\": {\n        \"AGENTCORE_GATEWAY_URL\": \"https://mcp.internal.company.com/v1\",\n        \"AUTH_PROVIDER\": \"okta\"\n      }\n    }\n  }\n}",
-     "instructions": "Configure your MCP client to route through a secure gateway endpoint."
+     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"url\": \"https://mcp-gateway.internal.corp/sse\",\n      \"transport\": \"sse\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${INTERNAL_IAM_TOKEN}\",\n        \"X-Agent-Domain\": \"supply-chain\"\n      }\n    }\n  }\n}",
+     "instructions": "Configure Claude Code or Cursor to connect to an enterprise remote MCP gateway via SSE transport with bearer token auth."
     },
     {
      "type": "quiz",
-     "question": "What is the primary security advantage of routing Model Context Protocol servers through an identity-aware gateway like Bedrock AgentCore?",
+     "question": "Why did Google place a concept-first semantic router ahead of remote MCP database servers?",
      "options": [
-      "It speeds up JSON-RPC serialization over WebSockets.",
-      "It maps every tool execution back to a specific human or short-lived machine identity via OAuth.",
-      "It completely eliminates the need for network firewalls inside the VPC.",
-      "It allows models to bypass prompt injection filters safely."
+      "To compress SQL query strings into GZIP format before transmission",
+      "To route user intent to relevant domain schemas and enforce IAM scopes prior to tool invocation",
+      "To run local inference on edge devices without hitting cloud GPUs",
+      "To replace JSON-RPC protocols with raw binary TCP streams"
      ],
      "correctIndex": 1,
-     "explanation": "An identity-aware gateway ensures every tool call made by an automated agent is tied to a verifiable session and principal, preventing anonymous or un-audited access."
+     "explanation": "A semantic router acts as a domain gateway, resolving high-level intent against cataloged schemas and enforcing IAM authorization boundaries before dispatching tool calls to underlying datastores."
     }
    ],
    "share": {
-    "headline": "Secure Your Coding Agents with Identity-Aware MCP Gateways",
-    "tldr": "Route Model Context Protocol tool calls through an OAuth-authenticated gateway to ensure every agent action is audited.",
+    "headline": "Enterprise Remote MCP Patterns from Google Data Center Engineering",
+    "tldr": "Google shows how to deploy remote MCP over enterprise databases with semantic routing and strict IAM boundaries.",
     "teamUses": [
-     "Audit all Claude Code and Cursor tool invocations against our internal Okta directory.",
-     "Replace static service account tokens with short-lived, revocable machine identities."
+     "Replace custom microservice API wrappers for coding agents with a single remote MCP proxy.",
+     "Expose internal read replicas to Claude Code securely using token-scoped SSE gateways."
     ],
-    "callToAction": "Want to spike an MCP proxy implementation together this sprint? Let me know."
+    "callToAction": "Let's spike a remote MCP proxy in front of our staging database to streamline developer context retrieval."
    },
    "diagram": {
-    "title": "MCP Gateway Flow",
-    "caption": "Identity propagation through AgentCore",
+    "title": "Remote MCP Architecture",
+    "caption": "Unified IAM boundary with semantic routing to remote MCP backends",
     "rows": [
      [
       {
-       "label": "Coding Agent",
+       "label": "IDE & Agents",
        "sub": "Claude Code / Cursor",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "Semantic Router",
+       "sub": "IAM & Intent Filter",
+       "tone": "amber"
+      }
+     ],
+     [
+      {
+       "label": "Remote MCP Host",
+       "sub": "ADK JSON-RPC Gateway",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "Spanner MCP",
+       "sub": "Transactional Data",
+       "tone": "emerald"
+      },
+      {
+       "label": "BigQuery MCP",
+       "sub": "Analytics Warehouse",
+       "tone": "violet"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+   "sourceName": "developers.googleblog.com"
+  },
+  {
+   "id": "bedrock-agentcore-logistics-mcp",
+   "tag": "agentic",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Senpex Deploys Logistics MCP Server on Amazon Bedrock AgentCore",
+   "tldr": "Senpex integrated its last-mile dispatch network with Amazon Bedrock AgentCore using a standardized Model Context Protocol server. The implementation enables operational staff to execute live logistics analysis and automated reporting via natural language in under sixty seconds.",
+   "whyItMatters": "This confirms production MCP adoption is expanding rapidly into mainstream cloud frameworks, validating MCP as the multi-cloud standard for decoupling agent logic from business APIs.",
+   "whyItMattersByRole": {
+    "backend": "Validates building MCP-compliant Python or TypeScript adapters that plug directly into managed agent platforms like Bedrock AgentCore.",
+    "fullstack": "Simplifies creating unified chat interfaces that dispatch against live telemetry and dispatch services via standardized tool calls."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "code",
+     "language": "python",
+     "fileName": "mcp_logistics_tool.py",
+     "code": "from mcp.server.fastmcp import FastMCP\n\nmcp = FastMCP(\"SenpexLogisticsGateway\")\n\n@mcp.tool()\ndef get_shipment_telemetry(tracking_id: str, include_route_history: bool = False) -> dict:\n    \"\"\"Query real-time shipment status, driver coordinates, and ETA estimates.\"\"\"\n    # In production, this proxies into the dispatch API\n    return {\n        \"tracking_id\": tracking_id,\n        \"status\": \"IN_TRANSIT\",\n        \"current_eta_minutes\": 14,\n        \"driver_assigned\": True\n    }\n\nif __name__ == \"__main__\":\n    mcp.run()",
+     "instructions": "Define an MCP tool schema compatible with Bedrock AgentCore for querying real-time delivery telemetry."
+    },
+    {
+     "type": "quiz",
+     "question": "What is the primary benefit of hosting an MCP server inside an agent orchestrator like Bedrock AgentCore?",
+     "options": [
+      "It forces the underlying LLM to only output C++ code",
+      "It standardizes tool definitions so the same service can power IDEs, web agents, and background workers",
+      "It converts all synchronous REST APIs into asynchronous Kafka topics automatically",
+      "It removes the need for any authorization tokens or network egress controls"
+     ],
+     "correctIndex": 1,
+     "explanation": "MCP standardizes the tool contract via JSON-RPC, allowing the exact same backend service to be consumed interchangeably by hosted cloud agents, Claude Desktop, or developer IDEs."
+    }
+   ],
+   "share": {
+    "headline": "Production Logistics Agent Built on Bedrock AgentCore and MCP",
+    "tldr": "Senpex uses a standardized MCP server on Bedrock to run sub-minute operational dispatch analytics.",
+    "teamUses": [
+     "Wrap proprietary internal telemetry microservices in FastMCP for unified agent consumption.",
+     "Ensure internal tool contracts remain portable across AWS Bedrock, Anthropic, and local developer setups."
+    ],
+    "callToAction": "I can build a quick FastMCP wrapper around our staging order API to evaluate portability."
+   },
+   "diagram": {
+    "title": "Bedrock MCP Flow",
+    "caption": "AgentCore dispatching to specialized FastMCP server",
+    "rows": [
+     [
+      {
+       "label": "Dispatcher Chat",
+       "sub": "Operational Query",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "Bedrock AgentCore",
+       "sub": "Reasoning & Plan",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "Logistics MCP",
+       "sub": "FastMCP Protocol",
+       "tone": "emerald"
+      }
+     ],
+     [
+      {
+       "label": "Fleet API",
+       "sub": "Live Telemetry",
        "tone": "violet"
       },
       {
-       "label": "MCP Gateway",
-       "sub": "AgentCore + Okta",
-       "tone": "blue"
-      },
+       "label": "Driver DB",
+       "sub": "Performance Metrics",
+       "tone": "amber"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+   "sourceName": "aws.amazon.com"
+  },
+  {
+   "id": "disaggregated-moe-serving-tpu",
+   "tag": "perf",
+   "difficulty": "advanced",
+   "readMinutes": 5,
+   "title": "Disaggregated Serving for Hybrid MoE Models Reaches 45k tok/s/chip",
+   "tldr": "Google and the SGLang team published techniques for scaling hybrid Mixture of Experts models like GLM-5.3-Flash on Ironwood TPUs using SGLang-TorchTPU. By disaggregating prefill and decode stages with tailored XLA kernel fusions, throughput improved up to 62% over colocated serving.",
+   "whyItMatters": "MoE architectures suffer severe head-of-line blocking when prompt processing and token generation share identical hardware. Disaggregation unlocks massive throughput gains essential for high-concurrency agent workflows.",
+   "whyItMattersByRole": {
+    "backend": "Critical for teams self-hosting open-weight MoE models requiring sub-second time-to-first-token in agent loops.",
+    "staff": "Informs infrastructure provisioning strategies to decouple compute-heavy prefill capacity from memory-bandwidth-heavy decode clusters."
+   },
+   "sandbox": [
+    {
+     "type": "quiz",
+     "question": "Why does disaggregated serving (splitting prefill and decode) dramatically increase MoE serving efficiency?",
+     "options": [
+      "Prefill is compute-bound while decode is memory-bandwidth bound, so colocating them causes resource starvation and KV-cache thrashing",
+      "Mixture of Experts models cannot route tokens dynamically unless run on different machines",
+      "Decode tokens cannot be computed on TPUs without CPU emulation",
+      "Prefill operations require 32-bit floats while decode must strictly use 4-bit integers"
+     ],
+     "correctIndex": 0,
+     "explanation": "Prefill processes prompt tokens in parallel, saturating tensor cores (compute-bound), whereas decode processes one token per sequence iteratively, saturating memory bandwidth; disaggregation matches distinct hardware topologies to each phase."
+    }
+   ],
+   "share": {
+    "headline": "Disaggregated MoE Serving Architecture Yields +62% Throughput",
+    "tldr": "Google and SGLang achieve 45k tok/s/chip on Ironwood TPUs by separating prefill and decode clusters.",
+    "teamUses": [
+     "Audit internal inference clusters to evaluate whether separating prefill and decode pools reduces agent queueing delays.",
+     "Adopt kernel fusion strategies in XLA / vLLM configs when serving hybrid sparse-dense architectures."
+    ],
+    "callToAction": "Let's review our self-hosted inference latency percentiles to see if TTFT is bottlenecked by colocated decodes."
+   },
+   "diagram": {
+    "title": "Disaggregated MoE",
+    "caption": "Prefill and decode separation eliminates hardware bottlenecks",
+    "rows": [
+     [
       {
-       "label": "Enterprise Tools",
-       "sub": "Jira / GitHub / Splunk",
+       "label": "Client Agent",
+       "sub": "Concurrent Requests",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "Prefill Cluster",
+       "sub": "Compute Bound (XLA)",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "KV Transfer",
+       "sub": "High-Speed Interconnect",
+       "tone": "amber"
+      }
+     ],
+     [
+      {
+       "label": "Decode Cluster",
+       "sub": "Memory Bandwidth Bound",
        "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
-   "sourceName": "aws.amazon.com"
+   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
+   "sourceName": "developers.googleblog.com"
   },
   {
-   "id": "ai-reuse-layer",
-   "tag": "agentic",
+   "id": "grpo-thinking-token-pruning",
+   "tag": "evals",
    "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "The Reuse Layer: Preserving Institutional AI Knowledge",
-   "tldr": "When forward-deployed AI engineers rotate off a project, their custom prompts and pipelines often disappear. A reuse layer acts as a governed catalog that ingests and surfaces validated building blocks by intent.",
-   "whyItMatters": "Teams waste hundreds of hours re-prompting and re-inventing evaluation loops because early AI artifacts lack discoverability.",
+   "readMinutes": 4,
+   "title": "Pruning Agent Thinking Tokens with GRPO RL Fine-Tuning",
+   "tldr": "Google applied Group Relative Policy Optimization using Tunix to fine-tune Gemma 4 for BigQuery conversational analytics. By penalizing gratuitous reasoning traces while rewarding SQL execution accuracy, they achieved a 44.4% reduction in thinking tokens and a 26.4% drop in multi-turn latency.",
+   "whyItMatters": "Uncontrolled chain-of-thought inflation explodes inference costs and degrades response latency in autonomous loops. GRPO provides a practical mechanism to teach models conciseness without sacrificing task correctness.",
    "whyItMattersByRole": {
-    "fullstack": "Ensures shared frontend generation patterns and UI validation scripts persist across team rotations.",
-    "staff": "Prevents prompt drift and establishes organizational standards for agentic task decomposition."
+    "fullstack": "Directly impacts application responsiveness by trimming hundreds of non-essential reasoning tokens from agent responses.",
+    "backend": "Demonstrates how execution feedback (running generated SQL against a database) can serve as an automated ground-truth reward in RL pipelines."
    },
    "sandbox": [
     {
@@ -129,193 +307,71 @@
      "kind": "claudeMd",
      "language": "markdown",
      "fileName": "CLAUDE.md",
-     "code": "# Reuse Layer Policy\n\n- Before writing custom data extraction or migration scripts, check the registry at `https://registry.internal/ai-reuse`.\n- Reference existing validated prompt templates using their catalog UUID in your commit messages.",
-     "instructions": "Add a rule forcing agents to check the centralized reuse catalog before writing custom scripts."
+     "code": "# Operational Rules for Analytical Tooling\n\n- When writing SQL or invoking BigQuery tools, do not output internal thought monologues.\n- Formulate queries directly using the provided schema catalog.\n- Return only valid executable SQL and concise summaries; avoid restating problem constraints.",
+     "instructions": "Add explicit instructions to your workspace CLAUDE.md to suppress chain-of-thought bloat on deterministic tasks."
     },
     {
      "type": "quiz",
-     "question": "What problem does an AI 'Reuse Layer' directly solve?",
+     "question": "In GRPO reinforcement learning for code generation, how is the reward signal typically structured?",
      "options": [
-      "Model weight hallucination during high-context reasoning tasks.",
-      "The loss of institutional knowledge when temporary AI engineers rotate off a team.",
-      "Excessive latency in vector database similarity lookups.",
-      "Token rate limiting caused by concurrent IDE plugins."
+      "Purely on string matching against reference human answers",
+      "On whether the generated code compiles/executes successfully against a sandbox database combined with an efficiency penalty on token count",
+      "On user subjective satisfaction ratings submitted via webhooks",
+      "By rewarding higher token generation volume to maximize model deliberation"
      ],
      "correctIndex": 1,
-     "explanation": "A reuse layer captures prompts, pipelines, and reviews so teams don't lose valuable engineering work when creators depart."
+     "explanation": "GRPO for technical domains scores code candidates based on unit test or query execution success, penalizing excessively long reasoning sequences to promote succinct, accurate solutions."
     }
    ],
    "share": {
-    "headline": "Stop Rebuilding Prompts: Implement an AI Reuse Layer",
-    "tldr": "Catalog validated agent workflows and prompt templates so they persist after engineers rotate off projects.",
+    "headline": "Slashing LLM Latency by 26% Using GRPO RL to Prune Thinking Tokens",
+    "tldr": "Google cuts reasoning token overhead by 44% in Gemma 4 via RL fine-tuning with execution rewards.",
     "teamUses": [
-     "Create a shared `.claude/reuse` folder indexed in our repository docs.",
-     "Establish review criteria for promoting ad-hoc agent prompts into official team building blocks."
+     "Incorporate negative length rewards in prompt engineering and fine-tuning pipelines to curb agent verbosity.",
+     "Implement sandbox execution validators as automated reward signals for domain-specific agent evaluation."
     ],
-    "callToAction": null
+    "callToAction": "We can benchmark our current agent prompt latency and experiment with system prompts that penalize unnecessary scratchpad tokens."
    },
    "diagram": {
-    "title": "Reuse Architecture",
-    "caption": "From ad-hoc scripts to governed catalog",
+    "title": "GRPO Reward Cycle",
+    "caption": "Balancing execution correctness against chain-of-thought length",
     "rows": [
      [
       {
-       "label": "Engineer / Agent",
-       "sub": "Creates prompt/pipeline",
-       "tone": "amber"
-      },
-      {
-       "label": "Reuse Layer",
-       "sub": "Enriches & catalogs",
-       "tone": "blue"
-      },
-      {
-       "label": "Team Registry",
-       "sub": "Searchable by intent",
-       "tone": "emerald"
+       "label": "Policy Model",
+       "sub": "Gemma 4 Generation",
+       "tone": "neutral"
       }
-     ]
-    ]
-   },
-   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
-   "sourceName": "aws.amazon.com"
-  },
-  {
-   "id": "rl-gemma-bigquery",
-   "tag": "perf",
-   "difficulty": "advanced",
-   "readMinutes": 3,
-   "title": "Thinking Less, Answering Faster: RL Fine-Tuning for Analytics",
-   "tldr": "Using end-to-end reinforcement learning with Group Relative Policy Optimization, teams fine-tuned Gemma 4 for conversational analytics. This approach achieved a 44 percent reduction in thinking tokens and faster multi-turn response times.",
-   "whyItMatters": "Unconstrained reasoning models waste compute and time on redundant internal monologues before returning straightforward SQL queries.",
-   "whyItMattersByRole": {
-    "backend": "Lowers inference costs and cuts client-facing request timeouts for database chat interfaces.",
-    "fullstack": "Drastically improves chat UI snappiness by reducing time-to-first-token in multi-turn analytics loops."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "code",
-     "language": "python",
-     "fileName": "train_grpo.py",
-     "code": "from tunix.rl import GRPOTrainer, RewardConfig\n\nconfig = RewardConfig(\n    model_name=\"gemma-4-31b\",\n    kl_penalty_coef=0.02,\n    thinking_token_penalty_weight=0.15,\n    execution_accuracy_reward=1.0\n)\n\ntrainer = GRPOTrainer(config=config)\ntrainer.fit(dataset_path=\"gs://analytics-finetune/bigquery_sql.jsonl\")",
-     "instructions": "Configure Group Relative Policy Optimization reward weights to penalize excessive thinking tokens."
-    },
-    {
-     "type": "quiz",
-     "question": "What is the primary benefit of applying GRPO fine-tuning to analytics LLMs?",
-     "options": [
-      "It allows the model to execute SQL queries directly against production databases without permissions.",
-      "It reduces unnecessary thinking tokens and multi-turn latency while maintaining execution accuracy.",
-      "It converts relational databases into vector embeddings automatically.",
-      "It eliminates the need for any underlying hardware accelerators like TPUs."
      ],
-     "correctIndex": 1,
-     "explanation": "GRPO fine-tuning optimizes the balance between reasoning depth and latency, cutting down wasted compute on trivial reasoning steps."
-    }
-   ],
-   "share": {
-    "headline": "Cut AI Thinking Latency with RL Fine-Tuning",
-    "tldr": "Use Group Relative Policy Optimization to penalize redundant reasoning tokens and speed up database conversational analytics.",
-    "teamUses": [
-     "Evaluate whether our internal text-to-SQL models suffer from excessive thinking overhead.",
-     "Test GRPO training configurations on domain-specific database schemas."
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "GRPO Optimization",
-    "caption": "Balancing accuracy and latency",
-    "rows": [
      [
       {
-       "label": "Raw LLM",
-       "sub": "High thinking overhead",
-       "tone": "amber"
-      },
-      {
-       "label": "GRPO Training",
-       "sub": "Penalize redundant tokens",
+       "label": "Candidate Batch",
+       "sub": "N Output Samples",
        "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "SQL Executor",
+       "sub": "Correctness Reward",
+       "tone": "emerald"
       },
       {
-       "label": "Optimized Model",
-       "sub": "44% fewer thinking tokens",
-       "tone": "emerald"
+       "label": "Length Penalty",
+       "sub": "Thinking Token Tax",
+       "tone": "amber"
+      }
+     ],
+     [
+      {
+       "label": "GRPO Update",
+       "sub": "Low Latency Policy",
+       "tone": "violet"
       }
      ]
     ]
    },
    "sourceUrl": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
-   "sourceName": "developers.googleblog.com"
-  },
-  {
-   "id": "disaggregated-serving-moe",
-   "tag": "perf",
-   "difficulty": "advanced",
-   "readMinutes": 4,
-   "title": "Disaggregated Serving for Hybrid Mixture-of-Experts Models",
-   "tldr": "Serving large hybrid Mixture-of-Experts models on TPUs can achieve up to 45k tokens per second per chip. Disaggregating prefill and decode topologies outperforms traditional colocated setups by up to 62 percent in throughput.",
-   "whyItMatters": "Colocated prefill and decode phases create memory bandwidth contention that bottlenecks high-concurrency enterprise AI applications.",
-   "whyItMattersByRole": {
-    "backend": "Optimizes TPU runtime kernel heuristics and XLA fusions for high-throughput model serving infrastructure.",
-    "staff": "Guides hardware sizing decisions and cost-per-token efficiency metrics for self-hosted LLM deployments."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "cli",
-     "language": "bash",
-     "fileName": "terminal",
-     "code": "python -m sglang.launch_server \\\n  --model-path google/glm-5.3-flash \\\n  --tp-size 8 \\\n  --enable-disaggregated-serving \\\n  --node-type prefill \\\n  --port 30000",
-     "instructions": "Launch an SGLang server configured with disaggregated prefill and decode instances."
-    },
-    {
-     "type": "quiz",
-     "question": "Why does disaggregated serving (separating prefill and decode) improve MoE model throughput?",
-     "options": [
-      "It eliminates network switches entirely by running models on a single CPU core.",
-      "It prevents memory bandwidth contention between compute-heavy prefill operations and memory-bound decode steps.",
-      "It compresses model weights into 2-bit integers without any loss in perplexity.",
-      "It forces clients to cache all prompts locally on their browsers."
-     ],
-     "correctIndex": 1,
-     "explanation": "Prefill and decode have fundamentally different operational profiles; separating them avoids resource contention on the accelerator hardware."
-    }
-   ],
-   "share": {
-    "headline": "Scale LLM Throughput with Disaggregated Serving",
-    "tldr": "Separate prefill and decode stages on TPU infrastructure to boost inference throughput by up to 62 percent.",
-    "teamUses": [
-     "Analyze our current self-hosted inference clusters for prefill-decode bottleneck contention.",
-     "Test SGLang disaggregated serving configurations for internal code-generation endpoints."
-    ],
-    "callToAction": null
-   },
-   "diagram": {
-    "title": "Disaggregated TPU",
-    "caption": "Separating prefill and decode stages",
-    "rows": [
-     [
-      {
-       "label": "Client Requests",
-       "sub": "Incoming prompts",
-       "tone": "neutral"
-      },
-      {
-       "label": "Prefill Nodes",
-       "sub": "Compute-heavy phase",
-       "tone": "violet"
-      },
-      {
-       "label": "Decode Nodes",
-       "sub": "Memory-bound generation",
-       "tone": "emerald"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
    "sourceName": "developers.googleblog.com"
   }
  ]
