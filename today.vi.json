@@ -1,63 +1,63 @@
 {
- "id": "briefing-2026-12-31-vi",
- "date": "2026-12-31T00:00:00.000",
- "headline": "Enterprise Remote MCP, Bedrock AgentCore, MoE Serving, và GRPO RL",
+ "id": "briefing-2027-01-01-vi",
+ "date": "2027-01-01T00:00:00.000",
+ "headline": "Enterprise Remote MCP, MoE Disaggregation và GRPO Reasoning",
  "audioUri": "today.vi.mp3",
- "durationMs": 174870,
+ "durationMs": 151880,
  "keyTakeaways": [
-  "Chuẩn hóa các tích hợp agent doanh nghiệp bằng cách sử dụng các server Model Context Protocol từ xa nằm đằng sau các lớp định tuyến ngữ nghĩa và phân quyền hợp nhất.",
-  "Tách rời cụm prefill và decode trong kiến trúc serving hybrid mixture of experts nhằm loại bỏ tình trạng tận dụng tài nguyên kém và đẩy mạnh token throughput.",
-  "Áp dụng Group Relative Policy Optimization để phạt các token suy luận thừa thãi và giảm mạnh độ trễ hội thoại phân tích xuống mức hai chữ số."
+  "Tách biệt cơ chế khám phá tool của agent với quyền truy cập database cốt lõi bằng cách sử dụng các proxy Remote Model Context Protocol tích hợp IAM và semantic router.",
+  "Tách rời topology prefill và decode khi serve các model Mixture-of-Experts nhằm tối đa hóa throughput của token và loại bỏ tình trạng thiếu hụt compute.",
+  "Sử dụng Group Relative Policy Optimization để phạt các thinking token dư thừa và giảm latency của conversational agent tới 26%."
  ],
  "transcript": [
   {
    "startMs": 0,
-   "title": "Giới thiệu",
-   "text": "Chào mừng đến với NiHi A.I., bản tin kỹ thuật hàng ngày dành cho các senior engineer xây dựng ứng dụng với Claude Code, Cursor, và các luồng công việc autonomous agent. Hôm nay, chúng ta sẽ phân tích việc triển khai enterprise remote Model Context Protocol của Google, Amazon Bedrock AgentCore chạy các production M C P server cho lĩnh vực logistics, kiến trúc serving phân tách cho các mô hình hybrid Mixture of Experts trên silicon tùy chỉnh, và các chiến lược reinforcement learning giúp giảm thiểu các thinking token trong các câu lệnh phân tích."
+   "title": "Intro",
+   "text": "Chào mừng đến với NiHi A.I., bản tin kỹ thuật hàng ngày dành cho các kỹ sư cấp cao làm việc với Claude Code, Cursor và các hệ thống multi-agent. Hôm nay, chúng ta sẽ phân tích kiến trúc Model Context Protocol cấp độ enterprise ở quy mô của Google, việc tách rời prefill và decode cho inference của Mixture-of-Experts, cắt tỉa thinking token bằng reinforcement learning, và giao thức Agent-to-User-Interface."
   },
   {
-   "startMs": 29090,
-   "title": "Google Enterprise Remote MCP",
-   "text": "Google đã công bố các chi tiết kiến trúc về việc mở rộng quy mô nền tảng chuỗi cung ứng trung tâm dữ liệu A I của họ bằng cách sử dụng Agent Development Kit và remote M C P. Thay vì kết nối hàng tá database connector điểm-điểm, họ đã expose Spanner và BigQuery thông qua các remote M C P endpoint được bảo vệ bởi một ranh giới Identity and Access Management duy nhất và semantic router hướng ngữ nghĩa. Điều này giúp tách rời database schema khỏi các agent tool, cho phép cả nhân viên vận hành lẫn các I D E coding agent truy vấn dữ liệu kiểm kê trực tiếp một cách an toàn thông qua các contract đã được xác thực."
+   "startMs": 22180,
+   "title": "Enterprise Remote MCP",
+   "text": "Đầu tiên, Google đã chi tiết hóa kiến trúc agent cho chuỗi cung ứng nội bộ của họ được xây dựng trên nền tảng Model Context Protocol. Thay vì để các coding agent và bot vận hành kết nối trực tiếp với Spanner hoặc BigQuery, họ đã giới thiệu một nền tảng Remote M C P tập trung. Ranh giới quản lý danh tính và quyền truy cập kết hợp với semantic router hướng ngữ nghĩa, đảm bảo các agent chỉ nhìn thấy các tool liên quan đến context trong khi vẫn áp dụng các template truy vấn mang tính tất định nghiêm ngặt."
   },
   {
-   "startMs": 62200,
-   "title": "Bedrock AgentCore Logistics MCP",
-   "text": "Trên AWS, nhà cung cấp dịch vụ logistics Senpex đã ra mắt các dispatch agent tự phục vụ sử dụng M C P server được host trên Amazon Bedrock AgentCore. Việc triển khai này bắc cầu nối giữa các hệ thống điều phối thời gian thực và các đường ống báo cáo động thành các tool được chuẩn hóa. Các điều phối viên có thể trích xuất chẩn đoán lô hàng trong vòng chưa đầy sáu mươi giây, chứng minh rằng việc chuẩn hóa định nghĩa tool xoay quanh M C P trên nhiều nhà cung cấp đám mây giờ đây là mô hình chủ đạo cho việc tích hợp production agent."
-  },
-  {
-   "startMs": 89470,
+   "startMs": 46650,
    "title": "Disaggregated MoE Serving",
-   "text": "Trong cơ sở hạ tầng serving, Google đã minh họa việc disaggregated serving cho G L M five point three Flash trên các chip Ironwood Tensor Processing Units sử dụng S G Lang. Bằng cách tách các prefill node bị giới hạn bộ nhớ ra khỏi các decode topology bị giới hạn tính toán và áp dụng các mục tiêu X L A kernel fusion nhắm trúng đích, kiến trúc này đã đạt được 45.000 token mỗi giây trên mỗi chip. Điều này loại bỏ hiện tượng head-of-line blocking phổ biến trong các deployment Mixture of Experts đặt chung, mang lại mức tăng throughput lên đến 62%."
+   "text": "Tiếp theo, các team S G Lang và Torch T P U đã minh họa cách việc serving phân rã (disaggregated serving) gia tăng sức mạnh cho các model Mixture-of-Experts lai như G L M 5.3 Flash. Việc chạy prefill nặng về bộ nhớ và decode nhạy cảm với latency trên cùng một node gây ra tranh chấp tài nguyên trầm trọng. Bằng cách tách các node prefill khỏi các node decode trên các topology single-host chuyên biệt, throughput đã tăng vọt tới 62%, đạt 45.000 token mỗi giây trên mỗi chip."
   },
   {
-   "startMs": 118500,
-   "title": "GRPO Thinking Token Pruning",
-   "text": "Cuối cùng, các đội ngũ fine-tuning Gemma four cho phân tích hội thoại BigQuery đã chứng minh rằng suy nghĩ nhiều hơn không phải lúc nào cũng tốt hơn. Sử dụng Group Relative Policy Optimization với Tunix, họ đã áp dụng các khoản phạt phần thưởng đối với các token chuỗi suy nghĩ dư thừa trong khi vẫn chấm điểm tính hợp lệ khi thực thi S Q L. Kết quả là lượng thinking token đã giảm 44% và độ trễ đa lượt giảm 26% bên cạnh độ chính xác truy vấn cao hơn."
+   "startMs": 73440,
+   "title": "Pruning Thinking Tokens",
+   "text": "Thứ ba, việc suy nghĩ quá mức (overthinking) ở các model reasoning là một điểm nghẽn tốn kém trong môi trường production. Google đã áp dụng Group Relative Policy Optimization trên Gemma 4 bằng cách sử dụng framework Tunix trên Cloud T P U v6e. Bằng cách thưởng trực tiếp cho các chuỗi suy luận súc tích nhưng vẫn tạo ra các câu lệnh có cấu trúc chính xác, họ đã giảm hơn 44% số lượng thinking token trung bình và giảm 26% latency phân tích nhiều lượt (multi-turn)."
   },
   {
-   "startMs": 143290,
-   "title": "Tổng kết",
-   "text": "Dưới đây là các điểm chính về kỹ thuật dành cho bạn. Đầu tiên, hãy áp dụng remote M C P với các semantic router tập trung thay vì duy trì các tích hợp tool phân mảnh trên các môi trường phát triển. Thứ hai, tách rời prefill và decode topology khi host các mô hình lớn Mixture of Experts để tránh bị kẹt băng thông bộ nhớ. Thứ ba, sử dụng phần thưởng tối ưu hóa chính sách để tỉa bớt các chuỗi suy luận chạy quá đà khi triển khai các agent chuyên biệt theo domain."
+   "startMs": 98870,
+   "title": "Agent to User Interface",
+   "text": "Cuối cùng, giao thức A 2 U I mã nguồn mở mới giải quyết hạn chế của output agent chỉ có văn bản. Thay vì buộc các agent human-in-the-loop xuất ra markdown hoặc JSON thô, A 2 U I cho phép các agent phát ra các widget tương tác khai báo (declarative) một cách động. Điều này cho phép các kỹ sư phê duyệt các migration database, diff và tinh chỉnh tham số trực tiếp trong giao diện người dùng client native."
   },
   {
-   "startMs": 166720,
-   "title": "Kết thúc",
-   "text": "Đó là nội dung khép lại số hôm nay của NiHi A.I. Hãy kiểm tra các config dự án của bạn, kiểm tra độ trễ agent tool, và hẹn gặp lại các bạn vào ngày mai."
+   "startMs": 119820,
+   "title": "Takeaways",
+   "text": "Dưới đây là các ý chính cần ghi nhớ. Một: không bao giờ expose trực tiếp tool database cho client agent; hãy gói gọn chúng trong các remote M C P gateway với bộ lọc ngữ nghĩa. Hai: tối ưu hóa các agent swarm có throughput cao bằng cách tách rời các cluster serving prefill và decode. Ba: tinh chỉnh các model reasoning nội bộ bằng các hình phạt reinforcement learning đối với tình trạng phình to token."
+  },
+  {
+   "startMs": 141170,
+   "title": "Outro",
+   "text": "Đó là nội dung khép lại số phát sóng hôm nay của NiHi A.I. Hãy xem phần ghi chú bản tin bên dưới để có cấu hình tool chạy được và các sơ đồ kiến trúc. Chúc các bạn code vui vẻ và hẹn gặp lại vào ngày mai."
   }
  ],
  "items": [
   {
-   "id": "google-remote-mcp-supply-chain",
+   "id": "google-adk-remote-mcp-platform",
    "tag": "mcp",
    "difficulty": "advanced",
    "readMinutes": 4,
-   "title": "Google hợp nhất chuỗi cung ứng trung tâm dữ liệu với ADK và Remote MCP",
-   "tldr": "Google đã trình 1 bày chi tiết kiến trúc doanh nghiệp kết hợp Agent Development Kit với các server remote Model Context Protocol chạy trên Spanner và BigQuery. Kiến trúc này định tuyến các truy vấn thông qua semantic router hướng ngữ nghĩa và một ranh giới IAM duy nhất để phục vụ cả đội ngũ vận hành lẫn các IDE coding agent.",
-   "whyItMatters": "Việc loại bỏ các tích hợp điểm-điểm để chuyển sang sử dụng các remote server MCP đằng sau một semantic gateway cho phép các đội ngũ kỹ thuật cấp cho Claude Code và Cursor quyền truy cập an toàn và được quản lý vào các datastore production nội bộ.",
+   "title": "Kiến trúc Enterprise Remote MCP Gateway với Semantic Routing",
+   "tldr": "Google đã hé lộ một nền tảng nội bộ kết hợp giữa Agent Development Kit và Remote Model Context Protocol trên hơn một trăm nguồn dữ liệu doanh nghiệp. Kiến trúc này đặt một ranh giới IAM và một semantic router ở giữa các IDE agent và các database quan trọng như Spanner và BigQuery.",
+   "whyItMatters": "Việc expose các định nghĩa tool thô cho coding agent làm phình to context window và tạo ra rủi ro quản trị dữ liệu nghiêm trọng. Định tuyến qua một proxy Remote MCP liên kết (federated) giúp giới hạn việc khám phá tool chỉ ở các thao tác đã được kiểm duyệt nghiêm ngặt dựa trên danh tính người dùng và ý định của prompt.",
    "whyItMattersByRole": {
-    "backend": "Cung cấp một bản thiết kế tham chiếu để expose Spanner và BigQuery một cách an toàn thông qua các transport MCP JSON-RPC đã được xác thực.",
-    "staff": "Thiết lập một framework quản trị hợp nhất nhằm tách biệt định nghĩa tool khỏi database schema giữa các hệ thống doanh nghiệp khác nhau."
+    "backend": "Cung cấp bản thiết kế để expose các database vận hành nội bộ dưới dạng các MCP endpoint chỉ đọc được bảo vệ chặt chẽ.",
+    "staff": "Thiết lập một ranh giới bảo mật phòng thủ theo chiều sâu (defense-in-depth) tách biệt các developer agent nội bộ khỏi hạ tầng thô."
    },
    "sandbox": [
     {
@@ -65,66 +65,66 @@
      "kind": "mcpConfig",
      "language": "json",
      "fileName": ".mcp.json",
-     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"url\": \"https://mcp-gateway.internal.corp/sse\",\n      \"transport\": \"sse\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${INTERNAL_IAM_TOKEN}\",\n        \"X-Agent-Domain\": \"supply-chain\"\n      }\n    }\n  }\n}",
-     "instructions": "Cấu hình Claude Code hoặc Cursor để kết nối tới gateway enterprise remote MCP thông qua transport SSE với xác thực bearer token."
+     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"url\": \"https://mcp.internal.corp/v1/sse\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${INTERNAL_IAM_TOKEN}\",\n        \"X-Agent-Scope\": \"supply-chain-analytics\"\n      }\n    }\n  }\n}",
+     "instructions": "Cấu hình Claude Code hoặc Cursor để kết nối với một remote authenticated MCP gateway proxy."
     },
     {
      "type": "quiz",
-     "question": "Tại sao Google lại đặt một semantic router hướng ngữ nghĩa trước các database server remote MCP?",
+     "question": "Tại sao semantic router lại được đặt trước catalog Remote MCP của doanh nghiệp?",
      "options": [
-      "Để nén chuỗi truy vấn SQL sang định dạng GZIP trước khi truyền tải",
-      "Để định tuyến ý định của người dùng đến các schema domain phù hợp và thực thi các phạm vi IAM trước khi gọi tool",
-      "Để chạy local inference trên các thiết bị biên mà không cần gọi đến GPU trên đám mây",
-      "Để thay thế giao thức JSON-RPC bằng các luồng TCP nhị phân thô"
+      "Để chuyển đổi các câu lệnh SQL thành phản hồi ngôn ngữ tự nhiên trước khi agent nhìn thấy chúng",
+      "Để lọc hàng trăm tool có sẵn xuống các schema liên quan hàng đầu nhằm tránh làm phình context và nhầm lẫn tool",
+      "Để mã hóa các tham số tool bằng bắt tay mật mã hậu lượng tử",
+      "Để bỏ qua quá trình xác thực OAuth token tiêu chuẩn cho các automated agent"
      ],
      "correctIndex": 1,
-     "explanation": "Semantic router đóng vai trò là một gateway domain, giải quyết ý định cấp cao dựa trên các schema được lập danh mục và thực thi các ranh giới ủy quyền IAM trước khi gửi lệnh gọi tool đến các datastore bên dưới."
+     "explanation": "Semantic router khớp ý định của người dùng với các bộ mô tả tool, chỉ chèn các chữ ký tool cần thiết vào LLM context và ngăn chặn việc cạn kiệt ngân sách token."
     }
    ],
    "share": {
-    "headline": "Các mô hình Enterprise Remote MCP từ kỹ thuật trung tâm dữ liệu của Google",
-    "tldr": "Google chỉ cách triển khai remote MCP trên các database doanh nghiệp với semantic routing và các ranh giới IAM nghiêm ngặt.",
+    "headline": "Ngừng Expose SQL Thô Cho Coding Agent: Sử dụng Semantic Remote MCP",
+    "tldr": "Google kết nối hơn 100 datastore production với các agent bằng cách sử dụng lớp Remote MCP tích hợp IAM và semantic routing.",
     "teamUses": [
-     "Thay thế các wrapper API microservice tùy chỉnh cho coding agent bằng một remote MCP proxy duy nhất.",
-     "Expose các read replica nội bộ cho Claude Code một cách an toàn bằng cách sử dụng các SSE gateway có giới hạn token."
+     "Thay thế các script database CLI cục bộ dạng ad-hoc bằng dịch vụ remote MCP được xác thực trong Claude Code",
+     "Giảm thiểu tình trạng ảo giác tool của agent bằng cách cho phép semantic router chỉ chèn các tool liên quan cho mỗi prompt"
     ],
-    "callToAction": "Hãy tạo thử một remote MCP proxy trước database staging của chúng ta để tối ưu hóa việc trích xuất context cho developer."
+    "callToAction": "Làm một bản prototype Remote MCP gateway server cho các database read-replica nội bộ của chúng ta trong sprint này."
    },
    "diagram": {
     "title": "Kiến trúc Remote MCP",
-    "caption": "Ranh giới IAM hợp nhất với semantic routing tới các remote MCP backend",
+    "caption": "Mẫu enterprise agent gateway bảo tồn context",
     "rows": [
      [
       {
-       "label": "IDE & Agents",
+       "label": "Client Agent",
        "sub": "Claude Code / Cursor",
-       "tone": "neutral"
+       "tone": "violet"
       }
      ],
      [
       {
-       "label": "Semantic Router",
-       "sub": "IAM & Bộ lọc ý định",
+       "label": "IAM & Router",
+       "sub": "Bộ lọc Tool Ngữ nghĩa",
        "tone": "amber"
       }
      ],
      [
       {
-       "label": "Remote MCP Host",
-       "sub": "ADK JSON-RPC Gateway",
+       "label": "Remote MCP Server",
+       "sub": "Giao thức Chuẩn hóa",
        "tone": "blue"
       }
      ],
      [
       {
-       "label": "Spanner MCP",
-       "sub": "Dữ liệu giao dịch",
+       "label": "Spanner",
+       "sub": "OLTP Giao dịch",
        "tone": "emerald"
       },
       {
-       "label": "BigQuery MCP",
-       "sub": "Kho dữ liệu phân tích",
-       "tone": "violet"
+       "label": "BigQuery",
+       "sub": "Kho dữ liệu Phân tích",
+       "tone": "neutral"
       }
      ]
     ]
@@ -133,155 +133,76 @@
    "sourceName": "developers.googleblog.com"
   },
   {
-   "id": "bedrock-agentcore-logistics-mcp",
-   "tag": "agentic",
-   "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "Senpex triển khai Logistics MCP Server trên Amazon Bedrock AgentCore",
-   "tldr": "Senpex đã tích hợp mạng lưới điều phối chặng cuối của họ với Amazon Bedrock AgentCore bằng cách sử dụng một Model Context Protocol server được chuẩn hóa. Việc triển khai này cho phép đội ngũ vận hành thực hiện phân tích logistics trực tiếp và báo cáo tự động thông qua ngôn ngữ tự nhiên trong vòng chưa đầy sáu mươi giây.",
-   "whyItMatters": "Điều này xác nhận việc áp dụng production MCP đang mở rộng nhanh chóng vào các framework đám mây chính thống, củng cố MCP như một tiêu chuẩn đa đám mây để tách biệt logic agent khỏi các business API.",
+   "id": "disaggregated-serving-moe-sglang",
+   "tag": "perf",
+   "difficulty": "advanced",
+   "readMinutes": 5,
+   "title": "Tách rời Prefill và Decode cho Mixture-of-Experts với SGLang",
+   "tldr": "Serving GLM-5.3-Flash MoE trên TPU đạt tới 45 nghìn token mỗi giây trên mỗi chip bằng cách tách node prefill bị giới hạn compute ra khỏi node decode bị giới hạn bộ nhớ. Việc cô lập topology trên single-host kết hợp với các tối ưu XLA kernel fusion mang lại mức tăng throughput 62% so với việc deploy chung (colocated).",
+   "whyItMatters": "Các model MoE gặp tình trạng tận dụng phần cứng kém nghiêm trọng khi việc prefill prompt dài làm nghẽn các batch decode tự hồi quy (auto-regressive). Việc tách rời (disaggregation) cho phép các team hạ tầng scale độc lập các worker prefill nặng về compute và các node decode có băng thông bộ nhớ cao.",
    "whyItMattersByRole": {
-    "backend": "Xác thực việc xây dựng các Python hoặc TypeScript adapter tuân thủ MCP để cắm trực tiếp vào các nền tảng agent được quản lý như Bedrock AgentCore.",
-    "fullstack": "Đơn giản hóa việc tạo các giao diện chat hợp nhất để gọi lệnh tới các dịch vụ đo đạc từ xa và điều phối trực tiếp thông qua các lệnh gọi tool chuẩn hóa."
+    "backend": "Cho phép tự host hiệu quả về mặt chi phí các model MoE open-weights tân tiến nhất cho các coding agent có độ đồng thời cao.",
+    "staff": "Cung cấp các benchmark cụ thể cho việc lập kế hoạch dung lượng cluster trên các độ dài prompt và bước decode khác nhau."
    },
    "sandbox": [
     {
      "type": "snippet",
-     "kind": "code",
-     "language": "python",
-     "fileName": "mcp_logistics_tool.py",
-     "code": "from mcp.server.fastmcp import FastMCP\n\nmcp = FastMCP(\"SenpexLogisticsGateway\")\n\n@mcp.tool()\ndef get_shipment_telemetry(tracking_id: str, include_route_history: bool = False) -> dict:\n    \"\"\"Query real-time shipment status, driver coordinates, and ETA estimates.\"\"\"\n    # In production, this proxies into the dispatch API\n    return {\n        \"tracking_id\": tracking_id,\n        \"status\": \"IN_TRANSIT\",\n        \"current_eta_minutes\": 14,\n        \"driver_assigned\": True\n    }\n\nif __name__ == \"__main__\":\n    mcp.run()",
-     "instructions": "Định nghĩa một schema MCP tool tương thích với Bedrock AgentCore để truy vấn dữ liệu đo đạc từ xa về việc giao hàng theo thời gian thực."
+     "kind": "cli",
+     "language": "bash",
+     "fileName": "terminal",
+     "code": "# Launch a dedicated decode worker connected to an external prefill pool\npython3 -m sglang.launch_server \\\n  --model-path THUDM/glm-5.3-flash \\\n  --disaggregated-mode decode \\\n  --tp-size 8 \\\n  --host 0.0.0.0 \\\n  --port 30000 \\\n  --prefill-server-urls http://prefill-worker:30001",
+     "instructions": "Khởi chạy SGLang server với topology tách rời prefill/decode được bật."
     },
     {
      "type": "quiz",
-     "question": "Lợi ích chính của việc host một MCP server bên trong một agent orchestrator như Bedrock AgentCore là gì?",
+     "question": "Lợi ích vận hành chính của việc tách rời giai đoạn prefill và decode trong LLM serving là gì?",
      "options": [
-      "Nó ép LLM bên dưới chỉ xuất ra mã nguồn C++",
-      "Nó chuẩn hóa các định nghĩa tool để cùng một dịch vụ có thể cung cấp sức mạnh cho IDE, web agent, và các background worker",
-      "Nó tự động chuyển đổi tất cả các REST API đồng bộ thành các Kafka topic bất đồng bộ",
-      "Nó loại bỏ nhu cầu sử dụng bất kỳ token xác thực hay kiểm soát lưu lượng mạng nào"
+      "Nó loại bỏ hoàn toàn nhu cầu sử dụng KV cache",
+      "Nó ngăn chặn các request prefill bị giới hạn compute làm đói các token decode bị giới hạn băng thông bộ nhớ",
+      "Nó buộc tất cả các layer chuyên gia (expert layer) chạy trên bộ nhớ CPU chuẩn",
+      "Nó loại bỏ mọi network latency giữa client và inference server"
      ],
      "correctIndex": 1,
-     "explanation": "MCP chuẩn hóa contract của tool thông qua JSON-RPC, cho phép chính xác cùng một backend service được tiêu thụ một cách linh hoạt bởi các hosted cloud agent, Claude Desktop, hay developer IDE."
+     "explanation": "Prefill bị giới hạn về compute (phép nhân ma trận trên tất cả các token prompt), trong khi decode bị giới hạn về băng thông bộ nhớ (tạo token từng token một). Việc tách rời ngăn các tác vụ prefill dài gây ra hiện tượng giật (jitter) khi decode."
     }
    ],
    "share": {
-    "headline": "Production Logistics Agent được xây dựng trên Bedrock AgentCore và MCP",
-    "tldr": "Senpex sử dụng một chuẩn MCP server trên Bedrock để chạy phân tích điều phối vận hành dưới một phút.",
+    "headline": "Scale MoE Serving Thông Qua Topology SGLang Tách Rời",
+    "tldr": "Việc chia tách giai đoạn prefill và decode đạt được throughput cao hơn tới 62% trên các kiến trúc MoE hiện đại.",
     "teamUses": [
-     "Bọc các microservice đo đạc từ xa nội bộ độc quyền trong FastMCP để agent tiêu thụ một cách hợp nhất.",
-     "Đảm bảo các contract của tool nội bộ vẫn có tính di động cao trên AWS Bedrock, Anthropic, và các thiết lập developer cục bộ."
+     "Tối ưu hóa các cluster inference agent nội bộ để chống lại các đợt tăng đột biến tail latency trong quá trình đọc file nặng",
+     "Duy trì độ đồng thời cao hơn cho các phiên agent nhiều lượt mà không bị cạn kiệt VRAM TPU/GPU"
     ],
-    "callToAction": "Tôi có thể xây dựng một FastMCP wrapper nhanh chóng xung quanh order API ở môi trường staging để đánh giá tính di động."
+    "callToAction": "Đánh giá chế độ tách rời của SGLang trên cluster inference staging để so sánh latency token-to-first-token."
    },
    "diagram": {
-    "title": "Luồng Bedrock MCP",
-    "caption": "AgentCore đang điều phối đến specialized FastMCP server",
+    "title": "Disaggregated MoE Serving",
+    "caption": "Các worker cluster độc lập cho pha prompt và pha generation",
     "rows": [
      [
       {
-       "label": "Dispatcher Chat",
-       "sub": "Truy vấn vận hành",
+       "label": "Traffic Agent",
+       "sub": "Luồng Prompt Đồng thời",
        "tone": "neutral"
       }
      ],
      [
       {
-       "label": "Bedrock AgentCore",
-       "sub": "Lập luận & Kế hoạch",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Logistics MCP",
-       "sub": "FastMCP Protocol",
+       "label": "Pool Node Prefill",
+       "sub": "Giới hạn Compute / FLOPs cao",
        "tone": "emerald"
-      }
-     ],
-     [
-      {
-       "label": "Fleet API",
-       "sub": "Live Telemetry",
-       "tone": "violet"
       },
       {
-       "label": "Driver DB",
-       "sub": "Performance Metrics",
-       "tone": "amber"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
-   "sourceName": "aws.amazon.com"
-  },
-  {
-   "id": "disaggregated-moe-serving-tpu",
-   "tag": "perf",
-   "difficulty": "advanced",
-   "readMinutes": 5,
-   "title": "Disaggregated Serving cho các mô hình Hybrid MoE đạt 45k tok/s/chip",
-   "tldr": "Google và đội ngũ SGLang đã công bố các kỹ thuật mở rộng quy mô các mô hình hybrid Mixture of Experts như GLM-5.3-Flash trên Ironwood TPU bằng cách sử dụng SGLang-TorchTPU. Bằng cách tách rời các giai đoạn prefill và decode với các XLA kernel fusion được tinh chỉnh, throughput đã cải thiện lên đến 62% so với serving đặt chung.",
-   "whyItMatters": "Các kiến trúc MoE chịu hiện tượng nghẽn head-of-line nghiêm trọng khi việc xử lý prompt và tạo token chia sẻ chung một phần cứng. Việc tách rời giúp mở khóa mức tăng throughput khổng lồ, điều cốt yếu cho các luồng công việc agent có độ đồng thời cao.",
-   "whyItMattersByRole": {
-    "backend": "Rất quan trọng đối với các đội ngũ tự host các mô hình MoE trọng số mở yêu cầu thời gian đến token đầu tiên (time-to-first-token) dưới một giây trong các vòng lặp agent.",
-    "staff": "Cung cấp thông tin cho các chiến lược cung cấp cơ sở hạ tầng nhằm tách biệt dung lượng prefill nặng về tính toán khỏi các cụm decode nặng về băng thông bộ nhớ."
-   },
-   "sandbox": [
-    {
-     "type": "quiz",
-     "question": "Tại sao disaggregated serving (chia tách prefill và decode) lại làm tăng đáng kể hiệu năng serving của MoE?",
-     "options": [
-      "Prefill bị giới hạn tính toán trong khi decode bị giới hạn băng thông bộ nhớ, vì vậy đặt chúng chung một chỗ gây ra tình trạng thiếu hụt tài nguyên và giật lag KV-cache",
-      "Các mô hình Mixture of Experts không thể định tuyến token một cách động trừ khi chạy trên các máy khác nhau",
-      "Decode token không thể được tính toán trên TPU nếu không có sự giả lập của CPU",
-      "Các thao tác prefill yêu cầu kiểu số thực 32-bit trong khi decode phải dùng nghiêm ngặt số nguyên 4-bit"
-     ],
-     "correctIndex": 0,
-     "explanation": "Prefill xử lý các prompt token song song, làm bão hòa các tensor core (bị giới hạn tính toán), trong khi decode xử lý từng token cho mỗi chuỗi một cách lặp đi lặp lại, làm bão hòa băng thông bộ nhớ; việc tách rời giúp ghép nối các topology phần cứng khác biệt cho từng giai đoạn."
-    }
-   ],
-   "share": {
-    "headline": "Kiến trúc Disaggregated MoE Serving mang lại +62% Throughput",
-    "tldr": "Google và SGLang đạt 45k tok/s/chip trên Ironwood TPU bằng cách tách rời các cụm prefill và decode.",
-    "teamUses": [
-     "Kiểm toán các cụm inference nội bộ để đánh giá xem việc tách rời các pool prefill và decode có làm giảm độ trễ xếp hàng của agent hay không.",
-     "Áp dụng các chiến lược kernel fusion trong cấu hình XLA / vLLM khi serving các kiến trúc hybrid sparse-dense."
-    ],
-    "callToAction": "Hãy xem xét lại các phân vị độ trễ inference tự host của chúng ta để xem TTFT có bị nghẽn cổ chai bởi các tiến trình decode đặt chung hay không."
-   },
-   "diagram": {
-    "title": "Disaggregated MoE",
-    "caption": "Việc tách rời prefill và decode giúp loại bỏ các điểm nghẽn phần cứng",
-    "rows": [
-     [
-      {
-       "label": "Client Agent",
-       "sub": "Các yêu cầu đồng thời",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Prefill Cluster",
-       "sub": "Giới hạn tính toán (XLA)",
-       "tone": "blue"
-      }
-     ],
-     [
-      {
        "label": "Truyền KV",
-       "sub": "Kết nối tốc độ cao",
+       "sub": "RDMA / Kết nối mạng tốc độ cao",
        "tone": "amber"
       }
      ],
      [
       {
-       "label": "Decode Cluster",
-       "sub": "Giới hạn băng thông bộ nhớ",
-       "tone": "emerald"
+       "label": "Decode Node Pool",
+       "sub": "Memory-bound / Low Latency",
+       "tone": "blue"
       }
      ]
     ]
@@ -290,16 +211,16 @@
    "sourceName": "developers.googleblog.com"
   },
   {
-   "id": "grpo-thinking-token-pruning",
+   "id": "grpo-pruning-thinking-tokens",
    "tag": "evals",
    "difficulty": "intermediate",
-   "readMinutes": 4,
-   "title": "Tỉa bớt Thinking Token của Agent với GRPO RL Fine-Tuning",
-   "tldr": "Google đã áp dụng Group Relative Policy Optimization sử dụng Tunix để fine-tune Gemma 4 cho phân tích hội thoại BigQuery. Bằng cách phạt các chuỗi suy luận không cần thiết trong khi thưởng cho độ chính xác khi thực thi SQL, họ đã đạt được mức giảm 44.4% lượng thinking token và giảm 26.4% độ trễ đa lượt.",
-   "whyItMatters": "Sự phình to của chuỗi suy nghĩ không được kiểm soát làm bùng nổ chi phí inference và làm suy giảm độ trễ phản hồi trong các vòng lặp tự trị. GRPO cung cấp một cơ chế thiết thực để dạy các mô hình tính súc tích mà không làm hy sinh tính đúng đắn của tác vụ.",
+   "readMinutes": 3,
+   "title": "Cắt tỉa Overthinking với GRPO Reinforcement Learning",
+   "tldr": "Google đã sử dụng Group Relative Policy Optimization trên Gemma 4 để fine-tune các model trò chuyện phân tích mà không bị phình chuỗi suy nghĩ (chain of thought). Tiếp cận RL này tạo ra mức giảm 44,4% số lượng thinking token trung bình và giảm 26,4% latency thực thi nhiều lượt.",
+   "whyItMatters": "Các model reasoning thường đốt hàng trăm token không cần thiết để nhắc lại các sự kiện hiển nhiên trước khi trả về các lệnh gọi tool có cấu trúc hoặc code. Các hình phạt trực tiếp dựa trên độ dài token trong quá trình căn chỉnh RL tạo ra các model trả lời nhanh hơn đồng thời cải thiện độ chính xác thực thi.",
    "whyItMattersByRole": {
-    "fullstack": "Tác động trực tiếp đến khả năng phản hồi của ứng dụng bằng cách cắt bỏ hàng trăm token suy luận không thiết yếu khỏi các phản hồi của agent.",
-    "backend": "Minh họa cách phản hồi thực thi (chạy mã SQL đã tạo trên database) có thể đóng vai trò như một phần thưởng ground-truth tự động trong các đường ống RL."
+    "backend": "Cắt giảm mạnh chi phí inference API và thời gian timeout phản hồi trên các chuỗi reasoning nhiều bước.",
+    "fullstack": "Cải thiện độ phản hồi cho các ứng dụng phân tích điều khiển bằng chat bằng cách loại bỏ các khoảng dừng reasoning rõ rệt."
    },
    "sandbox": [
     {
@@ -307,71 +228,146 @@
      "kind": "claudeMd",
      "language": "markdown",
      "fileName": "CLAUDE.md",
-     "code": "# Operational Rules for Analytical Tooling\n\n- When writing SQL or invoking BigQuery tools, do not output internal thought monologues.\n- Formulate queries directly using the provided schema catalog.\n- Return only valid executable SQL and concise summaries; avoid restating problem constraints.",
-     "instructions": "Thêm các hướng dẫn rõ ràng vào tệp CLAUDE.md trong workspace của bạn để kìm hãm tình trạng phình to của chuỗi suy nghĩ (chain-of-thought) trên các tác vụ tất định."
+     "code": "## Reasoning Efficiency Rules\n- Keep chain-of-thought internal reasoning under 150 words.\n- Do not restate user prompt requirements or boilerplate definitions.\n- Transition directly to executable tool invocations or concise answers.",
+     "instructions": "Thêm chỉ thị system prompt vào file CLAUDE.md để hạn chế tình trạng phình token chain-of-thought trong các tác vụ agent cục bộ."
     },
     {
      "type": "quiz",
-     "question": "Trong reinforcement learning GRPO cho việc tạo mã nguồn, tín hiệu phần thưởng thường được cấu trúc như thế nào?",
+     "question": "Group Relative Policy Optimization (GRPO) loại bỏ nhu cầu về một critic model riêng biệt bằng cách nào?",
      "options": [
-      "Chỉ dựa thuần túy vào việc khớp chuỗi so với các câu trả lời tham khảo của con người",
-      "Dựa vào việc đoạn mã được tạo có biên dịch/thực thi thành công trên một database sandbox hay không kết hợp với hình phạt hiệu suất dựa trên số lượng token",
-      "Dựa trên các đánh giá mức độ hài lòng chủ quan của người dùng được gửi qua webhook",
-      "Bằng cách thưởng cho thể tích tạo token cao hơn để tối đa hóa khả năng suy xét của mô hình"
+      "Nó lấy mẫu một nhóm các output ứng viên cho một prompt và chuẩn hóa phần thưởng (reward) trên nhóm đó",
+      "Nó sử dụng các biểu thức chính quy (regex) được hard-code thay vì các hàm giá trị (value function)",
+      "Nó vô hiệu hóa gradient descent trên các attention head",
+      "Nó đánh giá điểm thưởng độc quyền dựa trên việc vượt qua các unit test ground truth"
      ],
-     "correctIndex": 1,
-     "explanation": "GRPO cho các lĩnh vực kỹ thuật chấm điểm các ứng viên mã nguồn dựa trên thành công của unit test hoặc việc thực thi truy vấn, đồng thời phạt các chuỗi suy luận quá dài để thúc đẩy các giải pháp súc tích và chính xác."
+     "correctIndex": 0,
+     "explanation": "GRPO tạo ra một nhóm các output cho mỗi input và tính toán các ưu tiên cơ sở tương đối (relative baseline advantage) trong nhóm đó, loại bỏ dấu chân bộ nhớ của một network critic thứ cấp."
     }
    ],
    "share": {
-    "headline": "Giảm 26% độ trễ LLM bằng cách sử dụng GRPO RL để tỉa bớt Thinking Token",
-    "tldr": "Google cắt giảm 44% chi phí overhead của thinking token trong Gemma 4 thông qua RL fine-tuning với các phần thưởng thực thi.",
+    "headline": "Nghĩ Ít Hơn, Trả Lời Nhanh Hơn: Cắt Giảm Tình Trạng Phình Token Với GRPO",
+    "tldr": "Quá trình fine-tune bằng reinforcement learning đã cắt giảm 44% dung lượng token suy luận trong khi vẫn tăng độ chính xác của câu lệnh cuối cùng.",
     "teamUses": [
-     "Kết hợp các phần thưởng độ dài âm trong các đường ống prompt engineering và fine-tuning để kìm hãm tính dài dòng của agent.",
-     "Triển khai các bộ xác thực thực thi sandbox dưới dạng các tín hiệu phần thưởng tự động để đánh giá agent chuyên biệt theo domain."
+     "Áp dụng phần thưởng phạt độ dài (length penalty) trong quá trình fine-tune nội bộ cho các worker agent chuyên biệt theo domain",
+     "Đưa giới hạn thinking token ở cấp độ prompt vào bộ công cụ eval để hạ thấp chi phí vận hành agent"
     ],
-    "callToAction": "Chúng ta có thể benchmark độ trễ prompt của agent hiện tại và thử nghiệm với các system prompt giúp phạt các token nháp không cần thiết."
+    "callToAction": "Thêm các metric hiệu suất token vào bộ eval agent chạy hàng đêm của chúng ta."
    },
    "diagram": {
-    "title": "Vòng đời phần thưởng GRPO",
-    "caption": "Cân bằng giữa tính đúng đắn khi thực thi với độ dài của chuỗi suy nghĩ",
+    "title": "Tinh chỉnh hiệu suất GRPO",
+    "caption": "Reward shaping phạt độ sâu suy luận không cần thiết",
     "rows": [
      [
       {
-       "label": "Policy Model",
-       "sub": "Tạo nội dung Gemma 4",
+       "label": "Input Prompt",
+       "sub": "Câu lệnh Phân tích",
        "tone": "neutral"
       }
      ],
      [
       {
-       "label": "Candidate Batch",
-       "sub": "N Mẫu đầu ra",
+       "label": "Nhóm Mẫu",
+       "sub": "Output Ứng viên [1..K]",
        "tone": "blue"
       }
      ],
      [
       {
-       "label": "SQL Executor",
-       "sub": "Phần thưởng chính xác",
-       "tone": "emerald"
-      },
-      {
-       "label": "Hình phạt độ dài",
-       "sub": "Thuế Thinking Token",
+       "label": "Reward Shaping",
+       "sub": "Độ chính xác + Phạt Độ dài",
        "tone": "amber"
       }
      ],
      [
       {
-       "label": "GRPO Update",
-       "sub": "Policy độ trễ thấp",
-       "tone": "violet"
+       "label": "Aligned Policy",
+       "sub": "-44% Thinking Tokens",
+       "tone": "emerald"
       }
      ]
     ]
    },
    "sourceUrl": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+   "sourceName": "developers.googleblog.com"
+  },
+  {
+   "id": "a2ui-agent-ui-protocol",
+   "tag": "agentic",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "A2UI: Chuẩn hóa Tạo Giao diện Khai báo cho AI Agent",
+   "tldr": "Google đã giới thiệu A2UI, một giao thức mở cho phép các AI agent phát ra các thành phần giao diện có cấu trúc thay vì văn bản chưa định dạng hoặc markdown. Điều này cho phép các agent trình bày các biểu mẫu tương tác, trình xác nhận diff và bảng quyết định một cách native bên trong các client web và IDE.",
+   "whyItMatters": "Các agent hiện đang gặp khó khăn với các đầu vào mơ hồ từ nhiều biến của người dùng khi bị giới hạn trong chat văn bản. Các schema component dạng khai báo biến các vòng làm rõ bằng ngôn ngữ tự nhiên dễ lỗi thành các tương tác UI mang tính tất định và không có lỗi.",
+   "whyItMattersByRole": {
+    "frontend": "Cung cấp một hợp đồng chuẩn hóa để render động các state machine và điều khiển do agent điều khiển.",
+    "fullstack": "Đơn giản hóa việc xác thực human-in-the-loop đối với các hành động mang tính phá hủy như migration và deployment."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "code",
+     "language": "typescript",
+     "fileName": "agent-decision.ts",
+     "code": "export interface A2UIDecisionSurface {\n  protocol: 'a2ui.v1';\n  actionId: string;\n  component: 'ConfirmForm';\n  props: {\n    title: string;\n    destructive: boolean;\n    diff: { path: string; patch: string }[];\n    fields: Array<{ name: string; type: 'string' | 'boolean'; default: unknown }>;\n  };\n}",
+     "instructions": "Định nghĩa một schema component A2UI mà agent có thể phát ra để con người phê duyệt."
+    },
+    {
+     "type": "quiz",
+     "question": "Lợi thế chính của việc agent phát ra một payload A2UI so với việc thực thi tool ngay lập tức là gì?",
+     "options": [
+      "Các payload A2UI không tiêu thụ inference token",
+      "Nó cung cấp cho người dùng một giao diện tương tác có cấu trúc, được kiểm tra để xem xét và sửa đổi các tham số thực thi",
+      "Nó cho phép agent bỏ qua hoàn toàn các token xác thực",
+      "Nó tự động thực thi code phía client trong một sandbox trên trình duyệt web"
+     ],
+     "correctIndex": 1,
+     "explanation": "A2UI cho phép các agent render các trình điều khiển quyết định phong phú, tương tác để con người có thể kiểm tra, chỉnh sửa và xác thực các tham số một cách tất định trước khi các hành động được chạy."
+    }
+   ],
+   "share": {
+    "headline": "Vượt Ngoài Markdown Thuần Túy: Cấu trúc Phản hồi của Agent với A2UI",
+    "tldr": "Giao thức A2UI mở cho phép các AI agent render động các trình điều khiển tương tác và biểu mẫu xác nhận.",
+    "teamUses": [
+     "Thay thế các vòng lặp làm rõ bằng văn bản nhiều lượt trong các bot nội bộ bằng các thẻ biểu mẫu tương tác",
+     "Chuẩn hóa cách các extension Cursor và Claude Code yêu cầu con người xem xét trước các thao tác mang tính phá hủy"
+    ],
+    "callToAction": "Áp dụng JSON schema A2UI cho bản phát hành dashboard agent nội bộ tiếp theo của chúng ta."
+   },
+   "diagram": {
+    "title": "Luồng Giao thức A2UI",
+    "caption": "Pipeline từ agent đến giao diện động",
+    "rows": [
+     [
+      {
+       "label": "Agent Reasoner",
+       "sub": "Xác định Sự mơ hồ",
+       "tone": "violet"
+      }
+     ],
+     [
+      {
+       "label": "Payload A2UI",
+       "sub": "JSON Component Khai báo",
+       "tone": "blue"
+      }
+     ],
+     [
+      {
+       "label": "Client Renderer",
+       "sub": "Biểu mẫu UI Tương tác",
+       "tone": "emerald"
+      }
+     ],
+     [
+      {
+       "label": "Payload Đã xác thực",
+       "sub": "Callback Thực thi Trực tiếp",
+       "tone": "neutral"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://developers.googleblog.com/using-decision-models-with-a2ui/",
    "sourceName": "developers.googleblog.com"
   }
  ]
