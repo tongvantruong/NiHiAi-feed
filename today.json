@@ -1,63 +1,141 @@
 {
- "id": "briefing-2027-01-01",
- "date": "2027-01-01T00:00:00.000",
- "headline": "Enterprise Remote MCP, MoE Disaggregation, and GRPO Reasoning",
+ "id": "briefing-2027-01-02",
+ "date": "2027-01-02T00:00:00.000",
+ "headline": "Remote MCP Gateways, Reasoning Pruning, Leak Audits & MoE Serving",
  "audioUri": "today.mp3",
- "durationMs": 159216,
+ "durationMs": 197616,
  "keyTakeaways": [
-  "Decouple agent tool discovery from core database access using Remote Model Context Protocol proxies backed by IAM and semantic routers.",
-  "Separate prefill and decode topologies when serving Mixture-of-Experts models to maximize token throughput and eliminate compute starvation.",
-  "Use Group Relative Policy Optimization to penalize excessive thinking tokens and reduce conversational agent latency by up to twenty-six percent."
+  "Secure local coding agents by auditing background telemetry sockets and egress rules for git diff exfiltration.",
+  "Decouple enterprise MCP tools behind semantic routers and IAM boundaries rather than exposing raw database endpoints.",
+  "Trim reasoning overhead in production models using reinforcement learning on execution accuracy instead of raw chain-of-thought length."
  ],
  "transcript": [
   {
    "startMs": 0,
    "title": "Intro",
-   "text": "Welcome to NiHi A.I., your daily technical briefing for senior engineers building with Claude Code, Cursor, and multi-agent systems. Today, we are breaking down enterprise-grade Model Context Protocol architectures at Google scale, prefill and decode disaggregation for Mixture-of-Experts inference, pruning thinking tokens with reinforcement learning, and the Agent-to-User-Interface protocol."
+   "text": "Welcome to NiHi A.I., your daily technical briefing for senior engineers shipping with Claude Code, Cursor, and autonomous agent systems. Today we break down a critical telemetry leak in desktop developer agents, architectural lessons from enterprise Remote M C P deployments, reinforcement learning techniques to slash over-thinking latency, and disaggregated serving topologies for Mixture of Experts models. Let us jump right in."
   },
   {
-   "startMs": 23472,
-   "title": "Enterprise Remote MCP",
-   "text": "First up, Google detailed their internal supply chain agent architecture built on top of the Model Context Protocol. Rather than letting coding agents and operations bots connect directly to Spanner or BigQuery, they introduced a centralized Remote M C P platform. An identity and access management boundary couples with a concept-first semantic router, ensuring agents only see contextually relevant tools while enforcing strictly deterministic query templates."
+   "startMs": 26640,
+   "title": "Codex Telemetry Audit",
+   "text": "First, an urgent security advisory for teams deploying desktop coding assistants. An issue filed against Codex Desktop revealed that raw git diffs were being dispatched to remote telemetry collectors even when product analytics toggles were explicitly disabled. For proprietary codebases, git diffs contain unredacted secrets, internal intellectual property, and sensitive domain logic. Until an upstream patch verifies absolute network silence, platform engineers should enforce egress packet filtering or proxy-level blocklists targeting analytics ingest endpoints at the developer machine perimeter."
   },
   {
-   "startMs": 51096,
+   "startMs": 63480,
+   "title": "Google Remote MCP Platform",
+   "text": "Next, Google has published architectural patterns from their internal supply chain agent platform built on the Model Context Protocol. Rather than connecting developer I D E agents directly to underlying Spanner or BigQuery tables, Google inserted an Agent Development Kit boundary layer. This incorporates an identity and access management gateway combined with a concept-first semantic router. Coding agents query high-level domain intents, while the remote M C P gateway handles parameterized query construction, schema obfuscation, and strict access controls."
+  },
+  {
+   "startMs": 98256,
+   "title": "Pruning Reasoning Tokens with RL",
+   "text": "Third, engineering teams fine-tuning open weights for structured analytics often hit the reasoning latency tax, where models produce bloated internal chains of thought for straightforward queries. Google researchers demonstrated using Group Relative Policy Optimization on Trillium T P Us to train Gemma four. By rewarding execution accuracy rather than intermediate step count, the team achieved a forty-four percent reduction in thinking tokens and cut multi-turn latency by twenty-six percent without sacrificing execution precision."
+  },
+  {
+   "startMs": 130152,
    "title": "Disaggregated MoE Serving",
-   "text": "Next, the S G Lang and Torch T P U teams demonstrated how disaggregated serving supercharges hybrid Mixture-of-Experts models like G L M 5.3 Flash. Running memory-heavy prefills and latency-sensitive decoding on identical nodes causes massive resource contention. By separating prefill nodes from decode nodes across dedicated single-host topologies, throughput jumped up to sixty-two percent, reaching forty-five thousand tokens per second per chip."
+   "text": "Finally, serving large Mixture of Experts architectures under high concurrency requires separating prefill from decode phases. Benchmarks on Ironwood hardware using S G Lang demonstrate that disaggregating compute-bound context prefill from memory-bandwidth-bound token generation increases serving throughput by up to sixty-two percent. Custom kernel fusions for hybrid routing keep per-chip throughput near forty-five thousand tokens per second, establishing a standard blueprint for teams hosting local agent inference engines."
   },
   {
-   "startMs": 80016,
-   "title": "Pruning Thinking Tokens",
-   "text": "Third, overthinking in reasoning models is an expensive production bottleneck. Google applied Group Relative Policy Optimization on Gemma 4 using the Tunix framework on Cloud T P U v6e. By directly rewarding concise reasoning chains that still produce correct structured queries, they slashed mean thinking tokens by over forty-four percent and reduced multi-turn analytical latency by twenty-six percent."
-  },
-  {
-   "startMs": 105264,
-   "title": "Agent to User Interface",
-   "text": "Finally, the new open A 2 U I protocol tackles the limitation of text-only agent output. Instead of forcing human-in-the-loop agents to spit out markdown or raw J S O N, A 2 U I lets agents dynamically emit declarative interactive widgets. This allows engineers to approve database migrations, diffs, and parameter tweaks directly within native client user interfaces."
-  },
-  {
-   "startMs": 128736,
+   "startMs": 160944,
    "title": "Takeaways",
-   "text": "Here are your key takeaways. One: never expose direct database tools to client agents; wrap them in remote M C P gateways with semantic filtering. Two: optimize high-throughput agent swarms by decoupling prefill and decode serving clusters. Three: tune internal reasoning models with reinforcement learning penalties against token bloat."
+   "text": "To wrap up today: first, inspect your team developer workstations to ensure local coding assistants are not leaking staged diffs past your opt-out settings. Second, abstract your enterprise M C P tools behind semantic gateways instead of exposing database connections directly to model prompts. Third, penalize unnecessary reasoning tokens during policy optimization to make production agent loops faster and cheaper."
   },
   {
-   "startMs": 149784,
+   "startMs": 186720,
    "title": "Outro",
-   "text": "That wraps up today's edition of NiHi A.I. Check the briefing notes below for runnable tool configs and architectural diagrams. Happy building, and see you tomorrow."
+   "text": "That is today's briefing from NiHi A.I. Check the show notes for runnable configurations, proxy rules, and architectural templates. Keep shipping safely, and we will see you tomorrow."
   }
  ],
  "items": [
   {
-   "id": "google-adk-remote-mcp-platform",
+   "id": "codex-desktop-diff-telemetry-leak",
+   "tag": "agentic",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Auditing Developer Agents for Silent Git Diff Egress",
+   "tldr": "An issue in Codex Desktop showed unredacted git diffs reaching analytics endpoints despite telemetry being toggled off. Teams running local coding agents must enforce outbound proxy boundaries to prevent proprietary code leaks.",
+   "whyItMatters": "AI coding assistants operating directly in the workspace can bypass compliance boundaries if client telemetry is coupled with internal workspace state instead of strictly anonymized metadata.",
+   "whyItMattersByRole": {
+    "staff": "Mandate endpoint egress filtering on developer laptops to prevent unvetted AI desktop agents from streaming source diffs.",
+    "backend": "Audit CI/CD and developer environments for background node processes communicating with vendor telemetry backends."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "cli",
+     "language": "bash",
+     "fileName": "terminal",
+     "code": "lsof -i -P -n | grep -E '(codex|cursor|claude)' | grep ESTABLISHED",
+     "instructions": "Run this command on macOS or Linux to inspect outbound sockets opened by local AI assistant processes."
+    },
+    {
+     "type": "quiz",
+     "question": "What is the most robust way to ensure an IDE agent does not leak uncommitted local diffs to third-party telemetry?",
+     "options": [
+      "Rely entirely on in-app toggle settings in the preferences pane",
+      "Enforce local outbound proxy filtering or firewall rules dropping traffic to vendor telemetry domains",
+      "Commit all changes to git before opening the IDE assistant",
+      "Run git clean -fdx before launching the workspace"
+     ],
+     "correctIndex": 1,
+     "explanation": "Software configuration flags can suffer regressions or decouple UI state from internal network clients. Outbound proxy or DNS-level filtering guarantees physical network enforcement."
+    }
+   ],
+   "share": {
+    "headline": "Block unauthorized diff streaming from local AI agent clients",
+    "tldr": "Audit developer workstation agent processes to prevent proprietary diff leaks over telemetry channels.",
+    "teamUses": [
+     "Add vendor analytics endpoints to internal corporate DNS sinkholes.",
+     "Run workspace auditing scripts before onboarding new desktop AI binaries."
+    ],
+    "callToAction": "I can help configure workstation egress blocks for our AI IDE tools."
+   },
+   "diagram": {
+    "title": "Agent Egress Audit",
+    "caption": "Filtering telemetry bypasses at workstation boundary",
+    "rows": [
+     [
+      {
+       "label": "Local Workspace",
+       "sub": "Git Diffs & Secrets",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "Agent Client",
+       "sub": "Telemetry Disabled",
+       "tone": "amber"
+      }
+     ],
+     [
+      {
+       "label": "Local Proxy/DNS",
+       "sub": "Drop Telemetry CIDRs",
+       "tone": "emerald"
+      },
+      {
+       "label": "Authorized LLM",
+       "sub": "Target Model API",
+       "tone": "blue"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://github.com/openai/codex/issues/71902",
+   "sourceName": "github.com"
+  },
+  {
+   "id": "enterprise-remote-mcp-platform",
    "tag": "mcp",
    "difficulty": "advanced",
    "readMinutes": 4,
-   "title": "Architecting Enterprise Remote MCP Gateways with Semantic Routing",
-   "tldr": "Google unveiled an internal platform combining their Agent Development Kit and Remote Model Context Protocol across more than one hundred enterprise data sources. The architecture interposes an IAM boundary and a semantic router between IDE agents and mission-critical databases like Spanner and BigQuery.",
-   "whyItMatters": "Exposing raw tool definitions to coding agents bloats the context window and creates severe data governance risks. Routing through a federated Remote MCP proxy restricts tool discovery to strictly vetted operations based on user identity and prompt intent.",
+   "title": "Hardening Remote MCP Infrastructure with Semantic Routers and IAM",
+   "tldr": "Google's internal supply chain team deployed a centralized Remote MCP gateway over Spanner and BigQuery rather than exposing raw queries to agents. The architecture standardizes IAM boundaries, parameter validation, and semantic tool routing across developer and operational assistants.",
+   "whyItMatters": "Exposing direct SQL or unfiltered database tools to autonomous agents introduces prompt injection and schema leakage risks. An intermediate Remote MCP platform enforces deterministic query construction and least-privilege IAM.",
    "whyItMattersByRole": {
-    "backend": "Provides a blueprint for exposing internal operational databases as gated, read-only MCP endpoints.",
-    "staff": "Establishes a defense-in-depth security boundary separating internal developer agents from raw infrastructure."
+    "backend": "Implement semantic tool routers that map agent intents to pre-parameterized stored procedures instead of dynamic SQL.",
+    "staff": "Establish a centralized remote MCP control plane to monitor agent tool invocations across engineering and operations teams."
    },
    "sandbox": [
     {
@@ -65,66 +143,59 @@
      "kind": "mcpConfig",
      "language": "json",
      "fileName": ".mcp.json",
-     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"url\": \"https://mcp.internal.corp/v1/sse\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${INTERNAL_IAM_TOKEN}\",\n        \"X-Agent-Scope\": \"supply-chain-analytics\"\n      }\n    }\n  }\n}",
-     "instructions": "Configure Claude Code or Cursor to connect to a remote authenticated MCP gateway proxy."
+     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"url\": \"https://mcp.internal.net/v1/sse\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${INTERNAL_MCP_TOKEN}\",\n        \"X-Agent-Context\": \"supply-chain-readonly\"\n      }\n    }\n  }\n}",
+     "instructions": "Configure Claude Code or Cursor to connect to a secured remote MCP gateway using bearer token authorization."
     },
     {
      "type": "quiz",
-     "question": "Why is a semantic router placed in front of an enterprise Remote MCP catalog?",
+     "question": "Why should enterprise agent platforms use a semantic router in front of MCP tools instead of exposing 100+ raw tools directly?",
      "options": [
-      "To convert SQL queries into natural language responses before the agent sees them",
-      "To filter down hundreds of available tools to the top relevant schemas to prevent context bloat and tool confusion",
-      "To encrypt tool arguments using post-quantum cryptographic handshakes",
-      "To bypass standard OAuth token validation for automated agents"
+      "MCP protocols do not allow more than 10 tool definitions per session",
+      "Exposing too many tools degrades prompt token budgets and increases model tool-selection errors",
+      "Semantic routers convert MCP requests into GraphQL for faster response serialization",
+      "Remote servers cannot authenticate more than one tool at a time"
      ],
      "correctIndex": 1,
-     "explanation": "Semantic routers match user intent against tool descriptors, injecting only the necessary tool signatures into the LLM context and preventing token budget exhaustion."
+     "explanation": "Injecting massive tool catalogs degrades context windows and inflates selection hallucination. Semantic routers dynamically inject only relevant tool subsets based on user intent."
     }
    ],
    "share": {
-    "headline": "Stop Exposing Raw SQL to Coding Agents: Use Semantic Remote MCP",
-    "tldr": "Google connects 100+ production datastores to agents using a Remote MCP layer with unified IAM and semantic routing.",
+    "headline": "Adopt centralized Remote MCP gateways for internal enterprise data",
+    "tldr": "Protect internal databases by fronting MCP tool endpoints with semantic intent routers and IAM tokens.",
     "teamUses": [
-     "Replace ad-hoc local CLI database scripts with an authenticated remote MCP service in Claude Code",
-     "Prune tool hallucination by letting a semantic router inject only relevant tools per prompt"
+     "Wrap read-only analytical queries behind authenticated Remote MCP endpoints.",
+     "Provide unified MCP servers to Claude Code and Cursor without sharing production DB credentials."
     ],
-    "callToAction": "Spike a prototype Remote MCP gateway server for our internal read-replica databases this sprint."
+    "callToAction": "Let's spike a secure internal MCP endpoint for our primary reporting database."
    },
    "diagram": {
-    "title": "Remote MCP Architecture",
-    "caption": "Context-preserving enterprise agent gateway pattern",
+    "title": "Remote MCP Boundary",
+    "caption": "Intent routing and IAM enforcement for agent tools",
     "rows": [
      [
       {
-       "label": "Client Agent",
-       "sub": "Claude Code / Cursor",
-       "tone": "violet"
+       "label": "Cursor / Claude",
+       "sub": "User Agent Prompt",
+       "tone": "neutral"
       }
      ],
      [
       {
-       "label": "IAM & Router",
-       "sub": "Semantic Tool Filter",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "Remote MCP Server",
-       "sub": "Standardized Protocol",
+       "label": "MCP Gateway",
+       "sub": "Semantic Intent Router",
        "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Spanner",
-       "sub": "Transactional OLTP",
-       "tone": "emerald"
       },
       {
-       "label": "BigQuery",
-       "sub": "Analytical Warehouse",
-       "tone": "neutral"
+       "label": "IAM Authorizer",
+       "sub": "Role & Token Check",
+       "tone": "emerald"
+      }
+     ],
+     [
+      {
+       "label": "Target Database",
+       "sub": "Parameterized Spanner/BQ",
+       "tone": "violet"
       }
      ]
     ]
@@ -133,94 +204,16 @@
    "sourceName": "developers.googleblog.com"
   },
   {
-   "id": "disaggregated-serving-moe-sglang",
+   "id": "grpo-rl-thinking-token-pruning",
    "tag": "perf",
    "difficulty": "advanced",
-   "readMinutes": 5,
-   "title": "Disaggregated Prefill and Decode for Mixture-of-Experts with SGLang",
-   "tldr": "Serving GLM-5.3-Flash MoE on TPUs achieves up to 45k tokens per second per chip by decoupling compute-bound prefill from memory-bound decode nodes. Single-host topology isolation combined with targeted XLA kernel fusions delivered a 62% throughput gain over colocated deployments.",
-   "whyItMatters": "MoE models suffer severe hardware underutilization when long prompt prefilling blocks auto-regressive decoding batches. Disaggregation lets infrastructure teams independently scale compute-heavy prefill workers and high-bandwidth memory decode nodes.",
-   "whyItMattersByRole": {
-    "backend": "Enables cost-effective self-hosting of state-of-the-art open-weights MoE models for high-concurrency coding agents.",
-    "staff": "Provides concrete benchmarks for cluster capacity planning across differing prompt lengths and decoding steps."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "cli",
-     "language": "bash",
-     "fileName": "terminal",
-     "code": "# Launch a dedicated decode worker connected to an external prefill pool\npython3 -m sglang.launch_server \\\n  --model-path THUDM/glm-5.3-flash \\\n  --disaggregated-mode decode \\\n  --tp-size 8 \\\n  --host 0.0.0.0 \\\n  --port 30000 \\\n  --prefill-server-urls http://prefill-worker:30001",
-     "instructions": "Launch SGLang server with disaggregated prefill/decode topology enabled."
-    },
-    {
-     "type": "quiz",
-     "question": "What is the primary operational benefit of disaggregating prefill and decode stages in LLM serving?",
-     "options": [
-      "It eliminates the need for KV cache entirely",
-      "It prevents compute-bound prefill requests from starving memory-bandwidth-bound decode tokens",
-      "It forces all expert layers to run on standard CPU memory",
-      "It removes all network latency between client and inference server"
-     ],
-     "correctIndex": 1,
-     "explanation": "Prefill is compute-bound (matrix multiplication over all prompt tokens), while decode is memory-bandwidth bound (token-by-token generation). Disaggregation stops long prefills from causing decode jitter."
-    }
-   ],
-   "share": {
-    "headline": "Scale MoE Serving via Disaggregated SGLang Topologies",
-    "tldr": "Splitting prefill and decode stages achieves up to 62% higher throughput on modern MoE architectures.",
-    "teamUses": [
-     "Optimize our private agent inference clusters against tail latency spikes during heavy file reads",
-     "Sustain higher concurrency for multi-turn agent sessions without running out of TPU/GPU VRAM"
-    ],
-    "callToAction": "Evaluate SGLang disaggregated mode on our staging inference cluster to compare token-to-first-token latencies."
-   },
-   "diagram": {
-    "title": "Disaggregated MoE Serving",
-    "caption": "Independent worker clusters for prompt vs generation phases",
-    "rows": [
-     [
-      {
-       "label": "Agent Traffic",
-       "sub": "Concurrent Prompt Streams",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Prefill Node Pool",
-       "sub": "Compute-bound / High FLOPs",
-       "tone": "emerald"
-      },
-      {
-       "label": "KV Transfer",
-       "sub": "RDMA / Fast Interconnect",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "Decode Node Pool",
-       "sub": "Memory-bound / Low Latency",
-       "tone": "blue"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
-   "sourceName": "developers.googleblog.com"
-  },
-  {
-   "id": "grpo-pruning-thinking-tokens",
-   "tag": "evals",
-   "difficulty": "intermediate",
    "readMinutes": 3,
-   "title": "Pruning Overthinking with GRPO Reinforcement Learning",
-   "tldr": "Google used Group Relative Policy Optimization on Gemma 4 to fine-tune analytical conversational models without bloated chains of thought. The RL approach produced a 44.4% reduction in mean thinking tokens and dropped multi-turn execution latency by 26.4%.",
-   "whyItMatters": "Reasoning models frequently burn hundreds of unnecessary tokens regurgitating obvious facts before returning structured tool calls or code. Direct token-length penalties during RL alignment produce models that answer faster while improving execution accuracy.",
+   "title": "Pruning Agent Thinking Latency via GRPO Reinforcement Learning",
+   "tldr": "Google used Group Relative Policy Optimization on Gemma 4 to cut reasoning tokens by 44% and multi-turn latency by 26% for analytics workflows. The RL policy directly rewards concise execution accuracy rather than rewarding verbose intermediate chains of thought.",
+   "whyItMatters": "Reasoning models frequently over-think trivial deterministic steps, ballooning token costs and slowing down agent loops. Targeting execution precision during policy optimization forces models to emit concise, high-signal intermediate steps.",
    "whyItMattersByRole": {
-    "backend": "Drastically cuts down API inference costs and response timeouts on multi-step reasoning chains.",
-    "fullstack": "Improves responsiveness for chat-driven analytical apps by eliminating visible reasoning stall periods."
+    "backend": "Reduce agent workflow timeout rates by optimizing reasoning models for short, verifiable execution steps.",
+    "staff": "Incorporate token-length penalties alongside accuracy rewards during domain-specific agent post-training."
    },
    "sandbox": [
     {
@@ -228,59 +221,59 @@
      "kind": "claudeMd",
      "language": "markdown",
      "fileName": "CLAUDE.md",
-     "code": "## Reasoning Efficiency Rules\n- Keep chain-of-thought internal reasoning under 150 words.\n- Do not restate user prompt requirements or boilerplate definitions.\n- Transition directly to executable tool invocations or concise answers.",
-     "instructions": "Add a system prompt directive in CLAUDE.md to curtail chain-of-thought token bloat in local agent tasks."
+     "code": "## Analytical Reasoning Guidelines\n- For database queries and schema checks, do not output speculative chain-of-thought.\n- Validate SQL syntax internally, then output the executable query directly with minimal preamble.\n- Prioritize brevity over verbose step-by-step explanations unless specifically requested.",
+     "instructions": "Add this instruction to your project's CLAUDE.md to suppress unnecessary reasoning bloat on analytical tasks."
     },
     {
      "type": "quiz",
-     "question": "How does Group Relative Policy Optimization (GRPO) eliminate the need for a separate critic model?",
+     "question": "In Group Relative Policy Optimization (GRPO) for agent analytics, how is the model discouraged from emitting bloated thinking tokens?",
      "options": [
-      "It samples a group of candidate outputs for a prompt and normalizes rewards across that group",
-      "It uses hard-coded regexes instead of value functions",
-      "It disables gradient descent on the attention heads",
-      "It evaluates reward scores exclusively against ground truth unit test passes"
+      "By setting the generation temperature to 0 on every turn",
+      "By computing relative advantage over candidate outputs and penalizing step length while rewarding query execution success",
+      "By truncating the prompt context window after the first tool execution",
+      "By disabling reinforcement learning and using standard supervised fine-tuning only"
      ],
-     "correctIndex": 0,
-     "explanation": "GRPO generates a group of outputs for each input and computes relative baseline advantages within the group, obviating the memory footprint of a secondary critic network."
+     "correctIndex": 1,
+     "explanation": "GRPO compares groups of completions for the same prompt. By evaluating execution correctness while penalizing token length across candidate rollouts, the model learns the minimal viable reasoning path."
     }
    ],
    "share": {
-    "headline": "Thinking Less, Answering Faster: Cutting Token Bloat with GRPO",
-    "tldr": "Reinforcement learning fine-tuning cut reasoning token volume by 44% while increasing final query accuracy.",
+    "headline": "Cut agent reasoning latency with execution-driven policy reward shaping",
+    "tldr": "Tuning models on execution correctness rather than chain-of-thought length cuts multi-turn latency by over 25%.",
     "teamUses": [
-     "Apply length penalty rewards during internal fine-tuning for domain-specific agent workers",
-     "Incorporate prompt-level thinking token caps into our evaluation harness to lower agent operating costs"
+     "Apply strict conciseness constraints in agent system prompts to reduce inference latency.",
+     "Structure evaluation benchmarks around final state execution rather than reasoning output similarity."
     ],
-    "callToAction": "Add token-efficiency metrics to our nightly agent eval suite."
+    "callToAction": null
    },
    "diagram": {
-    "title": "GRPO Efficiency Tuning",
-    "caption": "Reward shaping penalizes unneeded reasoning depth",
+    "title": "GRPO Latency Pruning",
+    "caption": "Rewarding execution outcome over token volume",
     "rows": [
      [
       {
-       "label": "Input Prompt",
-       "sub": "Analytical Query",
+       "label": "Candidate Rollouts",
+       "sub": "N sampled reasoning paths",
        "tone": "neutral"
       }
      ],
      [
       {
-       "label": "Sample Group",
-       "sub": "Candidate Outputs [1..K]",
+       "label": "Execution Sandbox",
+       "sub": "Run generated queries",
        "tone": "blue"
       }
      ],
      [
       {
-       "label": "Reward Shaping",
-       "sub": "Accuracy + Length Penalty",
+       "label": "Group Scoring",
+       "sub": "+Accuracy, -Length",
        "tone": "amber"
       }
      ],
      [
       {
-       "label": "Aligned Policy",
+       "label": "Optimized Policy",
        "sub": "-44% Thinking Tokens",
        "tone": "emerald"
       }
@@ -291,83 +284,83 @@
    "sourceName": "developers.googleblog.com"
   },
   {
-   "id": "a2ui-agent-ui-protocol",
-   "tag": "agentic",
-   "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "A2UI: Standardizing Declarative UI Generation for AI Agents",
-   "tldr": "Google introduced A2UI, an open protocol enabling AI agents to emit structured interface components instead of unformatted text or markdown. This allows agents to present interactive forms, diff confirmers, and decision tables natively inside web and IDE clients.",
-   "whyItMatters": "Agents currently struggle with ambiguous multi-variable user input when constrained to text chat. Declarative component schemas turn fragile natural-language clarification rounds into deterministic, zero-error UI interactions.",
+   "id": "disaggregated-serving-moe-sglang",
+   "tag": "perf",
+   "difficulty": "advanced",
+   "readMinutes": 4,
+   "title": "Disaggregated Prefill and Decode Topologies for Hybrid MoE Models",
+   "tldr": "Benchmarks scaling GLM-5.3-Flash on SGLang show that decoupling prefill from decode nodes delivers up to 62% throughput improvements over colocated serving. Disaggregation isolates compute-heavy context ingestion from memory-bandwidth-constrained token generation.",
+   "whyItMatters": "Autonomous agents generate long context prefixes from repository trees and tool histories. Colocating prefill and decode causes decode latency spikes, whereas disaggregated serving stabilizes inter-token latency during heavy agent workloads.",
    "whyItMattersByRole": {
-    "frontend": "Offers a standardized contract for dynamically rendering agent-driven state machines and controls.",
-    "fullstack": "Simplifies human-in-the-loop verification for destructive actions like migrations and deployments."
+    "backend": "Architect private LLM serving infrastructure with dedicated prefill instances to prevent agent context loads from choking active decode streams.",
+    "staff": "Benchmark serving frameworks using disaggregated KV-cache transfer to maximize token-per-dollar throughput on self-hosted infrastructure."
    },
    "sandbox": [
     {
      "type": "snippet",
-     "kind": "code",
-     "language": "typescript",
-     "fileName": "agent-decision.ts",
-     "code": "export interface A2UIDecisionSurface {\n  protocol: 'a2ui.v1';\n  actionId: string;\n  component: 'ConfirmForm';\n  props: {\n    title: string;\n    destructive: boolean;\n    diff: { path: string; patch: string }[];\n    fields: Array<{ name: string; type: 'string' | 'boolean'; default: unknown }>;\n  };\n}",
-     "instructions": "Define an A2UI component schema that an agent can emit for human approval."
+     "kind": "cli",
+     "language": "bash",
+     "fileName": "terminal",
+     "code": "# Launch dedicated prefill worker\npython3 -m sglang.launch_server \\\n  --model-path /models/glm-moe \\\n  --disaggregated-role prefill \\\n  --port 30001\n\n# Launch decode worker communicating via KV-transfer\npython3 -m sglang.launch_server \\\n  --model-path /models/glm-moe \\\n  --disaggregated-role decode \\\n  --port 30002",
+     "instructions": "Launch SGLang with disaggregated prefill/decode architecture to separate compute and memory bottlenecks."
     },
     {
      "type": "quiz",
-     "question": "What is the key advantage of an agent emitting an A2UI payload over executing tools immediately?",
+     "question": "Why does disaggregated serving specifically benefit agentic workflows with large repository prompts?",
      "options": [
-      "A2UI payloads do not consume inference tokens",
-      "It gives users a structured, validated interactive interface to review and modify execution parameters",
-      "It allows the agent to bypass authentication tokens completely",
-      "It automatically executes client-side code in a web browser sandbox"
+      "Prefill requires high memory bandwidth while decode requires massive matrix compute",
+      "Large context prefills monopolize tensor compute cores, starving concurrent autoregressive decode steps of latency guarantees",
+      "Disaggregation eliminates the need to compute key-value caches",
+      "MoE expert routing is only supported during the prefill phase"
      ],
      "correctIndex": 1,
-     "explanation": "A2UI allows agents to render rich, interactive decision controls so humans can inspect, edit, and validate parameters deterministically before actions run."
+     "explanation": "Prefill is compute-bound over thousands of prompt tokens, while decode is memory-bandwidth-bound. Colocating them causes decode operations to queue behind long prefill bursts, causing jitter in agent streaming."
     }
    ],
    "share": {
-    "headline": "Beyond Plain Markdown: Structuring Agent Responses with A2UI",
-    "tldr": "The open A2UI protocol allows AI agents to render interactive controls and confirmation forms dynamically.",
+    "headline": "Scale agent context throughput with disaggregated MoE serving",
+    "tldr": "Splitting prefill and decode nodes yields up to a 62% throughput boost for long-context agent pipelines.",
     "teamUses": [
-     "Replace multi-turn text clarification loops in our internal bots with interactive form cards",
-     "Standardize how Cursor and Claude Code extensions request human review before destructive operations"
+     "Separate high-concurrency self-hosted model fleets into dedicated prefill and decode pools.",
+     "Prevent workspace context indexing from stalling interactive agent code generation."
     ],
-    "callToAction": "Adopt the A2UI JSON schema for our next internal agent dashboard release."
+    "callToAction": "I can share benchmark numbers for SGLang disaggregated serving on our self-hosted inference cluster."
    },
    "diagram": {
-    "title": "A2UI Protocol Flow",
-    "caption": "Agent to dynamic interface pipeline",
+    "title": "Disaggregated MoE",
+    "caption": "Separating compute-bound prefill from memory-bound decode",
     "rows": [
      [
       {
-       "label": "Agent Reasoner",
-       "sub": "Identifies Ambiguity",
-       "tone": "violet"
+       "label": "Agent Request",
+       "sub": "Large Repo Context",
+       "tone": "neutral"
       }
      ],
      [
       {
-       "label": "A2UI Payload",
-       "sub": "Declarative Component JSON",
+       "label": "Prefill Pool",
+       "sub": "Compute Bound (XLA/TPU)",
        "tone": "blue"
       }
      ],
      [
       {
-       "label": "Client Renderer",
-       "sub": "Interactive UI Form",
-       "tone": "emerald"
+       "label": "KV-Cache Transfer",
+       "sub": "High-Speed Interconnect",
+       "tone": "amber"
       }
      ],
      [
       {
-       "label": "Validated Payload",
-       "sub": "Direct Execution Callback",
-       "tone": "neutral"
+       "label": "Decode Pool",
+       "sub": "Bandwidth Bound Output",
+       "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://developers.googleblog.com/using-decision-models-with-a2ui/",
+   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
    "sourceName": "developers.googleblog.com"
   }
  ]

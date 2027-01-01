@@ -1,63 +1,141 @@
 {
- "id": "briefing-2027-01-01-vi",
- "date": "2027-01-01T00:00:00.000",
- "headline": "Enterprise Remote MCP, MoE Disaggregation và GRPO Reasoning",
+ "id": "briefing-2027-01-02-vi",
+ "date": "2027-01-02T00:00:00.000",
+ "headline": "Remote MCP Gateways, Reasoning Pruning, Leak Audits & MoE Serving",
  "audioUri": "today.vi.mp3",
- "durationMs": 151880,
+ "durationMs": 187980,
  "keyTakeaways": [
-  "Tách biệt cơ chế khám phá tool của agent với quyền truy cập database cốt lõi bằng cách sử dụng các proxy Remote Model Context Protocol tích hợp IAM và semantic router.",
-  "Tách rời topology prefill và decode khi serve các model Mixture-of-Experts nhằm tối đa hóa throughput của token và loại bỏ tình trạng thiếu hụt compute.",
-  "Sử dụng Group Relative Policy Optimization để phạt các thinking token dư thừa và giảm latency của conversational agent tới 26%."
+  "Bảo mật các coding agent cục bộ bằng cách audit các socket telemetry chạy nền và các quy tắc egress để chống rò rỉ git diff.",
+  "Tách rời các enterprise MCP tool đằng sau các semantic router và ranh giới IAM thay vì expose trực tiếp các database endpoint.",
+  "Cắt giảm overhead reasoning trong các production model bằng reinforcement learning dựa trên độ chính xác thực thi thay vì độ dài raw chain-of-thought."
  ],
  "transcript": [
   {
    "startMs": 0,
-   "title": "Intro",
-   "text": "Chào mừng đến với NiHi A.I., bản tin kỹ thuật hàng ngày dành cho các kỹ sư cấp cao làm việc với Claude Code, Cursor và các hệ thống multi-agent. Hôm nay, chúng ta sẽ phân tích kiến trúc Model Context Protocol cấp độ enterprise ở quy mô của Google, việc tách rời prefill và decode cho inference của Mixture-of-Experts, cắt tỉa thinking token bằng reinforcement learning, và giao thức Agent-to-User-Interface."
+   "title": "Mở đầu",
+   "text": "Chào mừng đến với NiHi A.I., bản tin kỹ thuật hàng ngày dành cho các senior engineer đang ship sản phẩm với Claude Code, Cursor và các hệ thống autonomous agent. Hôm nay chúng ta sẽ phân tích một lỗ hổng rò rỉ telemetry nghiêm trọng trong các desktop developer agent, các bài học kiến trúc từ việc triển khai Remote MCP cấp doanh nghiệp, các kỹ thuật reinforcement learning để giảm thiểu latency do suy nghĩ quá mức, và các topology serving phân tách cho các mô hình Mixture of Experts. Chúng ta bắt đầu ngay nhé."
   },
   {
-   "startMs": 22180,
-   "title": "Enterprise Remote MCP",
-   "text": "Đầu tiên, Google đã chi tiết hóa kiến trúc agent cho chuỗi cung ứng nội bộ của họ được xây dựng trên nền tảng Model Context Protocol. Thay vì để các coding agent và bot vận hành kết nối trực tiếp với Spanner hoặc BigQuery, họ đã giới thiệu một nền tảng Remote M C P tập trung. Ranh giới quản lý danh tính và quyền truy cập kết hợp với semantic router hướng ngữ nghĩa, đảm bảo các agent chỉ nhìn thấy các tool liên quan đến context trong khi vẫn áp dụng các template truy vấn mang tính tất định nghiêm ngặt."
+   "startMs": 27160,
+   "title": "Audit Telemetry của Codex",
+   "text": "Đầu tiên là một cảnh báo bảo mật khẩn cấp cho các team đang triển khai desktop coding assistant. Một issue được tạo trên Codex Desktop cho thấy các raw git diff đang được gửi đến các remote telemetry collector ngay cả khi các nút bật/tắt product analytics đã bị vô hiệu hóa rõ ràng. Đối với các codebase độc quyền, git diff chứa các secret chưa được che giấu, IP nội bộ và business logic nhạy cảm. Cho đến khi một bản vá upstream xác nhận sự im lặng tuyệt đối của mạng, các platform engineer nên thực thi việc lọc gói tin egress hoặc blocklist ở tầng proxy nhắm vào các endpoint thu thập analytics ở vành đai máy của developer."
   },
   {
-   "startMs": 46650,
-   "title": "Disaggregated MoE Serving",
-   "text": "Tiếp theo, các team S G Lang và Torch T P U đã minh họa cách việc serving phân rã (disaggregated serving) gia tăng sức mạnh cho các model Mixture-of-Experts lai như G L M 5.3 Flash. Việc chạy prefill nặng về bộ nhớ và decode nhạy cảm với latency trên cùng một node gây ra tranh chấp tài nguyên trầm trọng. Bằng cách tách các node prefill khỏi các node decode trên các topology single-host chuyên biệt, throughput đã tăng vọt tới 62%, đạt 45.000 token mỗi giây trên mỗi chip."
+   "startMs": 60590,
+   "title": "Google Remote MCP Platform",
+   "text": "Tiếp theo, Google đã công bố các pattern kiến trúc từ nền tảng supply chain agent nội bộ của họ được xây dựng trên Model Context Protocol. Thay vì kết nối trực tiếp developer IDE agent với các bảng Spanner hoặc BigQuery bên dưới, Google đã chèn một lớp ranh giới Agent Development Kit. Lớp này tích hợp gateway quản lý danh tính và quyền truy cập (IAM) kết hợp với semantic router ưu tiên concept. Các coding agent truy vấn các domain intent cấp cao, trong khi remote MCP gateway xử lý việc xây dựng truy vấn được tham số hóa, che giấu schema và kiểm soát truy cập nghiêm ngặt."
   },
   {
-   "startMs": 73440,
-   "title": "Pruning Thinking Tokens",
-   "text": "Thứ ba, việc suy nghĩ quá mức (overthinking) ở các model reasoning là một điểm nghẽn tốn kém trong môi trường production. Google đã áp dụng Group Relative Policy Optimization trên Gemma 4 bằng cách sử dụng framework Tunix trên Cloud T P U v6e. Bằng cách thưởng trực tiếp cho các chuỗi suy luận súc tích nhưng vẫn tạo ra các câu lệnh có cấu trúc chính xác, họ đã giảm hơn 44% số lượng thinking token trung bình và giảm 26% latency phân tích nhiều lượt (multi-turn)."
+   "startMs": 90340,
+   "title": "Cắt tỉa Reasoning Token bằng RL",
+   "text": "Thứ ba, các engineering team fine-tune open weights cho các tác vụ phân tích cấu trúc thường gặp phải bài toán thuế latency reasoning, nơi các model tạo ra các chain-of-thought nội bộ cồng kềnh cho các truy vấn đơn giản. Các nhà nghiên cứu của Google đã chứng minh việc sử dụng Group Relative Policy Optimization trên các Trillium TPU để train Gemma 4. Bằng cách thưởng cho độ chính xác thực thi thay vì số bước trung gian, team đã đạt được mức giảm 44% token suy nghĩ và cắt giảm 26% multi-turn latency mà không làm hy sinh độ chính xác khi thực thi."
   },
   {
-   "startMs": 98870,
-   "title": "Agent to User Interface",
-   "text": "Cuối cùng, giao thức A 2 U I mã nguồn mở mới giải quyết hạn chế của output agent chỉ có văn bản. Thay vì buộc các agent human-in-the-loop xuất ra markdown hoặc JSON thô, A 2 U I cho phép các agent phát ra các widget tương tác khai báo (declarative) một cách động. Điều này cho phép các kỹ sư phê duyệt các migration database, diff và tinh chỉnh tham số trực tiếp trong giao diện người dùng client native."
+   "startMs": 119290,
+   "title": "Phân tách Serving của MoE",
+   "text": "Cuối cùng, serving các kiến trúc Mixture of Experts lớn dưới mức độ đồng thời cao đòi hỏi phải tách giai đoạn prefill ra khỏi giai đoạn decode. Các benchmark trên phần cứng Ironwood sử dụng SGLang chứng minh rằng việc phân tách context prefill bị giới hạn về compute khỏi token generation bị giới hạn về memory bandwidth giúp tăng throughput serving lên tới 62%. Các custom kernel fusion cho việc định tuyến lai giúp giữ throughput trên mỗi chip gần mức 45.000 token mỗi giây, thiết lập một bản thiết kế chuẩn cho các team tự host các inference engine cho agent cục bộ."
   },
   {
-   "startMs": 119820,
-   "title": "Takeaways",
-   "text": "Dưới đây là các ý chính cần ghi nhớ. Một: không bao giờ expose trực tiếp tool database cho client agent; hãy gói gọn chúng trong các remote M C P gateway với bộ lọc ngữ nghĩa. Hai: tối ưu hóa các agent swarm có throughput cao bằng cách tách rời các cluster serving prefill và decode. Ba: tinh chỉnh các model reasoning nội bộ bằng các hình phạt reinforcement learning đối với tình trạng phình to token."
+   "startMs": 149840,
+   "title": "Điểm chính",
+   "text": "Tổng kết lại ngày hôm nay: thứ nhất, hãy kiểm tra các workstation của developer trong team để đảm bảo các local coding assistant không làm rò rỉ các diff đã staging vượt qua cài đặt opt-out của bạn. Thứ hai, hãy trừu tượng hóa các enterprise MCP tool của bạn đằng sau các semantic gateway thay vì expose trực tiếp kết nối database vào prompt của model. Thứ ba, hãy phạt các reasoning token không cần thiết trong quá trình policy optimization để làm cho các vòng lặp production agent nhanh hơn và rẻ hơn."
   },
   {
-   "startMs": 141170,
-   "title": "Outro",
-   "text": "Đó là nội dung khép lại số phát sóng hôm nay của NiHi A.I. Hãy xem phần ghi chú bản tin bên dưới để có cấu hình tool chạy được và các sơ đồ kiến trúc. Chúc các bạn code vui vẻ và hẹn gặp lại vào ngày mai."
+   "startMs": 177750,
+   "title": "Kết thúc",
+   "text": "Đó là bản tin hôm nay từ NiHi A.I. Hãy kiểm tra phần show notes để lấy các cấu hình chạy được, quy tắc proxy và các template kiến trúc. Tiếp tục ship code an toàn nhé, hẹn gặp lại các bạn ngày mai."
   }
  ],
  "items": [
   {
-   "id": "google-adk-remote-mcp-platform",
+   "id": "codex-desktop-diff-telemetry-leak",
+   "tag": "agentic",
+   "difficulty": "intermediate",
+   "readMinutes": 3,
+   "title": "Audit Developer Agent để chống rò rỉ Git Diff ngầm",
+   "tldr": "Một issue trong Codex Desktop cho thấy các git diff chưa che giấu đã lọt tới các endpoint analytics mặc dù tính năng telemetry đã bị tắt. Các team chạy local coding agent phải bắt buộc áp dụng ranh giới proxy outbound để ngăn ngừa rò rỉ code độc quyền.",
+   "whyItMatters": "AI coding assistant hoạt động trực tiếp trong workspace có thể vượt qua các ranh giới tuân thủ nếu client telemetry được gắn với trạng thái workspace nội bộ thay vì metadata được ẩn danh nghiêm ngặt.",
+   "whyItMattersByRole": {
+    "staff": "Yêu cầu bắt buộc lọc egress ở endpoint trên laptop của developer để ngăn các AI desktop agent chưa được kiểm duyệt stream source diff.",
+    "backend": "Audit các môi trường CI/CD và developer để tìm các tiến trình node chạy ngầm giao tiếp với backend telemetry của bên thứ ba."
+   },
+   "sandbox": [
+    {
+     "type": "snippet",
+     "kind": "cli",
+     "language": "bash",
+     "fileName": "terminal",
+     "code": "lsof -i -P -n | grep -E '(codex|cursor|claude)' | grep ESTABLISHED",
+     "instructions": "Chạy lệnh này trên macOS hoặc Linux để kiểm tra các outbound socket được mở bởi các tiến trình AI assistant cục bộ."
+    },
+    {
+     "type": "quiz",
+     "question": "Cách nào là tối ưu nhất để đảm bảo IDE agent không làm rò rỉ các local diff chưa commit cho telemetry của bên thứ ba?",
+     "options": [
+      "Chỉ dựa hoàn toàn vào các cài đặt bật/tắt trong khung preferences của ứng dụng",
+      "Áp dụng lọc proxy outbound cục bộ hoặc quy tắc firewall để drop traffic đến các domain telemetry của nhàvendor",
+      "Commit tất cả thay đổi lên git trước khi mở IDE assistant",
+      "Chạy git clean -fdx trước khi khởi chạy workspace"
+     ],
+     "correctIndex": 1,
+     "explanation": "Các cờ cấu hình phần mềm có thể gặp lỗi hồi quy (regression) hoặc làm tách rời UI state với các mạng client nội bộ. Lọc ở tầng proxy outbound hoặc DNS đảm bảo việc thực thi ở tầng vật lý mạng."
+    }
+   ],
+   "share": {
+    "headline": "Chặn việc stream diff trái phép từ các client AI agent cục bộ",
+    "tldr": "Audit các tiến trình agent trên workstation của developer để ngăn chặn rò rỉ diff độc quyền qua các kênh telemetry.",
+    "teamUses": [
+     "Thêm các endpoint analytics của vendor vào các hố đen (sinkhole) DNS nội bộ của công ty.",
+     "Chạy các script audit workspace trước khi onboarding các binary AI desktop mới."
+    ],
+    "callToAction": "Tôi có thể hỗ trợ cấu hình chặn egress ở workstation cho các công cụ AI IDE của chúng ta."
+   },
+   "diagram": {
+    "title": "Audit Telemetry Egress của Agent",
+    "caption": "Lọc các trường hợp bypass telemetry tại ranh giới workstation",
+    "rows": [
+     [
+      {
+       "label": "Local Workspace",
+       "sub": "Git Diffs & Secrets",
+       "tone": "neutral"
+      }
+     ],
+     [
+      {
+       "label": "Agent Client",
+       "sub": "Telemetry Disabled",
+       "tone": "amber"
+      }
+     ],
+     [
+      {
+       "label": "Local Proxy/DNS",
+       "sub": "Drop Telemetry CIDRs",
+       "tone": "emerald"
+      },
+      {
+       "label": "Authorized LLM",
+       "sub": "Target Model API",
+       "tone": "blue"
+      }
+     ]
+    ]
+   },
+   "sourceUrl": "https://github.com/openai/codex/issues/71902",
+   "sourceName": "github.com"
+  },
+  {
+   "id": "enterprise-remote-mcp-platform",
    "tag": "mcp",
    "difficulty": "advanced",
    "readMinutes": 4,
-   "title": "Kiến trúc Enterprise Remote MCP Gateway với Semantic Routing",
-   "tldr": "Google đã hé lộ một nền tảng nội bộ kết hợp giữa Agent Development Kit và Remote Model Context Protocol trên hơn một trăm nguồn dữ liệu doanh nghiệp. Kiến trúc này đặt một ranh giới IAM và một semantic router ở giữa các IDE agent và các database quan trọng như Spanner và BigQuery.",
-   "whyItMatters": "Việc expose các định nghĩa tool thô cho coding agent làm phình to context window và tạo ra rủi ro quản trị dữ liệu nghiêm trọng. Định tuyến qua một proxy Remote MCP liên kết (federated) giúp giới hạn việc khám phá tool chỉ ở các thao tác đã được kiểm duyệt nghiêm ngặt dựa trên danh tính người dùng và ý định của prompt.",
+   "title": "Cố thủ hạ tầng Remote MCP với Semantic Router và IAM",
+   "tldr": "Team supply chain nội bộ của Google đã triển khai một Remote MCP gateway tập trung bên trên Spanner và BigQuery thay vì expose các raw query cho agent. Kiến trúc này chuẩn hóa các ranh giới IAM, xác thực tham số và định tuyến tool theo ngữ nghĩa xuyên suốt các developer agent và operational agent.",
+   "whyItMatters": "Expose trực tiếp các công cụ SQL hoặc database chưa được lọc cho autonomous agent sẽ dẫn đến các rủi ro prompt injection và rò rỉ schema. Một nền tảng Remote MCP trung gian sẽ đảm bảo việc xây dựng truy vấn mang tính tất định và IAM theo nguyên tắc đặc quyền tối thiểu (least-privilege).",
    "whyItMattersByRole": {
-    "backend": "Cung cấp bản thiết kế để expose các database vận hành nội bộ dưới dạng các MCP endpoint chỉ đọc được bảo vệ chặt chẽ.",
-    "staff": "Thiết lập một ranh giới bảo mật phòng thủ theo chiều sâu (defense-in-depth) tách biệt các developer agent nội bộ khỏi hạ tầng thô."
+    "backend": "Implement các semantic tool router ánh xạ các intent của agent sang các stored procedure đã được tham số hóa sẵn thay vì dynamic SQL.",
+    "staff": "Thiết lập một control plane Remote MCP tập trung để giám sát các lần invoke tool của agent qua các engineering team và operations team."
    },
    "sandbox": [
     {
@@ -65,66 +143,59 @@
      "kind": "mcpConfig",
      "language": "json",
      "fileName": ".mcp.json",
-     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"url\": \"https://mcp.internal.corp/v1/sse\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${INTERNAL_IAM_TOKEN}\",\n        \"X-Agent-Scope\": \"supply-chain-analytics\"\n      }\n    }\n  }\n}",
-     "instructions": "Cấu hình Claude Code hoặc Cursor để kết nối với một remote authenticated MCP gateway proxy."
+     "code": "{\n  \"mcpServers\": {\n    \"enterprise-gateway\": {\n      \"url\": \"https://mcp.internal.net/v1/sse\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${INTERNAL_MCP_TOKEN}\",\n        \"X-Agent-Context\": \"supply-chain-readonly\"\n      }\n    }\n  }\n}",
+     "instructions": "Cấu hình Claude Code hoặc Cursor để kết nối tới một remote MCP gateway được bảo mật bằng cơ chế xác thực bearer token."
     },
     {
      "type": "quiz",
-     "question": "Tại sao semantic router lại được đặt trước catalog Remote MCP của doanh nghiệp?",
+     "question": "Tại sao các nền tảng enterprise agent nên sử dụng semantic router ở phía trước các MCP tool thay vì expose trực tiếp hơn 100 raw tool?",
      "options": [
-      "Để chuyển đổi các câu lệnh SQL thành phản hồi ngôn ngữ tự nhiên trước khi agent nhìn thấy chúng",
-      "Để lọc hàng trăm tool có sẵn xuống các schema liên quan hàng đầu nhằm tránh làm phình context và nhầm lẫn tool",
-      "Để mã hóa các tham số tool bằng bắt tay mật mã hậu lượng tử",
-      "Để bỏ qua quá trình xác thực OAuth token tiêu chuẩn cho các automated agent"
+      "Giao thức MCP không cho phép định nghĩa quá 10 tool mỗi session",
+      "Expose quá nhiều tool sẽ làm suy giảm ngân sách token của prompt và làm tăng lỗi chọn tool của model",
+      "Semantic router chuyển đổi các request MCP sang GraphQL để serialization phản hồi nhanh hơn",
+      "Các remote server không thể xác thực quá một tool tại một thời điểm"
      ],
      "correctIndex": 1,
-     "explanation": "Semantic router khớp ý định của người dùng với các bộ mô tả tool, chỉ chèn các chữ ký tool cần thiết vào LLM context và ngăn chặn việc cạn kiệt ngân sách token."
+     "explanation": "Inject các danh mục tool khổng lồ sẽ làm suy giảm context window và thổi phồng hiện tượng ảo giác khi chọn lựa. Semantic router chỉ động inject các tập con tool phù hợp dựa trên intent của user."
     }
    ],
    "share": {
-    "headline": "Ngừng Expose SQL Thô Cho Coding Agent: Sử dụng Semantic Remote MCP",
-    "tldr": "Google kết nối hơn 100 datastore production với các agent bằng cách sử dụng lớp Remote MCP tích hợp IAM và semantic routing.",
+    "headline": "Áp dụng Remote MCP gateway tập trung cho dữ liệu nội bộ doanh nghiệp",
+    "tldr": "Bảo vệ các database nội bộ bằng cách đặt các semantic intent router và IAM token ở phía trước các endpoint MCP tool.",
     "teamUses": [
-     "Thay thế các script database CLI cục bộ dạng ad-hoc bằng dịch vụ remote MCP được xác thực trong Claude Code",
-     "Giảm thiểu tình trạng ảo giác tool của agent bằng cách cho phép semantic router chỉ chèn các tool liên quan cho mỗi prompt"
+     "Bọc các truy vấn phân tích chỉ đọc (read-only) đằng sau các endpoint Remote MCP đã được xác thực.",
+     "Cung cấp các MCP server đồng nhất cho Claude Code và Cursor mà không cần chia sẻ credential của production DB."
     ],
-    "callToAction": "Làm một bản prototype Remote MCP gateway server cho các database read-replica nội bộ của chúng ta trong sprint này."
+    "callToAction": "Hãy thử làm một bản spike cho endpoint MCP nội bộ bảo mật dành cho database báo cáo chính của chúng ta."
    },
    "diagram": {
-    "title": "Kiến trúc Remote MCP",
-    "caption": "Mẫu enterprise agent gateway bảo tồn context",
+    "title": "Ranh giới Remote MCP",
+    "caption": "Định tuyến intent và thực thi IAM cho các tool của agent",
     "rows": [
      [
       {
-       "label": "Client Agent",
-       "sub": "Claude Code / Cursor",
-       "tone": "violet"
+       "label": "Cursor / Claude",
+       "sub": "User Agent Prompt",
+       "tone": "neutral"
       }
      ],
      [
       {
-       "label": "IAM & Router",
-       "sub": "Bộ lọc Tool Ngữ nghĩa",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "Remote MCP Server",
-       "sub": "Giao thức Chuẩn hóa",
+       "label": "MCP Gateway",
+       "sub": "Semantic Intent Router",
        "tone": "blue"
-      }
-     ],
-     [
-      {
-       "label": "Spanner",
-       "sub": "OLTP Giao dịch",
-       "tone": "emerald"
       },
       {
-       "label": "BigQuery",
-       "sub": "Kho dữ liệu Phân tích",
-       "tone": "neutral"
+       "label": "IAM Authorizer",
+       "sub": "Role & Token Check",
+       "tone": "emerald"
+      }
+     ],
+     [
+      {
+       "label": "Target Database",
+       "sub": "Parameterized Spanner/BQ",
+       "tone": "violet"
       }
      ]
     ]
@@ -133,94 +204,16 @@
    "sourceName": "developers.googleblog.com"
   },
   {
-   "id": "disaggregated-serving-moe-sglang",
+   "id": "grpo-rl-thinking-token-pruning",
    "tag": "perf",
    "difficulty": "advanced",
-   "readMinutes": 5,
-   "title": "Tách rời Prefill và Decode cho Mixture-of-Experts với SGLang",
-   "tldr": "Serving GLM-5.3-Flash MoE trên TPU đạt tới 45 nghìn token mỗi giây trên mỗi chip bằng cách tách node prefill bị giới hạn compute ra khỏi node decode bị giới hạn bộ nhớ. Việc cô lập topology trên single-host kết hợp với các tối ưu XLA kernel fusion mang lại mức tăng throughput 62% so với việc deploy chung (colocated).",
-   "whyItMatters": "Các model MoE gặp tình trạng tận dụng phần cứng kém nghiêm trọng khi việc prefill prompt dài làm nghẽn các batch decode tự hồi quy (auto-regressive). Việc tách rời (disaggregation) cho phép các team hạ tầng scale độc lập các worker prefill nặng về compute và các node decode có băng thông bộ nhớ cao.",
-   "whyItMattersByRole": {
-    "backend": "Cho phép tự host hiệu quả về mặt chi phí các model MoE open-weights tân tiến nhất cho các coding agent có độ đồng thời cao.",
-    "staff": "Cung cấp các benchmark cụ thể cho việc lập kế hoạch dung lượng cluster trên các độ dài prompt và bước decode khác nhau."
-   },
-   "sandbox": [
-    {
-     "type": "snippet",
-     "kind": "cli",
-     "language": "bash",
-     "fileName": "terminal",
-     "code": "# Launch a dedicated decode worker connected to an external prefill pool\npython3 -m sglang.launch_server \\\n  --model-path THUDM/glm-5.3-flash \\\n  --disaggregated-mode decode \\\n  --tp-size 8 \\\n  --host 0.0.0.0 \\\n  --port 30000 \\\n  --prefill-server-urls http://prefill-worker:30001",
-     "instructions": "Khởi chạy SGLang server với topology tách rời prefill/decode được bật."
-    },
-    {
-     "type": "quiz",
-     "question": "Lợi ích vận hành chính của việc tách rời giai đoạn prefill và decode trong LLM serving là gì?",
-     "options": [
-      "Nó loại bỏ hoàn toàn nhu cầu sử dụng KV cache",
-      "Nó ngăn chặn các request prefill bị giới hạn compute làm đói các token decode bị giới hạn băng thông bộ nhớ",
-      "Nó buộc tất cả các layer chuyên gia (expert layer) chạy trên bộ nhớ CPU chuẩn",
-      "Nó loại bỏ mọi network latency giữa client và inference server"
-     ],
-     "correctIndex": 1,
-     "explanation": "Prefill bị giới hạn về compute (phép nhân ma trận trên tất cả các token prompt), trong khi decode bị giới hạn về băng thông bộ nhớ (tạo token từng token một). Việc tách rời ngăn các tác vụ prefill dài gây ra hiện tượng giật (jitter) khi decode."
-    }
-   ],
-   "share": {
-    "headline": "Scale MoE Serving Thông Qua Topology SGLang Tách Rời",
-    "tldr": "Việc chia tách giai đoạn prefill và decode đạt được throughput cao hơn tới 62% trên các kiến trúc MoE hiện đại.",
-    "teamUses": [
-     "Tối ưu hóa các cluster inference agent nội bộ để chống lại các đợt tăng đột biến tail latency trong quá trình đọc file nặng",
-     "Duy trì độ đồng thời cao hơn cho các phiên agent nhiều lượt mà không bị cạn kiệt VRAM TPU/GPU"
-    ],
-    "callToAction": "Đánh giá chế độ tách rời của SGLang trên cluster inference staging để so sánh latency token-to-first-token."
-   },
-   "diagram": {
-    "title": "Disaggregated MoE Serving",
-    "caption": "Các worker cluster độc lập cho pha prompt và pha generation",
-    "rows": [
-     [
-      {
-       "label": "Traffic Agent",
-       "sub": "Luồng Prompt Đồng thời",
-       "tone": "neutral"
-      }
-     ],
-     [
-      {
-       "label": "Pool Node Prefill",
-       "sub": "Giới hạn Compute / FLOPs cao",
-       "tone": "emerald"
-      },
-      {
-       "label": "Truyền KV",
-       "sub": "RDMA / Kết nối mạng tốc độ cao",
-       "tone": "amber"
-      }
-     ],
-     [
-      {
-       "label": "Decode Node Pool",
-       "sub": "Memory-bound / Low Latency",
-       "tone": "blue"
-      }
-     ]
-    ]
-   },
-   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
-   "sourceName": "developers.googleblog.com"
-  },
-  {
-   "id": "grpo-pruning-thinking-tokens",
-   "tag": "evals",
-   "difficulty": "intermediate",
    "readMinutes": 3,
-   "title": "Cắt tỉa Overthinking với GRPO Reinforcement Learning",
-   "tldr": "Google đã sử dụng Group Relative Policy Optimization trên Gemma 4 để fine-tune các model trò chuyện phân tích mà không bị phình chuỗi suy nghĩ (chain of thought). Tiếp cận RL này tạo ra mức giảm 44,4% số lượng thinking token trung bình và giảm 26,4% latency thực thi nhiều lượt.",
-   "whyItMatters": "Các model reasoning thường đốt hàng trăm token không cần thiết để nhắc lại các sự kiện hiển nhiên trước khi trả về các lệnh gọi tool có cấu trúc hoặc code. Các hình phạt trực tiếp dựa trên độ dài token trong quá trình căn chỉnh RL tạo ra các model trả lời nhanh hơn đồng thời cải thiện độ chính xác thực thi.",
+   "title": "Cắt tỉa Latency Suy nghĩ của Agent qua GRPO Reinforcement Learning",
+   "tldr": "Google đã sử dụng Group Relative Policy Optimization trên Gemma 4 để cắt giảm 44% token suy nghĩ và 26% multi-turn latency cho các workflow phân tích. Chính sách RL thưởng trực tiếp cho độ chính xác thực thi súc tích thay vì thưởng cho các chuỗi suy nghĩ trung gian dài dòng.",
+   "whyItMatters": "Các model reasoning thường suy nghĩ quá mức các bước mang tính tất định tầm thường, làm phồng chi phí token và làm chậm các vòng lặp của agent. Việc nhắm vào độ chính xác thực thi trong quá trình policy optimization buộc các model phải đưa ra các bước trung gian súc tích, có tín hiệu cao.",
    "whyItMattersByRole": {
-    "backend": "Cắt giảm mạnh chi phí inference API và thời gian timeout phản hồi trên các chuỗi reasoning nhiều bước.",
-    "fullstack": "Cải thiện độ phản hồi cho các ứng dụng phân tích điều khiển bằng chat bằng cách loại bỏ các khoảng dừng reasoning rõ rệt."
+    "backend": "Giảm tỷ lệ timeout của workflow agent bằng cách tối ưu hóa các reasoning model cho các bước thực thi ngắn và có thể kiểm chứng.",
+    "staff": "Kết hợp các hình phạt về độ dài token song song với các phần thưởng về độ chính xác trong quá trình post-training agent theo domain cụ thể."
    },
    "sandbox": [
     {
@@ -228,59 +221,59 @@
      "kind": "claudeMd",
      "language": "markdown",
      "fileName": "CLAUDE.md",
-     "code": "## Reasoning Efficiency Rules\n- Keep chain-of-thought internal reasoning under 150 words.\n- Do not restate user prompt requirements or boilerplate definitions.\n- Transition directly to executable tool invocations or concise answers.",
-     "instructions": "Thêm chỉ thị system prompt vào file CLAUDE.md để hạn chế tình trạng phình token chain-of-thought trong các tác vụ agent cục bộ."
+     "code": "## Analytical Reasoning Guidelines\n- For database queries and schema checks, do not output speculative chain-of-thought.\n- Validate SQL syntax internally, then output the executable query directly with minimal preamble.\n- Prioritize brevity over verbose step-by-step explanations unless specifically requested.",
+     "instructions": "Thêm hướng dẫn này vào file CLAUDE.md của dự án để loại bỏ phần reasoning rườm rà không cần thiết trong các tác vụ phân tích."
     },
     {
      "type": "quiz",
-     "question": "Group Relative Policy Optimization (GRPO) loại bỏ nhu cầu về một critic model riêng biệt bằng cách nào?",
+     "question": "Trong Group Relative Policy Optimization (GRPO) cho agent analytics, làm thế nào để ngăn model phát ra các thinking token cồng kềnh?",
      "options": [
-      "Nó lấy mẫu một nhóm các output ứng viên cho một prompt và chuẩn hóa phần thưởng (reward) trên nhóm đó",
-      "Nó sử dụng các biểu thức chính quy (regex) được hard-code thay vì các hàm giá trị (value function)",
-      "Nó vô hiệu hóa gradient descent trên các attention head",
-      "Nó đánh giá điểm thưởng độc quyền dựa trên việc vượt qua các unit test ground truth"
+      "Bằng cách cài đặt nhiệt độ generation (temperature) về 0 ở mọi turn",
+      "Bằng cách tính toán relative advantage trên các output ứng viên và phạt độ dài bước đồng thời thưởng cho thành công khi thực thi truy vấn",
+      "Bằng cách cắt cụt context window của prompt sau lần thực thi tool đầu tiên",
+      "Bằng cách vô hiệu hóa reinforcement learning và chỉ sử dụng supervised fine-tuning chuẩn"
      ],
-     "correctIndex": 0,
-     "explanation": "GRPO tạo ra một nhóm các output cho mỗi input và tính toán các ưu tiên cơ sở tương đối (relative baseline advantage) trong nhóm đó, loại bỏ dấu chân bộ nhớ của một network critic thứ cấp."
+     "correctIndex": 1,
+     "explanation": "GRPO so sánh các nhóm completion cho cùng một prompt. Bằng cách đánh giá tính đúng đắn khi thực thi đồng thời phạt độ dài token xuyên suốt các candidate rollout, model sẽ học được đường dẫn reasoning tối thiểu khả thi."
     }
    ],
    "share": {
-    "headline": "Nghĩ Ít Hơn, Trả Lời Nhanh Hơn: Cắt Giảm Tình Trạng Phình Token Với GRPO",
-    "tldr": "Quá trình fine-tune bằng reinforcement learning đã cắt giảm 44% dung lượng token suy luận trong khi vẫn tăng độ chính xác của câu lệnh cuối cùng.",
+    "headline": "Cắt giảm latency reasoning của agent với policy reward shaping dựa trên việc thực thi",
+    "tldr": "Tuning model dựa trên tính đúng đắn khi thực thi thay vì độ dài chain-of-thought giúp cắt giảm multi-turn latency hơn 25%.",
     "teamUses": [
-     "Áp dụng phần thưởng phạt độ dài (length penalty) trong quá trình fine-tune nội bộ cho các worker agent chuyên biệt theo domain",
-     "Đưa giới hạn thinking token ở cấp độ prompt vào bộ công cụ eval để hạ thấp chi phí vận hành agent"
+     "Áp dụng các ràng buộc về độ súc tích nghiêm ngặt trong system prompt của agent để giảm inference latency.",
+     "Xây dựng các benchmark eval xoay quanh việc thực thi state cuối cùng thay vì độ tương đồng của output reasoning."
     ],
-    "callToAction": "Thêm các metric hiệu suất token vào bộ eval agent chạy hàng đêm của chúng ta."
+    "callToAction": null
    },
    "diagram": {
-    "title": "Tinh chỉnh hiệu suất GRPO",
-    "caption": "Reward shaping phạt độ sâu suy luận không cần thiết",
+    "title": "Cắt tỉa Latency bằng GRPO",
+    "caption": "Thưởng cho kết quả thực thi thay vì thể tích token",
     "rows": [
      [
       {
-       "label": "Input Prompt",
-       "sub": "Câu lệnh Phân tích",
+       "label": "Candidate Rollouts",
+       "sub": "N sampled reasoning paths",
        "tone": "neutral"
       }
      ],
      [
       {
-       "label": "Nhóm Mẫu",
-       "sub": "Output Ứng viên [1..K]",
+       "label": "Execution Sandbox",
+       "sub": "Run generated queries",
        "tone": "blue"
       }
      ],
      [
       {
-       "label": "Reward Shaping",
-       "sub": "Độ chính xác + Phạt Độ dài",
+       "label": "Group Scoring",
+       "sub": "+Accuracy, -Length",
        "tone": "amber"
       }
      ],
      [
       {
-       "label": "Aligned Policy",
+       "label": "Optimized Policy",
        "sub": "-44% Thinking Tokens",
        "tone": "emerald"
       }
@@ -291,83 +284,83 @@
    "sourceName": "developers.googleblog.com"
   },
   {
-   "id": "a2ui-agent-ui-protocol",
-   "tag": "agentic",
-   "difficulty": "intermediate",
-   "readMinutes": 3,
-   "title": "A2UI: Chuẩn hóa Tạo Giao diện Khai báo cho AI Agent",
-   "tldr": "Google đã giới thiệu A2UI, một giao thức mở cho phép các AI agent phát ra các thành phần giao diện có cấu trúc thay vì văn bản chưa định dạng hoặc markdown. Điều này cho phép các agent trình bày các biểu mẫu tương tác, trình xác nhận diff và bảng quyết định một cách native bên trong các client web và IDE.",
-   "whyItMatters": "Các agent hiện đang gặp khó khăn với các đầu vào mơ hồ từ nhiều biến của người dùng khi bị giới hạn trong chat văn bản. Các schema component dạng khai báo biến các vòng làm rõ bằng ngôn ngữ tự nhiên dễ lỗi thành các tương tác UI mang tính tất định và không có lỗi.",
+   "id": "disaggregated-serving-moe-sglang",
+   "tag": "perf",
+   "difficulty": "advanced",
+   "readMinutes": 4,
+   "title": "Topology Prefill và Decode Phân Tách cho MoE Model Lai",
+   "tldr": "Các benchmark khi scale GLM-5.3-Flash trên SGLang cho thấy việc tách rời các node prefill ra khỏi decode đem lại hiệu năng cải thiện throughput lên tới 62% so với serving đặt chung (colocated). Việc phân tách giúp cô lập việc tiếp nhận context nặng về compute khỏi việc sinh token bị giới hạn về memory bandwidth.",
+   "whyItMatters": "Autonomous agent sinh ra các tiền tố context dài từ cây thư mục và lịch sử tool. Việc đặt chung prefill và decode gây ra các đỉnh decode latency, trong khi serving phân tách giúp ổn định inter-token latency trong các workload agent nặng.",
    "whyItMattersByRole": {
-    "frontend": "Cung cấp một hợp đồng chuẩn hóa để render động các state machine và điều khiển do agent điều khiển.",
-    "fullstack": "Đơn giản hóa việc xác thực human-in-the-loop đối với các hành động mang tính phá hủy như migration và deployment."
+    "backend": "Thiết kế kiến trúc hạ tầng private LLM serving với các instance prefill chuyên dụng để ngăn việc tải agent context làm nghẽn các dòng decode đang hoạt động.",
+    "staff": "Benchmark các framework serving sử dụng cơ chế truyền KV-cache phân tách để tối đa hóa throughput token-trên-đô-la trên hạ tầng tự host."
    },
    "sandbox": [
     {
      "type": "snippet",
-     "kind": "code",
-     "language": "typescript",
-     "fileName": "agent-decision.ts",
-     "code": "export interface A2UIDecisionSurface {\n  protocol: 'a2ui.v1';\n  actionId: string;\n  component: 'ConfirmForm';\n  props: {\n    title: string;\n    destructive: boolean;\n    diff: { path: string; patch: string }[];\n    fields: Array<{ name: string; type: 'string' | 'boolean'; default: unknown }>;\n  };\n}",
-     "instructions": "Định nghĩa một schema component A2UI mà agent có thể phát ra để con người phê duyệt."
+     "kind": "cli",
+     "language": "bash",
+     "fileName": "terminal",
+     "code": "# Launch dedicated prefill worker\npython3 -m sglang.launch_server \\\n  --model-path /models/glm-moe \\\n  --disaggregated-role prefill \\\n  --port 30001\n\n# Launch decode worker communicating via KV-transfer\npython3 -m sglang.launch_server \\\n  --model-path /models/glm-moe \\\n  --disaggregated-role decode \\\n  --port 30002",
+     "instructions": "Khởi chạy SGLang với kiến trúc prefill/decode phân tách để tách biệt các điểm nghẽn compute và memory."
     },
     {
      "type": "quiz",
-     "question": "Lợi thế chính của việc agent phát ra một payload A2UI so với việc thực thi tool ngay lập tức là gì?",
+     "question": "Tại sao serving phân tách lại mang lại lợi ích cụ thể cho các agentic workflow có prompt repository lớn?",
      "options": [
-      "Các payload A2UI không tiêu thụ inference token",
-      "Nó cung cấp cho người dùng một giao diện tương tác có cấu trúc, được kiểm tra để xem xét và sửa đổi các tham số thực thi",
-      "Nó cho phép agent bỏ qua hoàn toàn các token xác thực",
-      "Nó tự động thực thi code phía client trong một sandbox trên trình duyệt web"
+      "Prefill yêu cầu memory bandwidth cao trong khi decode yêu cầu tính toán ma trận lớn",
+      "Các context prefill lớn chiếm đoạt các nhân tensor compute, làm đói các bước autoregressive decode đồng thời khỏi các đảm bảo về latency",
+      "Việc phân tách loại bỏ nhu cầu phải tính toán key-value cache",
+      "MoE expert routing chỉ được hỗ trợ trong giai đoạn prefill"
      ],
      "correctIndex": 1,
-     "explanation": "A2UI cho phép các agent render các trình điều khiển quyết định phong phú, tương tác để con người có thể kiểm tra, chỉnh sửa và xác thực các tham số một cách tất định trước khi các hành động được chạy."
+     "explanation": "Prefill bị giới hạn về compute qua hàng ngàn token prompt, trong khi decode bị giới hạn về memory bandwidth. Đặt chung chúng khiến các thao tác decode phải xếp hàng sau các đợt prefill dài, gây ra hiện tượng jitter trong việc streaming của agent."
     }
    ],
    "share": {
-    "headline": "Vượt Ngoài Markdown Thuần Túy: Cấu trúc Phản hồi của Agent với A2UI",
-    "tldr": "Giao thức A2UI mở cho phép các AI agent render động các trình điều khiển tương tác và biểu mẫu xác nhận.",
+    "headline": "Scale throughput context của agent với MoE serving phân tách",
+    "tldr": "Chia nhỏ các node prefill và decode đem lại mức tăng throughput lên tới 62% cho các pipeline agent context dài.",
     "teamUses": [
-     "Thay thế các vòng lặp làm rõ bằng văn bản nhiều lượt trong các bot nội bộ bằng các thẻ biểu mẫu tương tác",
-     "Chuẩn hóa cách các extension Cursor và Claude Code yêu cầu con người xem xét trước các thao tác mang tính phá hủy"
+     "Tách các đội tàu model tự host có độ đồng thời cao thành các pool prefill và decode chuyên dụng.",
+     "Ngăn chặn việc index workspace context làm đình trệ quá trình sinh code của agent mang tính tương tác."
     ],
-    "callToAction": "Áp dụng JSON schema A2UI cho bản phát hành dashboard agent nội bộ tiếp theo của chúng ta."
+    "callToAction": "Tôi có thể chia sẻ các con số benchmark cho SGLang serving phân tách trên cụm inference tự host của chúng ta."
    },
    "diagram": {
-    "title": "Luồng Giao thức A2UI",
-    "caption": "Pipeline từ agent đến giao diện động",
+    "title": "MoE Phân Tách",
+    "caption": "Tách biệt prefill giới hạn compute khỏi decode giới hạn memory",
     "rows": [
      [
       {
-       "label": "Agent Reasoner",
-       "sub": "Xác định Sự mơ hồ",
-       "tone": "violet"
+       "label": "Agent Request",
+       "sub": "Large Repo Context",
+       "tone": "neutral"
       }
      ],
      [
       {
-       "label": "Payload A2UI",
-       "sub": "JSON Component Khai báo",
+       "label": "Prefill Pool",
+       "sub": "Compute Bound (XLA/TPU)",
        "tone": "blue"
       }
      ],
      [
       {
-       "label": "Client Renderer",
-       "sub": "Biểu mẫu UI Tương tác",
-       "tone": "emerald"
+       "label": "KV-Cache Transfer",
+       "sub": "High-Speed Interconnect",
+       "tone": "amber"
       }
      ],
      [
       {
-       "label": "Payload Đã xác thực",
-       "sub": "Callback Thực thi Trực tiếp",
-       "tone": "neutral"
+       "label": "Decode Pool",
+       "sub": "Bandwidth Bound Output",
+       "tone": "emerald"
       }
      ]
     ]
    },
-   "sourceUrl": "https://developers.googleblog.com/using-decision-models-with-a2ui/",
+   "sourceUrl": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
    "sourceName": "developers.googleblog.com"
   }
  ]
